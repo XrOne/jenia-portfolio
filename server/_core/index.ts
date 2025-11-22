@@ -54,6 +54,9 @@ export function createApp() {
     createExpressMiddleware({
       router: appRouter,
       createContext,
+      onError: ({ path, error }) => {
+        console.error(`[tRPC] Error on ${path}:`, error);
+      },
     })
   );
 

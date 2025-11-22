@@ -9,10 +9,17 @@ export function getSupabase(): SupabaseClient {
     const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
     if (!supabaseUrl || !supabaseKey) {
-      throw new Error('SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be defined');
+      const errorMessage = 'CRITICAL: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be defined in environment variables';
+      console.error('[Database]', errorMessage);
+      console.error('[Database] Current env check:', {
+        SUPABASE_URL: supabaseUrl ? 'SET' : 'MISSING',
+        SUPABASE_SERVICE_ROLE_KEY: supabaseKey ? 'SET' : 'MISSING',
+      });
+      throw new Error(errorMessage);
     }
 
     console.log("[Database] Initializing Supabase Admin Client...");
+    console.log("[Database] URL:", supabaseUrl);
     _supabase = createClient(supabaseUrl, supabaseKey);
   }
 
