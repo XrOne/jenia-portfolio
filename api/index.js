@@ -1,5 +1,3 @@
-import { createApp } from '../dist/server/index.js';
-
+const { createApp } = require("../dist/server/index.js");
 const app = createApp();
-
-export default app;
+module.exports = app;
