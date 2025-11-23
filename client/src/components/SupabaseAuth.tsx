@@ -55,24 +55,7 @@ export function SupabaseAuth({ onAuthSuccess }: { onAuthSuccess: (session: any) 
           password,
         });
         if (error) throw error;
-        if (data.session) {
-          // Sync session with server
-          const syncResponse = await fetch('/api/auth/supabase-sync', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              access_token: data.session.access_token,
-            }),
-          });
-          
-          if (!syncResponse.ok) {
-            throw new Error('Failed to sync session with server');
-          }
-          
-          onAuthSuccess(data.session);
-        }
+        // Session sync is handled by onAuthStateChange
       }
     } catch (error: any) {
       alert(error.error_description || error.message);

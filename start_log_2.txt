@@ -1,0 +1,2066 @@
+
+> generative-video-portfolio@1.0.0 dev
+> cross-env NODE_ENV=development tsx watch server/_core/index.ts
+
+[OAuth] Initialized with baseURL: 
+[OAuth] ERROR: OAUTH_SERVER_URL is not configured! Set OAUTH_SERVER_URL environment variable.
+[2m22:22:01[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m Re-optimizing dependencies because lockfile has changed
+Server running on http://localhost:3000/
+22:22:24 [tsx] Return key Restarting...
+c[OAuth] Initialized with baseURL: 
+[OAuth] ERROR: OAUTH_SERVER_URL is not configured! Set OAUTH_SERVER_URL environment variable.
+Server running on http://localhost:3000/
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /admin. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /admin. Is the variable mistyped?
+Malformed URI sequence in request URL: /%VITE_ANALYTICS_ENDPOINT%/umami
+URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+    at decodeURIComponent (<anonymous>)
+    at decode_param (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:172:12)
+    at Layer.match (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:123:27)
+    at matchLayer (K:\jenia-portfolio\node_modules\express\lib\router\index.js:585:18)
+    at Immediate.next [as _onImmediate] (K:\jenia-portfolio\node_modules\express\lib\router\index.js:226:15)
+    at process.processImmediate (node:internal/timers:487:21)
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /admin. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /admin. Is the variable mistyped?
+Malformed URI sequence in request URL: /%VITE_ANALYTICS_ENDPOINT%/umami
+URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+    at decodeURIComponent (<anonymous>)
+    at decode_param (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:172:12)
+    at Layer.match (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:123:27)
+    at matchLayer (K:\jenia-portfolio\node_modules\express\lib\router\index.js:585:18)
+    at Immediate.next [as _onImmediate] (K:\jenia-portfolio\node_modules\express\lib\router\index.js:226:15)
+    at process.processImmediate (node:internal/timers:487:21)
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+[Upload] Starting upload: grok-video-657986a6-a536-42b6-9e13-9405d9179e65.mp4, size: 0.52 MB
+[Upload] Upload successful: videos/1763933215586-ck2pnp-grok-video-657986a6-a536-42b6-9e13-9405d9179e65.mp4
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+[2m22:30:20[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /admin. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /admin. Is the variable mistyped?
+Malformed URI sequence in request URL: /%VITE_ANALYTICS_ENDPOINT%/umami
+URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+    at decodeURIComponent (<anonymous>)
+    at decode_param (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:172:12)
+    at Layer.match (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:123:27)
+    at matchLayer (K:\jenia-portfolio\node_modules\express\lib\router\index.js:585:18)
+    at Immediate.next [as _onImmediate] (K:\jenia-portfolio\node_modules\express\lib\router\index.js:226:15)
+    at process.processImmediate (node:internal/timers:487:21)
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Upload] Starting upload: grok-video-657986a6-a536-42b6-9e13-9405d9179e65.mp4, size: 0.52 MB
+[Upload] Upload successful: videos/1763933506149-slt2ul-grok-video-657986a6-a536-42b6-9e13-9405d9179e65.mp4
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /admin. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /admin. Is the variable mistyped?
+Malformed URI sequence in request URL: /%VITE_ANALYTICS_ENDPOINT%/umami
+URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+    at decodeURIComponent (<anonymous>)
+    at decode_param (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:172:12)
+    at Layer.match (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:123:27)
+    at matchLayer (K:\jenia-portfolio\node_modules\express\lib\router\index.js:585:18)
+    at Immediate.next [as _onImmediate] (K:\jenia-portfolio\node_modules\express\lib\router\index.js:226:15)
+    at process.processImmediate (node:internal/timers:487:21)
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+[Upload] Starting upload: grok-video-657986a6-a536-42b6-9e13-9405d9179e65.mp4, size: 0.52 MB
+[Upload] Upload successful: videos/1763933575291-m8mc5j-grok-video-657986a6-a536-42b6-9e13-9405d9179e65.mp4
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /admin. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /admin. Is the variable mistyped?
+Malformed URI sequence in request URL: /%VITE_ANALYTICS_ENDPOINT%/umami
+URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+    at decodeURIComponent (<anonymous>)
+    at decode_param (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:172:12)
+    at Layer.match (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:123:27)
+    at matchLayer (K:\jenia-portfolio\node_modules\express\lib\router\index.js:585:18)
+    at Immediate.next [as _onImmediate] (K:\jenia-portfolio\node_modules\express\lib\router\index.js:226:15)
+    at process.processImmediate (node:internal/timers:487:21)
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /.. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /.. Is the variable mistyped?
+[Auth] Missing session cookie
+[Database] Initializing Supabase Admin Client...
+[Database] URL: https://dmqffcyiclqxqzfkdijy.supabase.co
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Upload] Starting upload: grok-video-657986a6-a536-42b6-9e13-9405d9179e65.mp4, size: 0.52 MB
+[Upload] Upload successful: videos/1763933746709-7zr0u-grok-video-657986a6-a536-42b6-9e13-9405d9179e65.mp4
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Missing session cookie
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+22:37:41 [tsx] change in ./server\supabase-auth.ts Restarting...
+c[OAuth] Initialized with baseURL: 
+[OAuth] ERROR: OAUTH_SERVER_URL is not configured! Set OAUTH_SERVER_URL environment variable.
+Server running on http://localhost:3000/
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /admin. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /admin. Is the variable mistyped?
+Malformed URI sequence in request URL: /%VITE_ANALYTICS_ENDPOINT%/umami
+URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+    at decodeURIComponent (<anonymous>)
+    at decode_param (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:172:12)
+    at Layer.match (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:123:27)
+    at matchLayer (K:\jenia-portfolio\node_modules\express\lib\router\index.js:585:18)
+    at Immediate.next [as _onImmediate] (K:\jenia-portfolio\node_modules\express\lib\router\index.js:226:15)
+    at process.processImmediate (node:internal/timers:487:21)
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+22:37:49 [tsx] change in ./server\_core\context.ts Restarting...
+c22:37:51 [tsx] change in ./server\_core\sdk.ts Restarting...
+c[OAuth] Initialized with baseURL: 
+[OAuth] ERROR: OAUTH_SERVER_URL is not configured! Set OAUTH_SERVER_URL environment variable.
+Server running on http://localhost:3000/
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /admin. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /admin. Is the variable mistyped?
+Malformed URI sequence in request URL: /%VITE_ANALYTICS_ENDPOINT%/umami
+URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+    at decodeURIComponent (<anonymous>)
+    at decode_param (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:172:12)
+    at Layer.match (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:123:27)
+    at matchLayer (K:\jenia-portfolio\node_modules\express\lib\router\index.js:585:18)
+    at Immediate.next [as _onImmediate] (K:\jenia-portfolio\node_modules\express\lib\router\index.js:226:15)
+    at process.processImmediate (node:internal/timers:487:21)
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[2m22:41:13[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/Home.tsx, /src/pages/Admin.tsx[22m
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Database] Initializing Supabase Admin Client...
+[Database] URL: https://dmqffcyiclqxqzfkdijy.supabase.co
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[2m22:41:18[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css[22m
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /admin. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /admin. Is the variable mistyped?
+Malformed URI sequence in request URL: /%VITE_ANALYTICS_ENDPOINT%/umami
+URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+    at decodeURIComponent (<anonymous>)
+    at decode_param (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:172:12)
+    at Layer.match (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:123:27)
+    at matchLayer (K:\jenia-portfolio\node_modules\express\lib\router\index.js:585:18)
+    at Immediate.next [as _onImmediate] (K:\jenia-portfolio\node_modules\express\lib\router\index.js:226:15)
+    at process.processImmediate (node:internal/timers:487:21)
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /admin. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /admin. Is the variable mistyped?
+Malformed URI sequence in request URL: /%VITE_ANALYTICS_ENDPOINT%/umami
+URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+    at decodeURIComponent (<anonymous>)
+    at decode_param (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:172:12)
+    at Layer.match (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:123:27)
+    at matchLayer (K:\jenia-portfolio\node_modules\express\lib\router\index.js:585:18)
+    at Immediate.next [as _onImmediate] (K:\jenia-portfolio\node_modules\express\lib\router\index.js:226:15)
+    at process.processImmediate (node:internal/timers:487:21)
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /admin. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /admin. Is the variable mistyped?
+Malformed URI sequence in request URL: /%VITE_ANALYTICS_ENDPOINT%/umami
+URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+    at decodeURIComponent (<anonymous>)
+    at decode_param (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:172:12)
+    at Layer.match (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:123:27)
+    at matchLayer (K:\jenia-portfolio\node_modules\express\lib\router\index.js:585:18)
+    at Immediate.next [as _onImmediate] (K:\jenia-portfolio\node_modules\express\lib\router\index.js:226:15)
+    at process.processImmediate (node:internal/timers:487:21)
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+[2m22:44:11[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/Home.tsx, /src/pages/Admin.tsx[22m
+22:44:11 [vite] (client) Pre-transform error: Transform failed with 1 error:
+K:/jenia-portfolio/client/src/_core/hooks/useAuth.ts:16:5: ERROR: Unexpected "typeof"
+  Plugin: vite:esbuild
+  File: K:/jenia-portfolio/client/src/_core/hooks/useAuth.ts:16:5
+  
+  Unexpected "typeof"
+  14 |    redirectOnUnauthenticated?: boolean;
+  15 |    redirectPath?: string;
+  16 |    if(typeof window === "undefined") return;
+     |       ^
+  17 |  if (window.location.pathname === redirectPath) return;
+  18 |  
+  
+22:44:11 [vite] (client) Pre-transform error: Transform failed with 1 error:
+K:/jenia-portfolio/client/src/_core/hooks/useAuth.ts:16:5: ERROR: Unexpected "typeof"
+  Plugin: vite:esbuild
+  File: K:/jenia-portfolio/client/src/_core/hooks/useAuth.ts:16:5
+  
+  Unexpected "typeof"
+  14 |    redirectOnUnauthenticated?: boolean;
+  15 |    redirectPath?: string;
+  16 |    if(typeof window === "undefined") return;
+     |       ^
+  17 |  if (window.location.pathname === redirectPath) return;
+  18 |  
+  
+22:44:11 [vite] Internal server error: Transform failed with 1 error:
+K:/jenia-portfolio/client/src/_core/hooks/useAuth.ts:16:5: ERROR: Unexpected "typeof"
+  Plugin: vite:esbuild
+  File: K:/jenia-portfolio/client/src/_core/hooks/useAuth.ts:16:5
+  
+  Unexpected "typeof"
+  14 |    redirectOnUnauthenticated?: boolean;
+  15 |    redirectPath?: string;
+  16 |    if(typeof window === "undefined") return;
+     |       ^
+  17 |  if (window.location.pathname === redirectPath) return;
+  18 |  
+  
+      at failureErrorWithLog (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:1467:15)
+      at K:\jenia-portfolio\node_modules\esbuild\lib\main.js:736:50
+      at responseCallbacks.<computed> (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:603:9)
+      at handleIncomingPacket (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:658:12)
+      at Socket.readFromStdout (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:581:7)
+      at Socket.emit (node:events:519:28)
+      at addChunk (node:internal/streams/readable:561:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+      at Readable.push (node:internal/streams/readable:392:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /src/_core/hooks/useAuth.ts?t=1763934251441. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /src/_core/hooks/useAuth.ts?t=1763934251441. Is the variable mistyped?
+[2m22:44:12[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/Admin.tsx, /src/index.css[22m
+22:44:12 [vite] (client) Pre-transform error: Transform failed with 1 error:
+K:/jenia-portfolio/client/src/_core/hooks/useAuth.ts:16:5: ERROR: Unexpected "typeof"
+  Plugin: vite:esbuild
+  File: K:/jenia-portfolio/client/src/_core/hooks/useAuth.ts:16:5
+  
+  Unexpected "typeof"
+  14 |    redirectOnUnauthenticated?: boolean;
+  15 |    redirectPath?: string;
+  16 |    if(typeof window === "undefined") return;
+     |       ^
+  17 |  if (window.location.pathname === redirectPath) return;
+  18 |  
+  
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /admin. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /admin. Is the variable mistyped?
+Malformed URI sequence in request URL: /%VITE_ANALYTICS_ENDPOINT%/umami
+URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+    at decodeURIComponent (<anonymous>)
+    at decode_param (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:172:12)
+    at Layer.match (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:123:27)
+    at matchLayer (K:\jenia-portfolio\node_modules\express\lib\router\index.js:585:18)
+    at Immediate.next [as _onImmediate] (K:\jenia-portfolio\node_modules\express\lib\router\index.js:226:15)
+    at process.processImmediate (node:internal/timers:487:21)
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+22:44:57 [vite] Internal server error: Transform failed with 1 error:
+K:/jenia-portfolio/client/src/_core/hooks/useAuth.ts:16:5: ERROR: Unexpected "typeof"
+  Plugin: vite:esbuild
+  File: K:/jenia-portfolio/client/src/_core/hooks/useAuth.ts:16:5
+  
+  Unexpected "typeof"
+  14 |    redirectOnUnauthenticated?: boolean;
+  15 |    redirectPath?: string;
+  16 |    if(typeof window === "undefined") return;
+     |       ^
+  17 |  if (window.location.pathname === redirectPath) return;
+  18 |  
+  
+      at failureErrorWithLog (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:1467:15)
+      at K:\jenia-portfolio\node_modules\esbuild\lib\main.js:736:50
+      at responseCallbacks.<computed> (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:603:9)
+      at handleIncomingPacket (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:658:12)
+      at Socket.readFromStdout (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:581:7)
+      at Socket.emit (node:events:519:28)
+      at addChunk (node:internal/streams/readable:561:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+      at Readable.push (node:internal/streams/readable:392:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /src/_core/hooks/useAuth.ts?t=1763934251441. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /src/_core/hooks/useAuth.ts?t=1763934251441. Is the variable mistyped?
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /admin. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /admin. Is the variable mistyped?
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+Malformed URI sequence in request URL: /%VITE_ANALYTICS_ENDPOINT%/umami
+URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+    at decodeURIComponent (<anonymous>)
+    at decode_param (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:172:12)
+    at Layer.match (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:123:27)
+    at matchLayer (K:\jenia-portfolio\node_modules\express\lib\router\index.js:585:18)
+    at Immediate.next [as _onImmediate] (K:\jenia-portfolio\node_modules\express\lib\router\index.js:226:15)
+    at process.processImmediate (node:internal/timers:487:21)
+22:45:04 [vite] Internal server error: Transform failed with 1 error:
+K:/jenia-portfolio/client/src/_core/hooks/useAuth.ts:16:5: ERROR: Unexpected "typeof"
+  Plugin: vite:esbuild
+  File: K:/jenia-portfolio/client/src/_core/hooks/useAuth.ts:16:5
+  
+  Unexpected "typeof"
+  14 |    redirectOnUnauthenticated?: boolean;
+  15 |    redirectPath?: string;
+  16 |    if(typeof window === "undefined") return;
+     |       ^
+  17 |  if (window.location.pathname === redirectPath) return;
+  18 |  
+  
+      at failureErrorWithLog (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:1467:15)
+      at K:\jenia-portfolio\node_modules\esbuild\lib\main.js:736:50
+      at responseCallbacks.<computed> (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:603:9)
+      at handleIncomingPacket (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:658:12)
+      at Socket.readFromStdout (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:581:7)
+      at Socket.emit (node:events:519:28)
+      at addChunk (node:internal/streams/readable:561:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+      at Readable.push (node:internal/streams/readable:392:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /src/_core/hooks/useAuth.ts?t=1763934251441. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /src/_core/hooks/useAuth.ts?t=1763934251441. Is the variable mistyped?
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /admin. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /admin. Is the variable mistyped?
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+Malformed URI sequence in request URL: /%VITE_ANALYTICS_ENDPOINT%/umami
+URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+    at decodeURIComponent (<anonymous>)
+    at decode_param (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:172:12)
+    at Layer.match (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:123:27)
+    at matchLayer (K:\jenia-portfolio\node_modules\express\lib\router\index.js:585:18)
+    at Immediate.next [as _onImmediate] (K:\jenia-portfolio\node_modules\express\lib\router\index.js:226:15)
+    at process.processImmediate (node:internal/timers:487:21)
+22:45:07 [vite] Internal server error: Transform failed with 1 error:
+K:/jenia-portfolio/client/src/_core/hooks/useAuth.ts:16:5: ERROR: Unexpected "typeof"
+  Plugin: vite:esbuild
+  File: K:/jenia-portfolio/client/src/_core/hooks/useAuth.ts:16:5
+  
+  Unexpected "typeof"
+  14 |    redirectOnUnauthenticated?: boolean;
+  15 |    redirectPath?: string;
+  16 |    if(typeof window === "undefined") return;
+     |       ^
+  17 |  if (window.location.pathname === redirectPath) return;
+  18 |  
+  
+      at failureErrorWithLog (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:1467:15)
+      at K:\jenia-portfolio\node_modules\esbuild\lib\main.js:736:50
+      at responseCallbacks.<computed> (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:603:9)
+      at handleIncomingPacket (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:658:12)
+      at Socket.readFromStdout (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:581:7)
+      at Socket.emit (node:events:519:28)
+      at addChunk (node:internal/streams/readable:561:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+      at Readable.push (node:internal/streams/readable:392:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /src/_core/hooks/useAuth.ts?t=1763934251441. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /src/_core/hooks/useAuth.ts?t=1763934251441. Is the variable mistyped?
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /.. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /.. Is the variable mistyped?
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+Malformed URI sequence in request URL: /%VITE_ANALYTICS_ENDPOINT%/umami
+URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+    at decodeURIComponent (<anonymous>)
+    at decode_param (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:172:12)
+    at Layer.match (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:123:27)
+    at matchLayer (K:\jenia-portfolio\node_modules\express\lib\router\index.js:585:18)
+    at Immediate.next [as _onImmediate] (K:\jenia-portfolio\node_modules\express\lib\router\index.js:226:15)
+    at process.processImmediate (node:internal/timers:487:21)
+22:45:13 [vite] Internal server error: Transform failed with 1 error:
+K:/jenia-portfolio/client/src/_core/hooks/useAuth.ts:16:5: ERROR: Unexpected "typeof"
+  Plugin: vite:esbuild
+  File: K:/jenia-portfolio/client/src/_core/hooks/useAuth.ts:16:5
+  
+  Unexpected "typeof"
+  14 |    redirectOnUnauthenticated?: boolean;
+  15 |    redirectPath?: string;
+  16 |    if(typeof window === "undefined") return;
+     |       ^
+  17 |  if (window.location.pathname === redirectPath) return;
+  18 |  
+  
+      at failureErrorWithLog (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:1467:15)
+      at K:\jenia-portfolio\node_modules\esbuild\lib\main.js:736:50
+      at responseCallbacks.<computed> (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:603:9)
+      at handleIncomingPacket (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:658:12)
+      at Socket.readFromStdout (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:581:7)
+      at Socket.emit (node:events:519:28)
+      at addChunk (node:internal/streams/readable:561:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+      at Readable.push (node:internal/streams/readable:392:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /src/_core/hooks/useAuth.ts?t=1763934251441. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /src/_core/hooks/useAuth.ts?t=1763934251441. Is the variable mistyped?
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /.. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /.. Is the variable mistyped?
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+Malformed URI sequence in request URL: /%VITE_ANALYTICS_ENDPOINT%/umami
+URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+    at decodeURIComponent (<anonymous>)
+    at decode_param (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:172:12)
+    at Layer.match (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:123:27)
+    at matchLayer (K:\jenia-portfolio\node_modules\express\lib\router\index.js:585:18)
+    at Immediate.next [as _onImmediate] (K:\jenia-portfolio\node_modules\express\lib\router\index.js:226:15)
+    at process.processImmediate (node:internal/timers:487:21)
+22:45:35 [vite] Internal server error: Transform failed with 1 error:
+K:/jenia-portfolio/client/src/_core/hooks/useAuth.ts:16:5: ERROR: Unexpected "typeof"
+  Plugin: vite:esbuild
+  File: K:/jenia-portfolio/client/src/_core/hooks/useAuth.ts:16:5
+  
+  Unexpected "typeof"
+  14 |    redirectOnUnauthenticated?: boolean;
+  15 |    redirectPath?: string;
+  16 |    if(typeof window === "undefined") return;
+     |       ^
+  17 |  if (window.location.pathname === redirectPath) return;
+  18 |  
+  
+      at failureErrorWithLog (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:1467:15)
+      at K:\jenia-portfolio\node_modules\esbuild\lib\main.js:736:50
+      at responseCallbacks.<computed> (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:603:9)
+      at handleIncomingPacket (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:658:12)
+      at Socket.readFromStdout (K:\jenia-portfolio\node_modules\esbuild\lib\main.js:581:7)
+      at Socket.emit (node:events:519:28)
+      at addChunk (node:internal/streams/readable:561:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+      at Readable.push (node:internal/streams/readable:392:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /src/_core/hooks/useAuth.ts?t=1763934251441. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /src/_core/hooks/useAuth.ts?t=1763934251441. Is the variable mistyped?
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+[2m22:46:30[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/Home.tsx, /src/pages/Admin.tsx[22m
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /.. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /.. Is the variable mistyped?
+Malformed URI sequence in request URL: /%VITE_ANALYTICS_ENDPOINT%/umami
+URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+    at decodeURIComponent (<anonymous>)
+    at decode_param (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:172:12)
+    at Layer.match (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:123:27)
+    at matchLayer (K:\jenia-portfolio\node_modules\express\lib\router\index.js:585:18)
+    at Immediate.next [as _onImmediate] (K:\jenia-portfolio\node_modules\express\lib\router\index.js:226:15)
+    at process.processImmediate (node:internal/timers:487:21)
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+[Upload] Starting upload: grok-video-657986a6-a536-42b6-9e13-9405d9179e65.mp4, size: 0.52 MB
+[Upload] Upload successful: videos/1763935038654-0i758-grok-video-657986a6-a536-42b6-9e13-9405d9179e65.mp4
+[tRPC] Error on videos.create: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+23:00:05 [tsx] change in ./server\_core\cookies.ts Restarting...
+c[OAuth] Initialized with baseURL: 
+[OAuth] ERROR: OAUTH_SERVER_URL is not configured! Set OAUTH_SERVER_URL environment variable.
+Server running on http://localhost:3000/
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /admin. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /admin. Is the variable mistyped?
+Malformed URI sequence in request URL: /%VITE_ANALYTICS_ENDPOINT%/umami
+URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+    at decodeURIComponent (<anonymous>)
+    at decode_param (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:172:12)
+    at Layer.match (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:123:27)
+    at matchLayer (K:\jenia-portfolio\node_modules\express\lib\router\index.js:585:18)
+    at Immediate.next [as _onImmediate] (K:\jenia-portfolio\node_modules\express\lib\router\index.js:226:15)
+    at process.processImmediate (node:internal/timers:487:21)
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Database] Initializing Supabase Admin Client...
+[Database] URL: https://dmqffcyiclqxqzfkdijy.supabase.co
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /admin. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /admin. Is the variable mistyped?
+Malformed URI sequence in request URL: /%VITE_ANALYTICS_ENDPOINT%/umami
+URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+    at decodeURIComponent (<anonymous>)
+    at decode_param (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:172:12)
+    at Layer.match (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:123:27)
+    at matchLayer (K:\jenia-portfolio\node_modules\express\lib\router\index.js:585:18)
+    at Immediate.next [as _onImmediate] (K:\jenia-portfolio\node_modules\express\lib\router\index.js:226:15)
+    at process.processImmediate (node:internal/timers:487:21)
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Auth] Session verification failed JWSInvalid: Invalid Compact JWS
+[SDK] Session verification failed for cookie
+[Auth] Session verification failed JWSInvalid: Invalid Compact JWS
+[SDK] Session verification failed for cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Auth] Session verification failed JWSInvalid: Invalid Compact JWS
+[SDK] Session verification failed for cookie
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Auth] Session verification failed JWSInvalid: Invalid Compact JWS
+[SDK] Session verification failed for cookie
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Auth] Session verification failed JWSInvalid: Invalid Compact JWS
+[SDK] Session verification failed for cookie
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Auth] Session verification failed JWSInvalid: Invalid Compact JWS
+[SDK] Session verification failed for cookie
+[Auth] Session verification failed JWSInvalid: Invalid Compact JWS
+[SDK] Session verification failed for cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Session verification failed JWSInvalid: Invalid Compact JWS
+[SDK] Session verification failed for cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+[Auth] Session verification failed JWSInvalid: Invalid Compact JWS
+[SDK] Session verification failed for cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /admin. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /admin. Is the variable mistyped?
+Malformed URI sequence in request URL: /%VITE_ANALYTICS_ENDPOINT%/umami
+URIError: Failed to decode param '/%VITE_ANALYTICS_ENDPOINT%/umami'
+    at decodeURIComponent (<anonymous>)
+    at decode_param (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:172:12)
+    at Layer.match (K:\jenia-portfolio\node_modules\express\lib\router\layer.js:123:27)
+    at matchLayer (K:\jenia-portfolio\node_modules\express\lib\router\index.js:585:18)
+    at Immediate.next [as _onImmediate] (K:\jenia-portfolio\node_modules\express\lib\router\index.js:226:15)
+    at process.processImmediate (node:internal/timers:487:21)
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /.well-known/appspecific/com.chrome.devtools.json. Is the variable mistyped?
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Auth] Session verification failed JWSInvalid: Invalid Compact JWS
+[SDK] Session verification failed for cookie
+(!) %VITE_ANALYTICS_ENDPOINT% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+(!) %VITE_ANALYTICS_WEBSITE_ID% is not defined in env variables found in /logo.svg. Is the variable mistyped?
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Auth] Session verification failed JWSInvalid: Invalid Compact JWS
+[SDK] Session verification failed for cookie
+[Auth] Session verification failed JWSInvalid: Invalid Compact JWS
+[SDK] Session verification failed for cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Sync request received
+[Supabase Auth] Verifying token with Supabase...
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Auth] Session verification failed JWSInvalid: Invalid Compact JWS
+[SDK] Session verification failed for cookie
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Token verified for user: bch.film@gmail.com
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Auth] Session verification failed JWSInvalid: Invalid Compact JWS
+[SDK] Session verification failed for cookie
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Auth] Session verification failed JWSInvalid: Invalid Compact JWS
+[SDK] Session verification failed for cookie
+[Supabase Auth] Setting session cookie for: bch.film@gmail.com
+[Auth] Session verification failed JWSInvalid: Invalid Compact JWS
+[SDK] Session verification failed for cookie
+[Auth] Session verification failed JWSInvalid: Invalid Compact JWS
+[SDK] Session verification failed for cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Session verification failed JWSInvalid: Invalid Compact JWS
+[SDK] Session verification failed for cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}
+[Auth] Session verification failed JWSInvalid: Invalid Compact JWS
+[SDK] Session verification failed for cookie
+[tRPC] Error on videos.listAll: TRPCError: Please login (10001)
+    at <anonymous> (K:\jenia-portfolio\server\_core\trpc.ts:17:11)
+    at callRecursive (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:633:26)
+    at procedure (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\procedureBuilder.ts:673:26)
+    at <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:347:37)
+    at Array.map (<anonymous>)
+    at resolveResponse (K:\jenia-portfolio\node_modules\@trpc\server\src\unstable-core-do-not-import\http\resolveResponse.ts:317:33)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (K:\jenia-portfolio\node_modules\@trpc\server\src\adapters\node-http\nodeHTTPRequestHandler.ts:100:26) {
+  cause: undefined,
+  code: 'UNAUTHORIZED'
+}

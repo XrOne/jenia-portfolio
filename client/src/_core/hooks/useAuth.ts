@@ -20,33 +20,77 @@ export function useAuth(options?: UseAuthOptions) {
     options ?? {};
   const utils = trpc.useUtils();
   const [supabaseUser, setSupabaseUser] = useState<any>(null);
+  const [isSyncing, setIsSyncing] = useState(true);
 
   // Check Supabase session
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session?.user) {
-        setSupabaseUser({
-          email: session.user.email,
-          name: session.user.user_metadata?.name || session.user.email,
-          role: 'admin', // Assume admin if logged in via Supabase
+    const syncSessionWithServer = async (session: any) => {
+      try {
+        console.log("[Auth] Syncing session with server...");
+        const syncResponse = await fetch('/api/auth/supabase-sync', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            access_token: session.access_token,
+          }),
         });
-      }
-    });
 
-    const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
+        if (!syncResponse.ok) {
+          throw new Error('Failed to sync session with server');
+        }
+
+        const data = await syncResponse.json();
+        console.log("[Auth] Session synced with server", data);
+
+        // Invalidate tRPC auth state to force re-fetch
+        utils.auth.me.invalidate();
+        return true;
+      } catch (error) {
+        console.error("[Auth] Sync failed:", error);
+        return false;
+      }
+    };
+
+    const initAuth = async () => {
+      setIsSyncing(true);
+      const { data: { session } } = await supabase.auth.getSession();
+
       if (session?.user) {
-        setSupabaseUser({
-          email: session.user.email,
-          name: session.user.user_metadata?.name || session.user.email,
-          role: 'admin',
-        });
+        const success = await syncSessionWithServer(session);
+        if (success) {
+          setSupabaseUser({
+            email: session.user.email,
+            name: session.user.user_metadata?.name || session.user.email,
+            role: 'admin',
+          });
+        }
+      }
+      setIsSyncing(false);
+    };
+
+    initAuth();
+
+    const { data: authListener } = supabase.auth.onAuthStateChange(async (event, session) => {
+      if (session?.user) {
+        setIsSyncing(true);
+        const success = await syncSessionWithServer(session);
+        if (success) {
+          setSupabaseUser({
+            email: session.user.email,
+            name: session.user.user_metadata?.name || session.user.email,
+            role: 'admin',
+          });
+        }
+        setIsSyncing(false);
       } else {
         setSupabaseUser(null);
       }
     });
 
     return () => authListener.subscription.unsubscribe();
-  }, []);
+  }, [utils]);
 
   const meQuery = trpc.auth.me.useQuery(undefined, {
     retry: false,
@@ -86,7 +130,7 @@ export function useAuth(options?: UseAuthOptions) {
     );
     return {
       user: currentUser,
-      loading: meQuery.isLoading || logoutMutation.isPending,
+      loading: meQuery.isLoading || logoutMutation.isPending || isSyncing,
       error: meQuery.error ?? logoutMutation.error ?? null,
       isAuthenticated: Boolean(currentUser),
     };
@@ -97,11 +141,12 @@ export function useAuth(options?: UseAuthOptions) {
     logoutMutation.error,
     logoutMutation.isPending,
     supabaseUser,
+    isSyncing,
   ]);
 
   useEffect(() => {
     if (!redirectOnUnauthenticated) return;
-    if (meQuery.isLoading || logoutMutation.isPending) return;
+    if (meQuery.isLoading || logoutMutation.isPending || isSyncing) return;
     if (state.user) return;
     if (typeof window === "undefined") return;
     if (window.location.pathname === redirectPath) return;
@@ -113,6 +158,7 @@ export function useAuth(options?: UseAuthOptions) {
     logoutMutation.isPending,
     meQuery.isLoading,
     state.user,
+    isSyncing,
   ]);
 
   return {

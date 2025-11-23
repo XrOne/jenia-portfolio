@@ -18,7 +18,9 @@ export default function Admin() {
   const [showAddVideoModal, setShowAddVideoModal] = useState(false);
 
   // Queries
-  const { data: videos, refetch: refetchVideos } = trpc.videos.listAll.useQuery();
+  const { data: videos, refetch: refetchVideos } = trpc.videos.listAll.useQuery(undefined, {
+    enabled: !!user,
+  });
 
   // Mutations
   const deleteVideo = trpc.videos.delete.useMutation({

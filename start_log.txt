@@ -1,0 +1,6 @@
+
+> generative-video-portfolio@1.0.0 dev
+> NODE_ENV=development tsx watch server/_core/index.ts
+
+'NODE_ENV' n'est pas reconnu en tant que commande interne
+ou externe, un programme exécutable ou un fichier de commandes.

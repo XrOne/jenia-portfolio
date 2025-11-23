@@ -94,38 +94,30 @@ export function AddVideoModal({ open, onClose, onSuccess }: AddVideoModalProps) 
         setUploadError(null);
 
         try {
-            const timestamp = Date.now();
-            const randomSuffix = Math.random().toString(36).substring(7);
-            const fileKey = `videos/${timestamp}-${randomSuffix}-${file.name}`;
+            console.log("Starting upload via server proxy...");
 
-            console.log("Uploading to Supabase Storage:", fileKey);
+            const formData = new FormData();
+            formData.append('file', file);
 
-            // Upload directly to Supabase Storage from client
-            const { error: uploadError } = await supabase.storage
-                .from("videos")
-                .upload(fileKey, file, {
-                    contentType: file.type,
-                    upsert: false,
-                    cacheControl: "3600",
-                });
+            // Upload via server endpoint to bypass RLS
+            const response = await fetch('/api/upload', {
+                method: 'POST',
+                body: formData,
+            });
 
-            if (uploadError) {
-                console.error("Supabase upload error:", uploadError);
-                throw new Error(uploadError.message);
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(errorData.details || errorData.error || 'Upload failed');
             }
 
-            // Get public URL
-            const {
-                data: { publicUrl },
-            } = supabase.storage.from("videos").getPublicUrl(fileKey);
-
-            console.log("Upload successful! Public URL:", publicUrl);
+            const data = await response.json();
+            console.log("Upload successful!", data);
 
             // Auto-fill form with uploaded data
             setFormData((prev) => ({
                 ...prev,
-                videoUrl: publicUrl,
-                fileKey: fileKey,
+                videoUrl: data.url,
+                fileKey: data.key,
                 title: prev.title || file.name.replace(/\.[^/.]+$/, ""), // Remove extension for title
             }));
 
@@ -143,7 +135,7 @@ export function AddVideoModal({ open, onClose, onSuccess }: AddVideoModalProps) 
 
             toast({
                 title: "Succès",
-                description: "Vidéo uploadée sur Supabase",
+                description: "Vidéo uploadée avec succès",
             });
         } catch (error: any) {
             console.error("Upload error:", error);
