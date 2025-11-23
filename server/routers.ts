@@ -1,12 +1,12 @@
 import { COOKIE_NAME } from "@shared/const";
-import { getSessionCookieOptions } from "./_core/cookies";
-import { systemRouter } from "./_core/systemRouter";
-import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { getSessionCookieOptions } from "./_core/cookies.js";
+import { systemRouter } from "./_core/systemRouter.js";
+import { publicProcedure, protectedProcedure, router } from "./_core/trpc.js";
 import { z } from "zod";
 import {
   getActiveVideos, getAllVideos, createVideo, updateVideo, deleteVideo,
   getMissions, getMissionById, getExperiencePosts
-} from "./db";
+} from "./db.js";
 import { TRPCError } from "@trpc/server";
 
 // Admin-only procedure

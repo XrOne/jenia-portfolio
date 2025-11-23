@@ -3,12 +3,12 @@ import express from "express";
 import { createServer } from "http";
 import net from "net";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
-import { registerOAuthRoutes } from "./oauth";
-import { appRouter } from "../routers";
-import { createContext } from "./context";
-import { serveStatic, setupVite } from "./vite";
-import uploadRouter from "../upload";
-import { syncSupabaseSession, supabaseAuthMiddleware } from "../supabase-auth";
+import { registerOAuthRoutes } from "./oauth.js";
+import { appRouter } from "../routers.js";
+import { createContext } from "./context.js";
+import { serveStatic, setupVite } from "./vite.js";
+import uploadRouter from "../upload.js";
+import { syncSupabaseSession, supabaseAuthMiddleware } from "../supabase-auth.js";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {

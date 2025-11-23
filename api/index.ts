@@ -1,4 +1,4 @@
-import { createApp } from '../dist/server/_core/index.js';
+import { createApp } from '../dist/server/index.js';
 
 const app = createApp();
 

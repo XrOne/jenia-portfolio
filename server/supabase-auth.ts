@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
 import { createClient } from '@supabase/supabase-js';
-import { getSessionCookieOptions } from './_core/cookies';
+import { getSessionCookieOptions } from './_core/cookies.js';
 import { COOKIE_NAME } from '@shared/const';
-import { upsertUser, getUserByOpenId } from './db';
+import { upsertUser, getUserByOpenId } from './db.js';
 
 const supabase = createClient(
   process.env.SUPABASE_URL!,
@@ -80,7 +80,7 @@ export async function syncSupabaseSession(req: Request, res: Response) {
  */
 export async function supabaseAuthMiddleware(req: Request, res: Response, next: Function) {
   const authHeader = req.headers.authorization;
-  
+
   if (!authHeader?.startsWith('Bearer ')) {
     return next();
   }
