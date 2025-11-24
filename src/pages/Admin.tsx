@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LogOut, Upload, Film, Image as ImageIcon, Plus, Edit2, Trash2, Save, X } from 'lucide-react';
+import { LogOut, Upload, Film, Image as ImageIcon, Edit2, Trash2, Briefcase } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import type { Experience } from '../lib/types';
 import { VideoUploader } from '../components/VideoUploader';

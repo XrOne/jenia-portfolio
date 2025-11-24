@@ -23,7 +23,7 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => {
                 .order('order_index', { ascending: true });
 
             if (data && data.length > 0) {
-                setBackgroundVideos(data.map(v => v.public_url));
+                setBackgroundVideos(data.map((v: any) => v.public_url));
                 setCurrentVideoIndex(0);
             }
         }
