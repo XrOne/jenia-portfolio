@@ -19,13 +19,12 @@ import { VideoTimelineItem } from './VideoTimelineItem';
 import { Film } from 'lucide-react';
 
 interface VideoTimelineProps {
+    videos: MediaVideo[];
     experiences: Experience[];
     onRefresh: () => void;
 }
 
-export const VideoTimeline: React.FC<VideoTimelineProps> = ({ experiences, onRefresh }) => {
-    const [videos, setVideos] = useState<MediaVideo[]>([]);
-    const [loading, setLoading] = useState(true);
+export const VideoTimeline: React.FC<VideoTimelineProps> = ({ videos, experiences, onRefresh }) => {
 
     const sensors = useSensors(
         useSensor(PointerSensor),
@@ -34,30 +33,21 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({ experiences, onRef
         })
     );
 
+    const [localVideos, setLocalVideos] = useState<MediaVideo[]>([]);
+
     useEffect(() => {
-        fetchVideos();
-    }, []);
-
-    async function fetchVideos() {
-        setLoading(true);
-        const { data } = await supabase
-            .from('media_videos')
-            .select('*')
-            .order('position', { ascending: true });
-
-        if (data) setVideos(data);
-        setLoading(false);
-    }
+        setLocalVideos(videos);
+    }, [videos]);
 
     async function handleDragEnd(event: any) {
         const { active, over } = event;
 
         if (over && active.id !== over.id) {
-            const oldIndex = videos.findIndex((v: MediaVideo) => v.id === active.id);
-            const newIndex = videos.findIndex((v: MediaVideo) => v.id === over.id);
+            const oldIndex = localVideos.findIndex((v: MediaVideo) => v.id === active.id);
+            const newIndex = localVideos.findIndex((v: MediaVideo) => v.id === over.id);
 
-            const newVideos = arrayMove(videos, oldIndex, newIndex);
-            setVideos(newVideos);
+            const newVideos = arrayMove(localVideos, oldIndex, newIndex);
+            setLocalVideos(newVideos);
 
             // Update positions in database
             await Promise.all(
@@ -68,11 +58,13 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({ experiences, onRef
                         .eq('id', video.id)
                 )
             );
+
+            onRefresh();
         }
     }
 
     async function handleDelete(id: string) {
-        const video = videos.find((v: MediaVideo) => v.id === id);
+        const video = localVideos.find((v: MediaVideo) => v.id === id);
         if (!video) return;
 
         // Delete from storage
@@ -86,7 +78,6 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({ experiences, onRef
             .delete()
             .eq('id', id);
 
-        fetchVideos();
         onRefresh();
     }
 
@@ -96,7 +87,6 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({ experiences, onRef
             .update({ linked_experience_id: expId || null })
             .eq('id', videoId);
 
-        fetchVideos();
         onRefresh();
     }
 
@@ -106,15 +96,12 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({ experiences, onRef
             .update({ category })
             .eq('id', videoId);
 
-        fetchVideos();
         onRefresh();
     }
 
-    if (loading) {
-        return <div className="text-center text-gray-400 py-8">Chargement...</div>;
-    }
 
-    if (videos.length === 0) {
+
+    if (localVideos.length === 0) {
         return (
             <div className="text-center text-gray-400 py-12 border-2 border-dashed border-white/10 rounded-xl">
                 <Film size={48} className="mx-auto mb-4 opacity-50" />
@@ -123,8 +110,8 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({ experiences, onRef
         );
     }
 
-    const heroVideos = videos.filter(v => v.category === 'hero_background' || !v.category);
-    const otherVideos = videos.filter(v => v.category && v.category !== 'hero_background');
+    const heroVideos = localVideos.filter(v => v.category === 'hero_background' || !v.category);
+    const otherVideos = localVideos.filter(v => v.category && v.category !== 'hero_background');
 
     return (
         <DndContext

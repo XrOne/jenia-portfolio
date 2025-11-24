@@ -38,7 +38,7 @@ export const VideoUploader: React.FC<VideoUploaderProps> = ({ onUploadComplete }
         const index = uploads.length;
 
         setUploads(prev => prev.map((u, i) =>
-            i === index ? { ...u, status: 'uploading' as const, progress: 50 } : u
+            i === index ? { ...u, status: 'uploading' as const, progress: 0 } : u
         ));
 
         try {
@@ -159,13 +159,10 @@ export const VideoUploader: React.FC<VideoUploaderProps> = ({ onUploadComplete }
                                     {/* Progress Bar */}
                                     {upload.status === 'uploading' && (
                                         <div className="mt-2">
-                                            <div className="w-full bg-gray-800 rounded-full h-2">
-                                                <div
-                                                    className="bg-cyan-500 h-2 rounded-full transition-all duration-300"
-                                                    style={{ width: `${upload.progress}%` }}
-                                                />
+                                            <div className="w-full bg-gray-800 rounded-full h-2 overflow-hidden">
+                                                <div className="bg-cyan-500 h-2 rounded-full animate-progress-indeterminate" />
                                             </div>
-                                            <p className="text-xs text-cyan-400 mt-1">{upload.progress}%</p>
+                                            <p className="text-xs text-cyan-400 mt-1">Upload en cours...</p>
                                         </div>
                                     )}
                                 </div>

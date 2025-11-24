@@ -19,6 +19,7 @@ export const Admin: React.FC = () => {
 
     // Experiences state
     const [experiences, setExperiences] = useState<Experience[]>([]);
+    const [videos, setVideos] = useState<any[]>([]); // Lifted state
     const [editingId, setEditingId] = useState<string | null>(null);
     const [formData, setFormData] = useState<Partial<Experience>>({});
 
@@ -32,6 +33,7 @@ export const Admin: React.FC = () => {
     useEffect(() => {
         if (user) {
             fetchExperiences();
+            fetchVideos();
         }
     }, [user]);
 
@@ -64,6 +66,14 @@ export const Admin: React.FC = () => {
             .select('*')
             .order('created_at', { ascending: false });
         if (data) setExperiences(data);
+    }
+
+    async function fetchVideos() {
+        const { data } = await supabase
+            .from('media_videos')
+            .select('*')
+            .order('position', { ascending: true });
+        if (data) setVideos(data);
     }
 
     // CRUD Experiences
@@ -200,7 +210,7 @@ export const Admin: React.FC = () => {
                                 <Upload size={24} />
                                 Upload Vidéos
                             </h2>
-                            <VideoUploader onUploadComplete={fetchExperiences} />
+                            <VideoUploader onUploadComplete={fetchVideos} />
                         </div>
 
                         {/* Video Timeline */}
@@ -210,8 +220,9 @@ export const Admin: React.FC = () => {
                                 Timeline Vidéos
                             </h2>
                             <VideoTimeline
+                                videos={videos}
                                 experiences={experiences}
-                                onRefresh={fetchExperiences}
+                                onRefresh={fetchVideos}
                             />
                         </div>
                     </div>
