@@ -51,10 +51,22 @@ export interface Experience {
     story_intro: string | null;
     story_chapters: StoryChapter[];
     placeholder_image_url: string | null;
-    background_image_url: string | null; // NEW: Background image for experience
+    background_image_url: string | null;
+    // Legacy fields (keep for backwards compatibility)
     app_mode: 'embed' | 'link' | null;
     app_url: string | null;
     required_api_key_name: string | null;
+    // New AI Studio fields
+    cover_image_url: string | null;
+    hero_video_id: string | null;
+    podcast_url: string | null;
+    avatar_video_url: string | null;
+    makingof_video_id: string | null;
+    tech_stack: string[];
+    demo_type: 'embed' | 'link' | 'none';
+    demo_url: string | null;
+    demo_required_api_key_name: string | null;
+    extra_links: Array<{ label: string; url: string }>;
     is_published: boolean;
 }
 
@@ -68,7 +80,14 @@ export interface MediaVideo {
     position: number;
     linked_experience_id: string | null;
     created_at: string;
+    // Legacy field (keep for backwards compatibility)
     category?: 'hero_background' | 'experience' | 'other';
+    // New AI Studio fields
+    role?: 'hero' | 'experience' | 'bts' | 'podcast' | 'makingof' | 'other';
+    target_slug?: string | null;
+    order_index?: number;
+    is_active?: boolean;
+    title?: string | null;
 }
 
 // Client-side display types

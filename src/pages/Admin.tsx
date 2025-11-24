@@ -6,6 +6,7 @@ import type { Experience } from '../lib/types';
 import { VideoUploader } from '../components/VideoUploader';
 import { VideoTimeline } from '../components/VideoTimeline';
 import { ExperienceImageUploader } from '../components/ExperienceImageUploader';
+import { ExperienceEditor } from '../components/ExperienceEditor';
 
 export const Admin: React.FC = () => {
     const navigate = useNavigate();
@@ -231,109 +232,36 @@ export const Admin: React.FC = () => {
                 {/* Experiences Tab */}
                 {activeTab === 'experiences' && (
                     <div className="space-y-8">
-                        {/* Form */}
-                        <div className="p-6 bg-neutral-900 rounded-xl border border-white/10">
-                            <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
-                                {editingId ? <Edit2 size={24} /> : <Plus size={24} />}
-                                {editingId ? 'Modifier Experience' : 'Nouvelle Experience'}
-                            </h2>
+                        {/* Experience Editor */}
+                        {editingId && (
+                            <div className="p-6 bg-neutral-900 rounded-xl border border-white/10">
+                                <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
+                                    <Edit2 size={24} />
+                                    {editingId ? 'Modifier Experience' : 'Nouvelle Experience'}
+                                </h2>
+                                <ExperienceEditor
+                                    experience={experiences.find(e => e.id === editingId) || null}
+                                    onSave={async (data) => {
+                                        const { error } = await (supabase
+                                            .from('experiences') as any)
+                                            .update(data)
+                                            .eq('id', editingId);
 
-                            <form onSubmit={handleSubmit} className="space-y-4">
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <input
-                                        name="title"
-                                        placeholder="Titre"
-                                        value={formData.title || ''}
-                                        onChange={handleInputChange}
-                                        className="bg-black border border-white/20 rounded px-4 py-2 text-white"
-                                        required
-                                    />
-                                    <input
-                                        name="slug"
-                                        placeholder="Slug (ex: mon-projet)"
-                                        value={formData.slug || ''}
-                                        onChange={handleInputChange}
-                                        className="bg-black border border-white/20 rounded px-4 py-2 text-white"
-                                        required
-                                    />
-                                    <input
-                                        name="subtitle"
-                                        placeholder="Sous-titre"
-                                        value={formData.subtitle || ''}
-                                        onChange={handleInputChange}
-                                        className="bg-black border border-white/20 rounded px-4 py-2 text-white"
-                                    />
-                                    <input
-                                        name="tags"
-                                        placeholder="Tags (séparés par des virgules)"
-                                        value={formData.tags?.join(', ') || ''}
-                                        onChange={handleTagsChange}
-                                        className="bg-black border border-white/20 rounded px-4 py-2 text-white"
-                                    />
-                                </div>
-
-                                <textarea
-                                    name="description"
-                                    placeholder="Description"
-                                    value={formData.description || ''}
-                                    onChange={handleInputChange}
-                                    className="w-full bg-black border border-white/20 rounded px-4 py-2 text-white h-32"
+                                        if (error) {
+                                            alert('Error saving experience: ' + error.message);
+                                        } else {
+                                            setEditingId(null);
+                                            setFormData({});
+                                            fetchExperiences();
+                                        }
+                                    }}
+                                    onCancel={() => {
+                                        setEditingId(null);
+                                        setFormData({});
+                                    }}
                                 />
-
-                                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                    <select
-                                        name="app_mode"
-                                        value={formData.app_mode || 'link'}
-                                        onChange={handleInputChange}
-                                        className="bg-black border border-white/20 rounded px-4 py-2 text-white"
-                                    >
-                                        <option value="link">Lien Externe</option>
-                                        <option value="embed">Embed (Iframe)</option>
-                                    </select>
-                                    <input
-                                        name="app_url"
-                                        placeholder="URL de l'app"
-                                        value={formData.app_url || ''}
-                                        onChange={handleInputChange}
-                                        className="bg-black border border-white/20 rounded px-4 py-2 text-white"
-                                    />
-                                    <input
-                                        name="required_api_key_name"
-                                        placeholder="Nom clé API requise (optionnel)"
-                                        value={formData.required_api_key_name || ''}
-                                        onChange={handleInputChange}
-                                        className="bg-black border border-white/20 rounded px-4 py-2 text-white"
-                                    />
-                                </div>
-
-                                <div className="flex items-center gap-4">
-                                    <label className="flex items-center gap-2 cursor-pointer">
-                                        <input
-                                            type="checkbox"
-                                            checked={formData.is_published || false}
-                                            onChange={(e) => setFormData(prev => ({ ...prev, is_published: e.target.checked }))}
-                                            className="w-5 h-5 rounded border-gray-300 text-cyan-600 focus:ring-cyan-500"
-                                        />
-                                        <span>Publié</span>
-                                    </label>
-                                </div>
-
-                                <div className="flex gap-2">
-                                    <button type="submit" className="px-6 py-2 bg-cyan-600 hover:bg-cyan-500 rounded flex items-center gap-2">
-                                        <Save size={18} /> Enregistrer
-                                    </button>
-                                    {editingId && (
-                                        <button
-                                            type="button"
-                                            onClick={() => { setEditingId(null); setFormData({}); }}
-                                            className="px-6 py-2 bg-gray-700 hover:bg-gray-600 rounded flex items-center gap-2"
-                                        >
-                                            <X size={18} /> Annuler
-                                        </button>
-                                    )}
-                                </div>
-                            </form>
-                        </div>
+                            </div>
+                        )}
 
                         {/* List */}
                         <div className="space-y-6">

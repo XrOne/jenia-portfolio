@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ArrowRight, Mail } from 'lucide-react';
 import { PillButton } from './PillButton';
 import { supabase } from '../lib/supabaseClient';
-import type { SiteSettings, MediaVideo } from '../lib/types';
+import type { SiteSettings } from '../lib/types';
 
 interface HeroProps {
     settings: SiteSettings | null;
@@ -10,26 +10,28 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => {
-    const [videos, setVideos] = useState<MediaVideo[]>([]);
+    const [backgroundVideos, setBackgroundVideos] = useState<string[]>([]);
     const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
 
     useEffect(() => {
-        async function fetchVideos() {
+        async function fetchHeroVideos() {
             const { data } = await supabase
                 .from('media_videos')
                 .select('*')
-                .eq('category', 'hero_background')
-                .order('position', { ascending: true });
+                .or('role.eq.hero,category.eq.hero_background')
+                .eq('is_active', true)
+                .order('order_index', { ascending: true });
 
             if (data && data.length > 0) {
-                setVideos(data);
+                setBackgroundVideos(data.map(v => v.public_url));
+                setCurrentVideoIndex(0);
             }
         }
-        fetchVideos();
+        fetchHeroVideos();
     }, []);
 
-    const currentVideoUrl = videos.length > 0
-        ? videos[currentVideoIndex].public_url
+    const currentVideoUrl = backgroundVideos.length > 0
+        ? backgroundVideos[currentVideoIndex]
         : settings?.background_video_url;
 
     return (
@@ -40,16 +42,15 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => {
                 <div className="absolute inset-0 bg-black/40 z-10" />
                 {currentVideoUrl && (
                     <video
-                        key={currentVideoUrl} // Force reload on source change
+                        key={currentVideoUrl}
                         autoPlay
                         muted
                         playsInline
                         preload="auto"
                         onEnded={() => {
-                            if (videos.length > 1) {
-                                setCurrentVideoIndex((prev) => (prev + 1) % videos.length);
+                            if (backgroundVideos.length > 1) {
+                                setCurrentVideoIndex((prev) => (prev + 1) % backgroundVideos.length);
                             } else {
-                                // Loop if single video
                                 const videoElement = document.querySelector('video');
                                 if (videoElement) {
                                     videoElement.currentTime = 0;
@@ -84,7 +85,6 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => {
                         alt="JenIAL"
                         className="w-[40vw] md:w-[20rem] h-auto object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]"
                     />
-                    {/* Reflection/Glow effect behind */}
                     <img
                         src="/jenial-logo.png"
                         alt=""

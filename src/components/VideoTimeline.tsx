@@ -81,19 +81,19 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({ videos, experience
         onRefresh();
     }
 
-    async function handleLinkToExperience(videoId: string, expId: string) {
+    async function handleLinkToExperience(videoId: string, slug: string) {
         await (supabase
             .from('media_videos') as any)
-            .update({ linked_experience_id: expId || null })
+            .update({ target_slug: slug || null })
             .eq('id', videoId);
 
         onRefresh();
     }
 
-    async function handleCategoryChange(videoId: string, category: string) {
+    async function handleCategoryChange(videoId: string, role: string) {
         await (supabase
             .from('media_videos') as any)
-            .update({ category })
+            .update({ role })
             .eq('id', videoId);
 
         onRefresh();
@@ -110,8 +110,14 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({ videos, experience
         );
     }
 
-    const heroVideos = localVideos.filter(v => v.category === 'hero_background' || !v.category);
-    const otherVideos = localVideos.filter(v => v.category && v.category !== 'hero_background');
+    const heroVideos = localVideos.filter(v => {
+        const role = v.role || (v.category === 'hero_background' ? 'hero' : v.category);
+        return role === 'hero' && (v.is_active === undefined || v.is_active === true);
+    });
+    const otherVideos = localVideos.filter(v => {
+        const role = v.role || (v.category === 'hero_background' ? 'hero' : v.category);
+        return role !== 'hero' && (v.is_active === undefined || v.is_active === true);
+    });
 
     return (
         <DndContext

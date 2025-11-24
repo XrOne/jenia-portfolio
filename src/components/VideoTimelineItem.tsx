@@ -34,7 +34,7 @@ export const VideoTimelineItem: React.FC<VideoTimelineItemProps> = ({
         opacity: isDragging ? 0.5 : 1,
     };
 
-    const isHero = video.category === 'hero_background';
+
 
     return (
         <div
@@ -66,32 +66,35 @@ export const VideoTimelineItem: React.FC<VideoTimelineItemProps> = ({
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3">
-                    {/* Category Selector */}
+                    {/* Role Selector */}
                     <div className="flex items-center gap-2 bg-black/50 rounded-lg px-2 py-1 border border-white/10">
-                        <span className="text-xs text-gray-400 uppercase tracking-wider">Type</span>
+                        <span className="text-xs text-gray-400 uppercase tracking-wider">Rôle</span>
                         <select
                             className="bg-transparent text-sm text-cyan-400 focus:outline-none cursor-pointer"
-                            value={video.category || 'hero_background'}
+                            value={video.role || video.category === 'hero_background' ? 'hero' : video.category || 'hero'}
                             onChange={(e) => onCategoryChange(video.id, e.target.value as any)}
                         >
-                            <option value="hero_background">Backscreen (Hero)</option>
-                            <option value="experience">Experience</option>
+                            <option value="hero">Backscreen (Hero)</option>
+                            <option value="experience">Expérience</option>
+                            <option value="bts">Behind the Scenes</option>
+                            <option value="podcast">Podcast</option>
+                            <option value="makingof">Making-of</option>
                             <option value="other">Autre</option>
                         </select>
                     </div>
 
-                    {/* Link Selector (Only if not Hero) */}
-                    {!isHero && (
+                    {/* Experience Selector (Only if role is 'experience') */}
+                    {(video.role === 'experience' || video.category === 'experience') && (
                         <div className="flex items-center gap-2 bg-black/50 rounded-lg px-2 py-1 border border-white/10">
                             <Link2 size={12} className="text-gray-400" />
                             <select
                                 className="bg-transparent text-sm text-gray-300 focus:outline-none cursor-pointer max-w-[200px]"
-                                value={video.linked_experience_id || ''}
+                                value={video.target_slug || video.linked_experience_id || ''}
                                 onChange={(e) => onLinkToExperience(video.id, e.target.value)}
                             >
                                 <option value="">Non lié</option>
                                 {experiences.map(exp => (
-                                    <option key={exp.id} value={exp.id}>{exp.title}</option>
+                                    <option key={exp.id} value={exp.slug}>{exp.title}</option>
                                 ))}
                             </select>
                         </div>
