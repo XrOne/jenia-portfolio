@@ -42,7 +42,13 @@ export const VideoUploader: React.FC<VideoUploaderProps> = ({ onUploadComplete }
         ));
 
         try {
-            const fileName = `video-${Date.now()}-${file.name}`;
+            // Sanitize filename: remove accents and special chars
+            const sanitizedName = file.name
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '') // Remove accents
+                .replace(/[^a-zA-Z0-9.-]/g, '_'); // Replace special chars with _
+
+            const fileName = `video-${Date.now()}-${sanitizedName}`;
 
             // Upload to storage
             const { error: uploadError } = await supabase.storage
