@@ -21,7 +21,7 @@ export const MakingOfSection: React.FC<MakingOfSectionProps> = ({ videoId }) => 
             .single();
 
         if (data) {
-            setVideoUrl(data.public_url);
+            setVideoUrl((data as any).public_url);
         }
     };
 

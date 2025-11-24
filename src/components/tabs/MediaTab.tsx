@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Upload, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import type { Experience, MediaVideo } from '../../lib/types';
 import { supabase } from '../../lib/supabaseClient';
 

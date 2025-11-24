@@ -3,10 +3,10 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import type { Experience } from '../lib/types';
-import { DemoSection } from './experience/DemoSection';
-import { NotebookPodcastSection } from './experience/NotebookPodcastSection';
-import { MakingOfSection } from './experience/MakingOfSection';
-import { StoryTimeline } from './experience/StoryTimeline';
+import { DemoSection } from '../components/experience/DemoSection';
+import { NotebookPodcastSection } from '../components/experience/NotebookPodcastSection';
+import { MakingOfSection } from '../components/experience/MakingOfSection';
+import { StoryTimeline } from '../components/experience/StoryTimeline';
 
 export const ExperienceDetail: React.FC = () => {
     const { slug } = useParams<{ slug: string }>();
@@ -30,18 +30,18 @@ export const ExperienceDetail: React.FC = () => {
             .single();
 
         if (data) {
-            setExperience(data);
+            setExperience(data as Experience);
 
             // Fetch hero video if hero_video_id is set
-            if (data.hero_video_id) {
+            if ((data as any).hero_video_id) {
                 const { data: videoData } = await supabase
                     .from('media_videos')
                     .select('public_url')
-                    .eq('id', data.hero_video_id)
+                    .eq('id', (data as any).hero_video_id)
                     .single();
 
                 if (videoData) {
-                    setHeroVideoUrl(videoData.public_url);
+                    setHeroVideoUrl((videoData as any).public_url);
                 }
             }
         }
