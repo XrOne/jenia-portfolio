@@ -3,7 +3,7 @@ import { Save } from 'lucide-react';
 import type { Experience } from '../lib/types';
 import { SummaryTab } from './tabs/SummaryTab';
 import { MediaTab } from './tabs/MediaTab';
-import { Demo Tab } from './tabs/DemoTab';
+import { DemoTab } from './tabs/DemoTab';
 import { NarrationTab } from './tabs/NarrationTab';
 import { LinksTab } from './tabs/LinksTab';
 
@@ -48,8 +48,8 @@ export const ExperienceEditor: React.FC<ExperienceEditorProps> = ({ experience, 
                         type="button"
                         onClick={() => setActiveTab(tab.id)}
                         className={`px-4 py-2 font-medium transition-colors ${activeTab === tab.id
-                                ? 'border-b-2 border-cyan-500 text-cyan-500'
-                                : 'text-gray-400 hover:text-white'
+                            ? 'border-b-2 border-cyan-500 text-cyan-500'
+                            : 'text-gray-400 hover:text-white'
                             }`}
                     >
                         {tab.label}
