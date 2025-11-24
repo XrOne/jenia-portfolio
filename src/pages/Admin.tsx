@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LogOut, Upload, Film, Image as ImageIcon, Edit2, Trash2, Briefcase } from 'lucide-react';
+import { LogOut, Upload, Film, Image as ImageIcon, Edit2, Trash2 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import type { Experience } from '../lib/types';
 import { VideoUploader } from '../components/VideoUploader';
@@ -78,40 +78,6 @@ export const Admin: React.FC = () => {
     }
 
     // CRUD Experiences
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-        const { name, value } = e.target;
-        setFormData(prev => ({ ...prev, [name]: value }));
-    };
-
-    const handleTagsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const tags = e.target.value.split(',').map(t => t.trim());
-        setFormData(prev => ({ ...prev, tags }));
-    };
-
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        try {
-            if (editingId) {
-                const { error } = await (supabase
-                    .from('experiences') as any)
-                    .update(formData)
-                    .eq('id', editingId);
-                if (error) throw error;
-            } else {
-                const { error } = await (supabase
-                    .from('experiences') as any)
-                    .insert([formData]);
-                if (error) throw error;
-            }
-
-            setFormData({});
-            setEditingId(null);
-            fetchExperiences();
-        } catch (error: any) {
-            alert('Error saving experience: ' + error.message);
-        }
-    };
-
     const handleEdit = (exp: Experience) => {
         setEditingId(exp.id);
         setFormData(exp);
