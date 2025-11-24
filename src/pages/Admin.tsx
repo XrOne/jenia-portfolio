@@ -22,7 +22,6 @@ export const Admin: React.FC = () => {
     const [experiences, setExperiences] = useState<Experience[]>([]);
     const [videos, setVideos] = useState<any[]>([]); // Lifted state
     const [editingId, setEditingId] = useState<string | null>(null);
-    const [formData, setFormData] = useState<Partial<Experience>>({});
 
     // Active tab
     const [activeTab, setActiveTab] = useState<'videos' | 'experiences'>('videos');
@@ -80,7 +79,6 @@ export const Admin: React.FC = () => {
     // CRUD Experiences
     const handleEdit = (exp: Experience) => {
         setEditingId(exp.id);
-        setFormData(exp);
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
@@ -217,13 +215,11 @@ export const Admin: React.FC = () => {
                                             alert('Error saving experience: ' + error.message);
                                         } else {
                                             setEditingId(null);
-                                            setFormData({});
                                             fetchExperiences();
                                         }
                                     }}
                                     onCancel={() => {
                                         setEditingId(null);
-                                        setFormData({});
                                     }}
                                 />
                             </div>
