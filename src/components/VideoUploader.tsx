@@ -92,6 +92,17 @@ export const VideoUploader: React.FC<VideoUploaderProps> = ({ onUploadComplete }
         setUploads(prev => prev.filter((_, i) => i !== index));
     };
 
+    // Auto-clear successful uploads
+    React.useEffect(() => {
+        const successfulUploads = uploads.filter(u => u.status === 'success');
+        if (successfulUploads.length > 0) {
+            const timer = setTimeout(() => {
+                setUploads(prev => prev.filter(u => u.status !== 'success'));
+            }, 2000);
+            return () => clearTimeout(timer);
+        }
+    }, [uploads]);
+
     return (
         <div className="space-y-4">
             {/* Drop Zone */}

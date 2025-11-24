@@ -123,26 +123,79 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({ experiences, onRef
         );
     }
 
+    const heroVideos = videos.filter(v => v.category === 'hero_background' || !v.category);
+    const otherVideos = videos.filter(v => v.category && v.category !== 'hero_background');
+
     return (
         <DndContext
             sensors={sensors}
             collisionDetection={closestCenter}
             onDragEnd={handleDragEnd}
         >
-            <SortableContext items={videos} strategy={verticalListSortingStrategy}>
-                <div className="space-y-3">
-                    {videos.map((video: MediaVideo) => (
-                        <VideoTimelineItem
-                            key={video.id}
-                            video={video}
-                            experiences={experiences}
-                            onDelete={handleDelete}
-                            onLinkToExperience={handleLinkToExperience}
-                            onCategoryChange={handleCategoryChange}
-                        />
-                    ))}
+            <div className="space-y-8">
+                {/* Hero / Backscreen Section */}
+                <div className="bg-black/20 p-4 rounded-xl border border-white/5">
+                    <h3 className="text-lg font-bold mb-4 text-cyan-400 flex items-center gap-2">
+                        <Film size={20} />
+                        Backscreen (Hero) - Ordre de lecture
+                    </h3>
+                    <p className="text-sm text-gray-500 mb-4">
+                        Ces vidéos se joueront les unes après les autres sur la page d'accueil.
+                        Glissez-déposez pour changer l'ordre.
+                    </p>
+
+                    <SortableContext items={heroVideos} strategy={verticalListSortingStrategy}>
+                        <div className="space-y-3">
+                            {heroVideos.map((video: MediaVideo) => (
+                                <VideoTimelineItem
+                                    key={video.id}
+                                    video={video}
+                                    experiences={experiences}
+                                    onDelete={handleDelete}
+                                    onLinkToExperience={handleLinkToExperience}
+                                    onCategoryChange={handleCategoryChange}
+                                />
+                            ))}
+                            {heroVideos.length === 0 && (
+                                <div className="text-center py-8 text-gray-600 italic border border-dashed border-white/10 rounded">
+                                    Aucune vidéo Backscreen
+                                </div>
+                            )}
+                        </div>
+                    </SortableContext>
                 </div>
-            </SortableContext>
+
+                {/* Other Videos Section */}
+                <div className="bg-black/20 p-4 rounded-xl border border-white/5">
+                    <h3 className="text-lg font-bold mb-4 text-purple-400 flex items-center gap-2">
+                        <Film size={20} />
+                        Bibliothèque & Experiences
+                    </h3>
+                    <p className="text-sm text-gray-500 mb-4">
+                        Vidéos liées à des expériences ou en attente.
+                    </p>
+
+                    <SortableContext items={otherVideos} strategy={verticalListSortingStrategy}>
+                        <div className="space-y-3">
+                            {otherVideos.map((video: MediaVideo) => (
+                                <VideoTimelineItem
+                                    key={video.id}
+                                    video={video}
+                                    experiences={experiences}
+                                    onDelete={handleDelete}
+                                    onLinkToExperience={handleLinkToExperience}
+                                    onCategoryChange={handleCategoryChange}
+                                />
+                            ))}
+                            {otherVideos.length === 0 && (
+                                <div className="text-center py-8 text-gray-600 italic border border-dashed border-white/10 rounded">
+                                    Aucune autre vidéo
+                                </div>
+                            )}
+                        </div>
+                    </SortableContext>
+                </div>
+            </div>
         </DndContext>
     );
 };

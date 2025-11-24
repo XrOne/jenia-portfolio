@@ -34,76 +34,83 @@ export const VideoTimelineItem: React.FC<VideoTimelineItemProps> = ({
         opacity: isDragging ? 0.5 : 1,
     };
 
-    const linkedExp = experiences.find(e => e.id === video.linked_experience_id);
+    const isHero = video.category === 'hero_background';
 
     return (
         <div
             ref={setNodeRef}
             style={style}
-            className="flex items-center gap-3 p-4 bg-neutral-900 rounded-xl border border-white/10 hover:border-cyan-500/50 transition-colors"
+            className="flex items-center gap-4 p-4 bg-neutral-900 rounded-xl border border-white/10 hover:border-cyan-500/50 transition-colors group"
         >
             {/* Drag Handle */}
-            <div {...attributes} {...listeners} className="cursor-grab active:cursor-grabbing text-gray-400 hover:text-white">
+            <div {...attributes} {...listeners} className="cursor-grab active:cursor-grabbing text-gray-500 hover:text-white p-2">
                 <GripVertical size={20} />
             </div>
 
             {/* Video Preview */}
-            <video
-                src={video.public_url}
-                className="w-32 h-20 object-cover rounded border border-white/10"
-                muted
-            />
-
-            {/* Info */}
-            <div className="flex-1 min-w-0">
-                <p className="font-medium truncate">{video.filename}</p>
-                {video.linked_experience_id && linkedExp && (
-                    <p className="text-sm text-cyan-400 flex items-center gap-1 mt-1">
-                        <Link2 size={14} /> Lié à : {linkedExp.title}
-                    </p>
-                )}
-                {!video.linked_experience_id && (
-                    <p className="text-sm text-gray-500">Non lié</p>
-                )}
+            <div className="relative">
+                <video
+                    src={video.public_url}
+                    className="w-40 h-24 object-cover rounded-lg border border-white/10 bg-black"
+                    muted
+                />
+                <div className="absolute bottom-1 right-1 bg-black/60 backdrop-blur px-2 py-0.5 rounded text-[10px] text-white font-mono">
+                    MP4
+                </div>
             </div>
 
-            {/* Actions */}
-            <div className="flex items-center gap-2">
-                {/* Category Dropdown */}
-                <select
-                    className="bg-black border border-white/20 rounded px-3 py-2 text-sm max-w-[150px]"
-                    value={video.category || 'hero_background'}
-                    onChange={(e) => onCategoryChange(video.id, e.target.value as any)}
-                >
-                    <option value="hero_background">Backscreen (Hero)</option>
-                    <option value="experience">Experience</option>
-                    <option value="other">Autre</option>
-                </select>
+            {/* Main Info */}
+            <div className="flex-1 min-w-0 flex flex-col gap-2">
+                <p className="font-medium text-white truncate" title={video.filename}>
+                    {video.filename}
+                </p>
 
-                {/* Link to Experience Dropdown */}
-                <select
-                    className="bg-black border border-white/20 rounded px-3 py-2 text-sm max-w-[150px]"
-                    value={video.linked_experience_id || ''}
-                    onChange={(e) => onLinkToExperience(video.id, e.target.value)}
-                >
-                    <option value="">Sans lien</option>
-                    {experiences.map(exp => (
-                        <option key={exp.id} value={exp.id}>{exp.title}</option>
-                    ))}
-                </select>
+                <div className="flex flex-wrap items-center gap-3">
+                    {/* Category Selector */}
+                    <div className="flex items-center gap-2 bg-black/50 rounded-lg px-2 py-1 border border-white/10">
+                        <span className="text-xs text-gray-400 uppercase tracking-wider">Type</span>
+                        <select
+                            className="bg-transparent text-sm text-cyan-400 focus:outline-none cursor-pointer"
+                            value={video.category || 'hero_background'}
+                            onChange={(e) => onCategoryChange(video.id, e.target.value as any)}
+                        >
+                            <option value="hero_background">Backscreen (Hero)</option>
+                            <option value="experience">Experience</option>
+                            <option value="other">Autre</option>
+                        </select>
+                    </div>
 
-                {/* Delete */}
-                <button
-                    onClick={() => {
-                        if (confirm(`Supprimer "${video.filename}" ?`)) {
-                            onDelete(video.id);
-                        }
-                    }}
-                    className="p-2 bg-red-600/20 hover:bg-red-600 rounded transition-colors"
-                >
-                    <Trash2 size={16} className="text-red-400" />
-                </button>
+                    {/* Link Selector (Only if not Hero) */}
+                    {!isHero && (
+                        <div className="flex items-center gap-2 bg-black/50 rounded-lg px-2 py-1 border border-white/10">
+                            <Link2 size={12} className="text-gray-400" />
+                            <select
+                                className="bg-transparent text-sm text-gray-300 focus:outline-none cursor-pointer max-w-[200px]"
+                                value={video.linked_experience_id || ''}
+                                onChange={(e) => onLinkToExperience(video.id, e.target.value)}
+                            >
+                                <option value="">Non lié</option>
+                                {experiences.map(exp => (
+                                    <option key={exp.id} value={exp.id}>{exp.title}</option>
+                                ))}
+                            </select>
+                        </div>
+                    )}
+                </div>
             </div>
+
+            {/* Delete Action */}
+            <button
+                onClick={() => {
+                    if (confirm(`Supprimer "${video.filename}" ?`)) {
+                        onDelete(video.id);
+                    }
+                }}
+                className="p-3 bg-red-500/10 hover:bg-red-500/20 text-red-500 rounded-lg transition-colors opacity-0 group-hover:opacity-100"
+                title="Supprimer la vidéo"
+            >
+                <Trash2 size={18} />
+            </button>
         </div>
     );
 };
