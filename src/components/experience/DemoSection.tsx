@@ -7,7 +7,7 @@ interface DemoSectionProps {
     requiredApiKeyName?: string | null;
 }
 
-export const DemoSection: React.FC<DemoSectionProps> = ({ demoType, demo Url, requiredApiKeyName }) => {
+export const DemoSection: React.FC<DemoSectionProps> = ({ demoType, demoUrl, requiredApiKeyName }) => {
     const [apiKey, setApiKey] = useState('');
     const [showDemo, setShowDemo] = useState(!requiredApiKeyName);
 

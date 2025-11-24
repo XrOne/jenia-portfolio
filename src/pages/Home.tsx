@@ -1,78 +1,78 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Navbar } from '../components/Navbar';
 import { Hero } from '../components/Hero';
-import { ProjectsSection } from '../components/ProjectsSection';
 import { Footer } from '../components/Footer';
-import { ProjectDetailModal } from '../components/ProjectDetailModal';
+import { ExperienceCard } from '../components/ExperienceCard';
 import { supabase } from '../lib/supabaseClient';
-import type { SiteSettings, ProjectDisplay } from '../lib/types';
-import { experienceToProject } from '../lib/types';
+import type { SiteSettings, Experience } from '../lib/types';
 
 export const Home: React.FC = () => {
+    const navigate = useNavigate();
     const [settings, setSettings] = useState<SiteSettings | null>(null);
-    const [projects, setProjects] = useState<ProjectDisplay[]>([]);
-    const [selectedProject, setSelectedProject] = useState<ProjectDisplay | null>(null);
-    const [loading, setLoading] = useState(true);
+    const [experiences, setExperiences] = useState<Experience[]>([]);
+    const projectsRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        async function fetchData() {
-            try {
-                // Fetch site settings
-                const { data: settingsData } = await supabase
-                    .from('site_settings')
-                    .select('*')
-                    .single();
-
-                if (settingsData) setSettings(settingsData);
-
-                // Fetch published experiences
-                const { data: experiencesData } = await supabase
-                    .from('experiences')
-                    .select('*')
-                    .eq('is_published', true)
-                    .order('created_at', { ascending: false });
-
-                if (experiencesData) {
-                    setProjects(experiencesData.map(experienceToProject));
-                }
-            } catch (error) {
-                console.error('Error fetching data:', error);
-            } finally {
-                setLoading(false);
-            }
-        }
-
-        fetchData();
+        fetchSettings();
+        fetchExperiences();
     }, []);
 
-    if (loading) {
-        return (
-            <div className="min-h-screen bg-black flex items-center justify-center">
-                <div className="text-white text-xl font-mono">Loading...</div>
-            </div>
-        );
+    async function fetchSettings() {
+        const { data } = await supabase.from('site_settings').select('*').single();
+        if (data) setSettings(data);
     }
 
+    async function fetchExperiences() {
+        const { data } = await supabase
+            .from('experiences')
+            .select('*')
+            .eq('is_published', true)
+            .order('created_at', { ascending: false });
+
+        if (data) setExperiences(data);
+    }
+
+    const handleExplore = () => {
+        if (projectsRef.current) {
+            projectsRef.current.scrollIntoView({ behavior: 'smooth' });
+        }
+    };
+
     return (
-        <div className="min-h-screen bg-black text-white font-sans selection:bg-cyan-500/30 selection:text-cyan-100">
+        <div className="min-h-screen bg-black text-white">
             <Navbar />
-            <main>
-                <Hero
-                    settings={settings}
-                    onExplore={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-                />
-                <ProjectsSection
-                    projects={projects}
-                    onSelectProject={setSelectedProject}
-                />
-                <Footer settings={settings} />
-            </main>
-            {selectedProject && (
-                <ProjectDetailModal
-                    project={selectedProject}
-                    onClose={() => setSelectedProject(null)}
-                />
-            )}
+            <Hero settings={settings} onExplore={handleExplore} />
+
+            {/* Experience Grid */}
+            <div ref={projectsRef} className="py-20 bg-gradient-to-b from-black to-gray-900">
+                <div className="max-w-7xl mx-auto px-4">
+                    <div className="text-center mb-12">
+                        <h2 className="text-4xl md:text-5xl font-bold mb-4">Nos Expériences</h2>
+                        <p className="text-xl text-gray-400">
+                            Découvrez nos projets d'intelligence artificielle et workflows créatifs
+                        </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {experiences.map(exp => (
+                            <ExperienceCard
+                                key={exp.id}
+                                experience={exp}
+                                onClick={() => navigate(`/experience/${exp.slug}`)}
+                            />
+                        ))}
+                    </div>
+
+                    {experiences.length === 0 && (
+                        <div className="text-center text-gray-500 py-12">
+                            Aucune expérience publiée pour le moment.
+                        </div>
+                    )}
+                </div>
+            </div>
+
+            <Footer settings={settings} />
         </div>
     );
 };
