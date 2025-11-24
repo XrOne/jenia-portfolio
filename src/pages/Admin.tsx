@@ -196,26 +196,53 @@ export const Admin: React.FC = () => {
                 {/* Experiences Tab */}
                 {activeTab === 'experiences' && (
                     <div className="space-y-8">
+                        {/* Header with New Button */}
+                        <div className="flex justify-between items-center">
+                            <h2 className="text-2xl font-bold">Gérer les Expériences</h2>
+                            {!editingId && (
+                                <button
+                                    onClick={() => setEditingId('new')}
+                                    className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 rounded flex items-center gap-2"
+                                >
+                                    <Edit2 size={18} />
+                                    Nouvelle Expérience
+                                </button>
+                            )}
+                        </div>
+
                         {/* Experience Editor */}
                         {editingId && (
                             <div className="p-6 bg-neutral-900 rounded-xl border border-white/10">
                                 <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
                                     <Edit2 size={24} />
-                                    {editingId ? 'Modifier Experience' : 'Nouvelle Experience'}
+                                    {editingId === 'new' ? 'Nouvelle Experience' : 'Modifier Experience'}
                                 </h2>
                                 <ExperienceEditor
-                                    experience={experiences.find(e => e.id === editingId) || null}
+                                    experience={editingId === 'new' ? {} as Experience : experiences.find(e => e.id === editingId) || null}
                                     onSave={async (data) => {
-                                        const { error } = await (supabase
-                                            .from('experiences') as any)
-                                            .update(data)
-                                            .eq('id', editingId);
+                                        if (editingId === 'new') {
+                                            const { error } = await (supabase
+                                                .from('experiences') as any)
+                                                .insert([data]);
 
-                                        if (error) {
-                                            alert('Error saving experience: ' + error.message);
+                                            if (error) {
+                                                alert('Error creating experience: ' + error.message);
+                                            } else {
+                                                setEditingId(null);
+                                                fetchExperiences();
+                                            }
                                         } else {
-                                            setEditingId(null);
-                                            fetchExperiences();
+                                            const { error } = await (supabase
+                                                .from('experiences') as any)
+                                                .update(data)
+                                                .eq('id', editingId);
+
+                                            if (error) {
+                                                alert('Error saving experience: ' + error.message);
+                                            } else {
+                                                setEditingId(null);
+                                                fetchExperiences();
+                                            }
                                         }
                                     }}
                                     onCancel={() => {
