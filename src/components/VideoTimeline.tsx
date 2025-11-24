@@ -100,6 +100,16 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({ experiences, onRef
         onRefresh();
     }
 
+    async function handleCategoryChange(videoId: string, category: string) {
+        await (supabase
+            .from('media_videos') as any)
+            .update({ category })
+            .eq('id', videoId);
+
+        fetchVideos();
+        onRefresh();
+    }
+
     if (loading) {
         return <div className="text-center text-gray-400 py-8">Chargement...</div>;
     }
@@ -128,6 +138,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({ experiences, onRef
                             experiences={experiences}
                             onDelete={handleDelete}
                             onLinkToExperience={handleLinkToExperience}
+                            onCategoryChange={handleCategoryChange}
                         />
                     ))}
                 </div>

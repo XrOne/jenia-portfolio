@@ -68,6 +68,7 @@ export interface MediaVideo {
     position: number;
     linked_experience_id: string | null;
     created_at: string;
+    category?: 'hero_background' | 'experience' | 'other';
 }
 
 // Client-side display types

@@ -9,13 +9,15 @@ interface VideoTimelineItemProps {
     experiences: Experience[];
     onDelete: (id: string) => void;
     onLinkToExperience: (videoId: string, expId: string) => void;
+    onCategoryChange: (videoId: string, category: 'hero_background' | 'experience' | 'other') => void;
 }
 
 export const VideoTimelineItem: React.FC<VideoTimelineItemProps> = ({
     video,
     experiences,
     onDelete,
-    onLinkToExperience
+    onLinkToExperience,
+    onCategoryChange
 }) => {
     const {
         attributes,
@@ -67,9 +69,20 @@ export const VideoTimelineItem: React.FC<VideoTimelineItemProps> = ({
 
             {/* Actions */}
             <div className="flex items-center gap-2">
+                {/* Category Dropdown */}
+                <select
+                    className="bg-black border border-white/20 rounded px-3 py-2 text-sm max-w-[150px]"
+                    value={video.category || 'hero_background'}
+                    onChange={(e) => onCategoryChange(video.id, e.target.value as any)}
+                >
+                    <option value="hero_background">Backscreen (Hero)</option>
+                    <option value="experience">Experience</option>
+                    <option value="other">Autre</option>
+                </select>
+
                 {/* Link to Experience Dropdown */}
                 <select
-                    className="bg-black border border-white/20 rounded px-3 py-2 text-sm"
+                    className="bg-black border border-white/20 rounded px-3 py-2 text-sm max-w-[150px]"
                     value={video.linked_experience_id || ''}
                     onChange={(e) => onLinkToExperience(video.id, e.target.value)}
                 >
