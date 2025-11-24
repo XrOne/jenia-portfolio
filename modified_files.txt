@@ -1,1 +1,0 @@
-docs/VERCEL_ENV_VARS.md

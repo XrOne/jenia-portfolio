@@ -1,5 +1,0 @@
-commit fc59589eecef52faa9cbaadf4c4686e23cc6e37e
-Author: Votre Nom <68551975+XrOne@users.noreply.github.com>
-Date:   Sun Nov 23 04:26:10 2025 +0100
-
-    modif runtime
