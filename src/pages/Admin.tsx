@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { LogOut, Upload, Film, Image as ImageIcon, Plus, Edit2, Trash2, Save, X } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
-import type { Experience, SiteSettings } from '../lib/types';
+import type { Experience } from '../lib/types';
 import { VideoUploader } from '../components/VideoUploader';
 import { VideoTimeline } from '../components/VideoTimeline';
 import { ExperienceImageUploader } from '../components/ExperienceImageUploader';
@@ -81,14 +81,14 @@ export const Admin: React.FC = () => {
         e.preventDefault();
         try {
             if (editingId) {
-                const { error } = await supabase
-                    .from('experiences')
+                const { error } = await (supabase
+                    .from('experiences') as any)
                     .update(formData)
                     .eq('id', editingId);
                 if (error) throw error;
             } else {
-                const { error } = await supabase
-                    .from('experiences')
+                const { error } = await (supabase
+                    .from('experiences') as any)
                     .insert([formData]);
                 if (error) throw error;
             }
@@ -172,8 +172,8 @@ export const Admin: React.FC = () => {
                     <button
                         onClick={() => setActiveTab('videos')}
                         className={`px-6 py-3 font-medium transition-colors ${activeTab === 'videos'
-                                ? 'border-b-2 border-cyan-500 text-cyan-500'
-                                : 'text-gray-400 hover:text-white'
+                            ? 'border-b-2 border-cyan-500 text-cyan-500'
+                            : 'text-gray-400 hover:text-white'
                             }`}
                     >
                         <Film size={18} className="inline mr-2" />
@@ -182,8 +182,8 @@ export const Admin: React.FC = () => {
                     <button
                         onClick={() => setActiveTab('experiences')}
                         className={`px-6 py-3 font-medium transition-colors ${activeTab === 'experiences'
-                                ? 'border-b-2 border-cyan-500 text-cyan-500'
-                                : 'text-gray-400 hover:text-white'
+                            ? 'border-b-2 border-cyan-500 text-cyan-500'
+                            : 'text-gray-400 hover:text-white'
                             }`}
                     >
                         <ImageIcon size={18} className="inline mr-2" />

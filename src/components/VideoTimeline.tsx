@@ -62,8 +62,8 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({ experiences, onRef
             // Update positions in database
             await Promise.all(
                 newVideos.map((video: MediaVideo, index: number) =>
-                    supabase
-                        .from('media_videos')
+                    (supabase
+                        .from('media_videos') as any)
                         .update({ position: index })
                         .eq('id', video.id)
                 )
@@ -91,8 +91,8 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({ experiences, onRef
     }
 
     async function handleLinkToExperience(videoId: string, expId: string) {
-        await supabase
-            .from('media_videos')
+        await (supabase
+            .from('media_videos') as any)
             .update({ linked_experience_id: expId || null })
             .eq('id', videoId);
 

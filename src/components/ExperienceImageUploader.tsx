@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Upload, X, Image as ImageIcon } from 'lucide-react';
+import { X, Image as ImageIcon } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import type { Experience } from '../lib/types';
 
@@ -46,8 +46,8 @@ export const ExperienceImageUploader: React.FC<ExperienceImageUploaderProps> = (
                 .getPublicUrl(filePath);
 
             // Update experience
-            const { error: updateError } = await supabase
-                .from('experiences')
+            const { error: updateError } = await (supabase
+                .from('experiences') as any)
                 .update({ background_image_url: publicUrl })
                 .eq('id', experience.id);
 
@@ -78,8 +78,8 @@ export const ExperienceImageUploader: React.FC<ExperienceImageUploaderProps> = (
                 .remove([path]);
 
             // Update experience
-            await supabase
-                .from('experiences')
+            await (supabase
+                .from('experiences') as any)
                 .update({ background_image_url: null })
                 .eq('id', experience.id);
 

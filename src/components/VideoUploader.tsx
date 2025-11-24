@@ -57,8 +57,8 @@ export const VideoUploader: React.FC<VideoUploaderProps> = ({ onUploadComplete }
                 .getPublicUrl(fileName);
 
             // Save to media_videos table
-            const { error: dbError } = await supabase
-                .from('media_videos')
+            const { error: dbError } = await (supabase
+                .from('media_videos') as any)
                 .insert({
                     filename: file.name,
                     storage_path: fileName,
@@ -98,8 +98,8 @@ export const VideoUploader: React.FC<VideoUploaderProps> = ({ onUploadComplete }
                     if (e.dataTransfer.files) handleFiles(e.dataTransfer.files);
                 }}
                 className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors ${isDragging
-                        ? 'border-cyan-500 bg-cyan-500/10'
-                        : 'border-white/20 hover:border-white/40'
+                    ? 'border-cyan-500 bg-cyan-500/10'
+                    : 'border-white/20 hover:border-white/40'
                     }`}
             >
                 <Upload size={48} className="mx-auto mb-4 text-gray-400" />
