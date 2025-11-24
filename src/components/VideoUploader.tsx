@@ -18,59 +18,50 @@ export const VideoUploader: React.FC<VideoUploaderProps> = ({ onUploadComplete }
     const [uploads, setUploads] = useState<UploadItem[]>([]);
     const [isDragging, setIsDragging] = useState(false);
 
-    const handleFiles = (files: FileList) => {
+    const handleFiles = async (files: FileList) => {
         const videoFiles = Array.from(files).filter(f => f.type.startsWith('video/'));
-        const newUploads: UploadItem[] = videoFiles.map(file => ({
-            file,
-            progress: 0,
-            status: 'pending',
-            preview: URL.createObjectURL(file)
-        }));
-        setUploads(prev => [...prev, ...newUploads]);
 
-        // Start uploading immediately
-        newUploads.forEach((_, index) => {
-            uploadVideo(uploads.length + index);
-        });
+        for (const file of videoFiles) {
+            const newUpload: UploadItem = {
+                file,
+                progress: 0,
+                status: 'pending',
+                preview: URL.createObjectURL(file)
+            };
+
+            setUploads(prev => [...prev, newUpload]);
+            await uploadVideo(file);
+        }
     };
 
-    const uploadVideo = async (index: number) => {
-        const upload = uploads[index];
-        if (!upload) return;
+    const uploadVideo = async (file: File) => {
+        const index = uploads.length;
 
         setUploads(prev => prev.map((u, i) =>
-            i === index ? { ...u, status: 'uploading' } : u
+            i === index ? { ...u, status: 'uploading' as const, progress: 50 } : u
         ));
 
         try {
-            const fileName = `video-${Date.now()}-${upload.file.name}`;
-            const filePath = `videos/${fileName}`;
+            const fileName = `video-${Date.now()}-${file.name}`;
 
             // Upload to storage
             const { error: uploadError } = await supabase.storage
                 .from('videos')
-                .upload(filePath, upload.file, {
-                    onUploadProgress: (progress: { loaded: number; total: number }) => {
-                        const percent = Math.round((progress.loaded / progress.total) * 100);
-                        setUploads(prev => prev.map((u, i) =>
-                            i === index ? { ...u, progress: percent } : u
-                        ));
-                    }
-                });
+                .upload(fileName, file);
 
             if (uploadError) throw uploadError;
 
             // Get public URL
             const { data: { publicUrl } } = supabase.storage
                 .from('videos')
-                .getPublicUrl(filePath);
+                .getPublicUrl(fileName);
 
             // Save to media_videos table
             const { error: dbError } = await supabase
                 .from('media_videos')
                 .insert({
-                    filename: upload.file.name,
-                    storage_path: filePath,
+                    filename: file.name,
+                    storage_path: fileName,
                     public_url: publicUrl,
                     position: index
                 });
@@ -78,20 +69,20 @@ export const VideoUploader: React.FC<VideoUploaderProps> = ({ onUploadComplete }
             if (dbError) throw dbError;
 
             setUploads(prev => prev.map((u, i) =>
-                i === index ? { ...u, status: 'success', progress: 100 } : u
+                i === index ? { ...u, status: 'success' as const, progress: 100 } : u
             ));
 
             onUploadComplete();
         } catch (error: any) {
             setUploads(prev => prev.map((u, i) =>
-                i === index ? { ...u, status: 'error', error: error.message } : u
+                i === index ? { ...u, status: 'error' as const, error: error.message } : u
             ));
         }
     };
 
     const removeUpload = (index: number) => {
         const upload = uploads[index];
-        if (upload.preview) URL.revokeObjectURL(upload.preview);
+        if (upload?.preview) URL.revokeObjectURL(upload.preview);
         setUploads(prev => prev.filter((_, i) => i !== index));
     };
 

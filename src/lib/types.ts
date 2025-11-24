@@ -105,7 +105,7 @@ export function experienceToProject(exp: Experience): ProjectDisplay {
             mode: exp.app_mode || 'link',
             url: exp.app_url || '',
             requiredKey: exp.required_api_key_name || '',
-            placeholderImage: exp.placeholder_image_url || '',
+            placeholderImage: exp.background_image_url || exp.placeholder_image_url || '',
         },
         story: {
             intro: exp.story_intro || '',

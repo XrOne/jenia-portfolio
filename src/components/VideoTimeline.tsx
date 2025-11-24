@@ -6,7 +6,6 @@ import {
     PointerSensor,
     useSensor,
     useSensors,
-    DragEndEvent
 } from '@dnd-kit/core';
 import {
     arrayMove,
@@ -50,19 +49,19 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({ experiences, onRef
         setLoading(false);
     }
 
-    async function handleDragEnd(event: DragEndEvent) {
+    async function handleDragEnd(event: any) {
         const { active, over } = event;
 
         if (over && active.id !== over.id) {
-            const oldIndex = videos.findIndex(v => v.id === active.id);
-            const newIndex = videos.findIndex(v => v.id === over.id);
+            const oldIndex = videos.findIndex((v: MediaVideo) => v.id === active.id);
+            const newIndex = videos.findIndex((v: MediaVideo) => v.id === over.id);
 
             const newVideos = arrayMove(videos, oldIndex, newIndex);
             setVideos(newVideos);
 
             // Update positions in database
             await Promise.all(
-                newVideos.map((video, index) =>
+                newVideos.map((video: MediaVideo, index: number) =>
                     supabase
                         .from('media_videos')
                         .update({ position: index })
@@ -73,7 +72,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({ experiences, onRef
     }
 
     async function handleDelete(id: string) {
-        const video = videos.find(v => v.id === id);
+        const video = videos.find((v: MediaVideo) => v.id === id);
         if (!video) return;
 
         // Delete from storage
@@ -122,7 +121,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({ experiences, onRef
         >
             <SortableContext items={videos} strategy={verticalListSortingStrategy}>
                 <div className="space-y-3">
-                    {videos.map((video) => (
+                    {videos.map((video: MediaVideo) => (
                         <VideoTimelineItem
                             key={video.id}
                             video={video}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Mail, Youtube } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 import { PillButton } from './PillButton';
 import type { SiteSettings } from '../lib/types';
 
@@ -19,13 +19,20 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => (
                 loop
                 muted
                 playsInline
+                preload="auto"
+                onEnded={(e) => {
+                    e.currentTarget.currentTime = 0;
+                    e.currentTarget.play();
+                }}
                 className="w-full h-full object-cover"
-                poster="https://images.unsplash.com/photo-1534239143101-1b1c627395c5?q=80&w=2000&auto=format&fit=crop"
+                style={{
+                    willChange: 'transform',
+                    transform: 'translateZ(0)',
+                }}
             >
                 {settings?.background_video_url && (
                     <source src={settings.background_video_url} type="video/mp4" />
                 )}
-                Votre navigateur ne supporte pas la vidéo.
             </video>
         </div>
 
@@ -38,13 +45,20 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => (
                 </span>
             </div>
 
-            <h1 className="text-[15vw] md:text-[10rem] font-black tracking-tighter leading-none text-white mix-blend-overlay opacity-90 select-none animate-in zoom-in duration-1000">
-                {settings?.hero_title || 'JENIA'}
-            </h1>
-
-            <h1 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[15vw] md:text-[10rem] font-black tracking-tighter leading-none text-cyan-500 opacity-20 blur-lg pointer-events-none select-none">
-                {settings?.hero_title || 'JENIA'}
-            </h1>
+            {/* Logo JenIAL */}
+            <div className="relative mb-8 animate-in zoom-in duration-1000">
+                <img
+                    src="/jenial-logo.png"
+                    alt="JenIAL"
+                    className="w-[40vw] md:w-[20rem] h-auto object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]"
+                />
+                {/* Reflection/Glow effect behind */}
+                <img
+                    src="/jenial-logo.png"
+                    alt=""
+                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[45vw] md:w-[22rem] h-auto object-contain blur-xl opacity-30 pointer-events-none"
+                />
+            </div>
 
             <p className="mt-8 text-lg md:text-xl text-gray-200 font-light max-w-2xl mx-auto leading-relaxed drop-shadow-md">
                 {settings?.hero_subtitle || 'Exploration créative et workflows automatisés. L\'intelligence artificielle au service de la narration.'}
@@ -55,11 +69,8 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => (
                 <PillButton onClick={onExplore} icon={ArrowRight} variant="primary">
                     Explorer le Lab
                 </PillButton>
-                <PillButton href={`mailto:${settings?.email || 'hello@jenia.ai'}`} icon={Mail}>
+                <PillButton href={`mailto:${settings?.email || 'charles.desgrottes@studioxr.one'}`} icon={Mail}>
                     Contact
-                </PillButton>
-                <PillButton href={settings?.youtube_url || '#'} icon={Youtube}>
-                    Demo Reel
                 </PillButton>
             </div>
         </div>

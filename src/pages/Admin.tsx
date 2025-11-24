@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LogOut, Upload, Plus, Edit2, Trash2, Save, X, CheckCircle } from 'lucide-react';
+import { LogOut, Upload, Film, Image as ImageIcon, Plus, Edit2, Trash2, Save, X } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import type { Experience, SiteSettings } from '../lib/types';
+import { VideoUploader } from '../components/VideoUploader';
+import { VideoTimeline } from '../components/VideoTimeline';
+import { ExperienceImageUploader } from '../components/ExperienceImageUploader';
 
 export const Admin: React.FC = () => {
     const navigate = useNavigate();
@@ -14,19 +17,13 @@ export const Admin: React.FC = () => {
     const [password, setPassword] = useState('');
     const [loginError, setLoginError] = useState('');
 
-    // Site settings
-    const [currentSettings, setCurrentSettings] = useState<SiteSettings | null>(null);
-
     // Experiences state
     const [experiences, setExperiences] = useState<Experience[]>([]);
     const [editingId, setEditingId] = useState<string | null>(null);
     const [formData, setFormData] = useState<Partial<Experience>>({});
 
-    // Video upload state
-    const [uploadingVideo, setUploadingVideo] = useState(false);
-    const [videoFile, setVideoFile] = useState<File | null>(null);
-    const [videoPreview, setVideoPreview] = useState<string | null>(null);
-    const [uploadSuccess, setUploadSuccess] = useState(false);
+    // Active tab
+    const [activeTab, setActiveTab] = useState<'videos' | 'experiences'>('videos');
 
     useEffect(() => {
         checkUser();
@@ -35,18 +32,8 @@ export const Admin: React.FC = () => {
     useEffect(() => {
         if (user) {
             fetchExperiences();
-            fetchSiteSettings();
         }
     }, [user]);
-
-    // Preview video on selection
-    useEffect(() => {
-        if (videoFile) {
-            const url = URL.createObjectURL(videoFile);
-            setVideoPreview(url);
-            return () => URL.revokeObjectURL(url);
-        }
-    }, [videoFile]);
 
     async function checkUser() {
         const { data: { user } } = await supabase.auth.getUser();
@@ -71,14 +58,6 @@ export const Admin: React.FC = () => {
         navigate('/');
     }
 
-    async function fetchSiteSettings() {
-        const { data } = await supabase
-            .from('site_settings')
-            .select('*')
-            .single();
-        if (data) setCurrentSettings(data);
-    }
-
     async function fetchExperiences() {
         const { data } = await supabase
             .from('experiences')
@@ -87,69 +66,60 @@ export const Admin: React.FC = () => {
         if (data) setExperiences(data);
     }
 
-    async function handleVideoUpload() {
-        if (!videoFile) return;
-        setUploadingVideo(true);
-        setUploadSuccess(false);
+    // CRUD Experiences
+    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+        const { name, value } = e.target;
+        setFormData(prev => ({ ...prev, [name]: value }));
+    };
+
+    const handleTagsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const tags = e.target.value.split(',').map(t => t.trim());
+        setFormData(prev => ({ ...prev, tags }));
+    };
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
         try {
-            const fileName = `background-${Date.now()}.mp4`;
-            const { error: uploadError } = await supabase.storage
-                .from('videos')
-                .upload(fileName, videoFile);
-
-            if (uploadError) throw uploadError;
-
-            const { data: { publicUrl } } = supabase.storage
-                .from('videos')
-                .getPublicUrl(fileName);
-
-            const { data: settingsData } = await supabase
-                .from('site_settings')
-                .select('id')
-                .single();
-
-            if (settingsData) {
-                await supabase
-                    .from('site_settings')
-                    .update({ background_video_url: publicUrl })
-                    .eq('id', settingsData.id);
+            if (editingId) {
+                const { error } = await supabase
+                    .from('experiences')
+                    .update(formData)
+                    .eq('id', editingId);
+                if (error) throw error;
+            } else {
+                const { error } = await supabase
+                    .from('experiences')
+                    .insert([formData]);
+                if (error) throw error;
             }
 
-            setUploadSuccess(true);
-            setVideoFile(null);
-            setVideoPreview(null);
-            fetchSiteSettings();
-            setTimeout(() => setUploadSuccess(false), 3000);
-        } catch (error: any) {
-            alert('❌ Erreur : ' + error.message);
-        } finally {
-            setUploadingVideo(false);
-        }
-    }
-
-    async function handleSaveExperience() {
-        if (!formData.slug || !formData.title) {
-            alert('Slug et titre requis');
-            return;
-        }
-
-        if (editingId) {
-            await supabase.from('experiences').update(formData).eq('id', editingId);
-        } else {
-            await supabase.from('experiences').insert([formData]);
-        }
-
-        setEditingId(null);
-        setFormData({});
-        fetchExperiences();
-    }
-
-    async function handleDelete(id: string) {
-        if (confirm('Supprimer cette expérience ?')) {
-            await supabase.from('experiences').delete().eq('id', id);
+            setFormData({});
+            setEditingId(null);
             fetchExperiences();
+        } catch (error: any) {
+            alert('Error saving experience: ' + error.message);
         }
-    }
+    };
+
+    const handleEdit = (exp: Experience) => {
+        setEditingId(exp.id);
+        setFormData(exp);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const handleDelete = async (id: string) => {
+        if (!confirm('Are you sure you want to delete this experience?')) return;
+        try {
+            const { error } = await supabase
+                .from('experiences')
+                .delete()
+                .eq('id', id);
+            if (error) throw error;
+            fetchExperiences();
+        } catch (error: any) {
+            alert('Error deleting experience: ' + error.message);
+        }
+    };
 
     if (loading) {
         return <div className="min-h-screen bg-black flex items-center justify-center text-white">Loading...</div>;
@@ -197,127 +167,205 @@ export const Admin: React.FC = () => {
                     </button>
                 </div>
 
-                {/* Video Upload Section */}
-                <div className="mb-12 p-6 bg-neutral-900 rounded-xl border border-white/10">
-                    <h2 className="text-2xl font-bold mb-4 flex items-center gap-2"><Upload size={24} /> Upload Background Video</h2>
+                {/* Tabs */}
+                <div className="flex gap-4 mb-8 border-b border-white/10">
+                    <button
+                        onClick={() => setActiveTab('videos')}
+                        className={`px-6 py-3 font-medium transition-colors ${activeTab === 'videos'
+                                ? 'border-b-2 border-cyan-500 text-cyan-500'
+                                : 'text-gray-400 hover:text-white'
+                            }`}
+                    >
+                        <Film size={18} className="inline mr-2" />
+                        Vidéos
+                    </button>
+                    <button
+                        onClick={() => setActiveTab('experiences')}
+                        className={`px-6 py-3 font-medium transition-colors ${activeTab === 'experiences'
+                                ? 'border-b-2 border-cyan-500 text-cyan-500'
+                                : 'text-gray-400 hover:text-white'
+                            }`}
+                    >
+                        <ImageIcon size={18} className="inline mr-2" />
+                        Experiences
+                    </button>
+                </div>
 
-                    {/* Current Video Preview */}
-                    {currentSettings?.background_video_url && (
-                        <div className="mb-4">
-                            <p className="text-sm text-gray-400 mb-2">Vidéo actuelle :</p>
-                            <video
-                                src={currentSettings.background_video_url}
-                                className="w-full max-w-md rounded border border-white/20"
-                                controls
-                                muted
+                {/* Videos Tab */}
+                {activeTab === 'videos' && (
+                    <div className="space-y-8">
+                        {/* Video Uploader */}
+                        <div className="p-6 bg-neutral-900 rounded-xl border border-white/10">
+                            <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+                                <Upload size={24} />
+                                Upload Vidéos
+                            </h2>
+                            <VideoUploader onUploadComplete={fetchExperiences} />
+                        </div>
+
+                        {/* Video Timeline */}
+                        <div className="p-6 bg-neutral-900 rounded-xl border border-white/10">
+                            <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+                                <Film size={24} />
+                                Timeline Vidéos
+                            </h2>
+                            <VideoTimeline
+                                experiences={experiences}
+                                onRefresh={fetchExperiences}
                             />
                         </div>
-                    )}
+                    </div>
+                )}
 
-                    <div className="flex gap-4 items-start">
-                        <div className="flex-1 space-y-3">
-                            <input
-                                type="file"
-                                accept="video/*"
-                                onChange={(e) => setVideoFile(e.currentTarget.files?.[0] || null)}
-                                className="w-full bg-black border border-white/20 rounded px-4 py-3 text-white"
-                            />
+                {/* Experiences Tab */}
+                {activeTab === 'experiences' && (
+                    <div className="space-y-8">
+                        {/* Form */}
+                        <div className="p-6 bg-neutral-900 rounded-xl border border-white/10">
+                            <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
+                                {editingId ? <Edit2 size={24} /> : <Plus size={24} />}
+                                {editingId ? 'Modifier Experience' : 'Nouvelle Experience'}
+                            </h2>
 
-                            {videoPreview && (
-                                <div>
-                                    <p className="text-sm text-cyan-400 mb-2">Aperçu :</p>
-                                    <video
-                                        src={videoPreview}
-                                        className="w-full max-w-md rounded border border-cyan-500/50"
-                                        controls
-                                        muted
+                            <form onSubmit={handleSubmit} className="space-y-4">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <input
+                                        name="title"
+                                        placeholder="Titre"
+                                        value={formData.title || ''}
+                                        onChange={handleInputChange}
+                                        className="bg-black border border-white/20 rounded px-4 py-2 text-white"
+                                        required
+                                    />
+                                    <input
+                                        name="slug"
+                                        placeholder="Slug (ex: mon-projet)"
+                                        value={formData.slug || ''}
+                                        onChange={handleInputChange}
+                                        className="bg-black border border-white/20 rounded px-4 py-2 text-white"
+                                        required
+                                    />
+                                    <input
+                                        name="subtitle"
+                                        placeholder="Sous-titre"
+                                        value={formData.subtitle || ''}
+                                        onChange={handleInputChange}
+                                        className="bg-black border border-white/20 rounded px-4 py-2 text-white"
+                                    />
+                                    <input
+                                        name="tags"
+                                        placeholder="Tags (séparés par des virgules)"
+                                        value={formData.tags?.join(', ') || ''}
+                                        onChange={handleTagsChange}
+                                        className="bg-black border border-white/20 rounded px-4 py-2 text-white"
                                     />
                                 </div>
-                            )}
-                        </div>
 
-                        <button
-                            onClick={handleVideoUpload}
-                            disabled={!videoFile || uploadingVideo}
-                            className="px-6 py-3 bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed rounded font-medium min-w-[120px]"
-                        >
-                            {uploadingVideo ? 'Upload...' : 'Upload'}
-                        </button>
-                    </div>
+                                <textarea
+                                    name="description"
+                                    placeholder="Description"
+                                    value={formData.description || ''}
+                                    onChange={handleInputChange}
+                                    className="w-full bg-black border border-white/20 rounded px-4 py-2 text-white h-32"
+                                />
 
-                    {uploadSuccess && (
-                        <div className="mt-4 p-3 bg-green-500/20 border border-green-500 rounded flex items-center gap-2 text-green-200">
-                            <CheckCircle size={18} />
-                            Vidéo uploadée avec succès ! Rafraîchis la page d'accueil pour voir.
-                        </div>
-                    )}
-                </div>
-
-                {/* Experiences CRUD */}
-                <div className="mb-12">
-                    <div className="flex justify-between items-center mb-6">
-                        <h2 className="text-2xl font-bold">Experiences</h2>
-                        <button
-                            onClick={() => {
-                                setEditingId(null);
-                                setFormData({ tags: [], story_chapters: [], is_published: false });
-                            }}
-                            className="flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-500 rounded"
-                        >
-                            <Plus size={18} /> Nouvelle Expérience
-                        </button>
-                    </div>
-
-                    {/* Form */}
-                    {(editingId !== null || Object.keys(formData).length > 0) && (
-                        <div className="mb-8 p-6 bg-neutral-900 rounded-xl border border-white/10">
-                            <div className="grid grid-cols-2 gap-4">
-                                <input placeholder="Slug (unique)" className="bg-black border border-white/20 rounded px-4 py-2" value={formData.slug || ''} onChange={(e) => setFormData({ ...formData, slug: e.target.value })} />
-                                <input placeholder="Title" className="bg-black border border-white/20 rounded px-4 py-2" value={formData.title || ''} onChange={(e) => setFormData({ ...formData, title: e.target.value })} />
-                                <input placeholder="Subtitle" className="bg-black border border-white/20 rounded px-4 py-2" value={formData.subtitle || ''} onChange={(e) => setFormData({ ...formData, subtitle: e.target.value })} />
-                                <input placeholder="Description" className="bg-black border border-white/20 rounded px-4 py-2" value={formData.description || ''} onChange={(e) => setFormData({ ...formData, description: e.target.value })} />
-                                <input placeholder="Tags (comma separated)" className="bg-black border border-white/20 rounded px-4 py-2" value={(formData.tags || []).join(', ')} onChange={(e) => setFormData({ ...formData, tags: e.target.value.split(',').map(t => t.trim()) })} />
-                                <input placeholder="App URL" className="bg-black border border-white/20 rounded px-4 py-2" value={formData.app_url || ''} onChange={(e) => setFormData({ ...formData, app_url: e.target.value })} />
-                                <select className="bg-black border border-white/20 rounded px-4 py-2" value={formData.app_mode || 'link'} onChange={(e) => setFormData({ ...formData, app_mode: e.target.value as any })}>
-                                    <option value="link">Link</option>
-                                    <option value="embed">Embed</option>
-                                </select>
-                                <label className="flex items-center gap-2">
-                                    <input type="checkbox" checked={formData.is_published || false} onChange={(e) => setFormData({ ...formData, is_published: e.target.checked })} />
-                                    Published
-                                </label>
-                            </div>
-                            <div className="mt-4 flex gap-2">
-                                <button onClick={handleSaveExperience} className="flex items-center gap-2 px-4 py-2 bg-cyan-600 hover:bg-cyan-500 rounded">
-                                    <Save size={18} /> Save
-                                </button>
-                                <button onClick={() => { setEditingId(null); setFormData({}); }} className="flex items-center gap-2 px-4 py-2 bg-gray-600 hover:bg-gray-500 rounded">
-                                    <X size={18} /> Cancel
-                                </button>
-                            </div>
-                        </div>
-                    )}
-
-                    {/* List */}
-                    <div className="space-y-4">
-                        {experiences.map((exp) => (
-                            <div key={exp.id} className="p-4 bg-neutral-900 rounded-xl border border-white/10 flex justify-between items-center">
-                                <div>
-                                    <h3 className="font-bold">{exp.title}</h3>
-                                    <p className="text-sm text-gray-400">{exp.slug} - {exp.is_published ? '✅ Published' : '❌ Draft'}</p>
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <select
+                                        name="app_mode"
+                                        value={formData.app_mode || 'link'}
+                                        onChange={handleInputChange}
+                                        className="bg-black border border-white/20 rounded px-4 py-2 text-white"
+                                    >
+                                        <option value="link">Lien Externe</option>
+                                        <option value="embed">Embed (Iframe)</option>
+                                    </select>
+                                    <input
+                                        name="app_url"
+                                        placeholder="URL de l'app"
+                                        value={formData.app_url || ''}
+                                        onChange={handleInputChange}
+                                        className="bg-black border border-white/20 rounded px-4 py-2 text-white"
+                                    />
+                                    <input
+                                        name="required_api_key_name"
+                                        placeholder="Nom clé API requise (optionnel)"
+                                        value={formData.required_api_key_name || ''}
+                                        onChange={handleInputChange}
+                                        className="bg-black border border-white/20 rounded px-4 py-2 text-white"
+                                    />
                                 </div>
+
+                                <div className="flex items-center gap-4">
+                                    <label className="flex items-center gap-2 cursor-pointer">
+                                        <input
+                                            type="checkbox"
+                                            checked={formData.is_published || false}
+                                            onChange={(e) => setFormData(prev => ({ ...prev, is_published: e.target.checked }))}
+                                            className="w-5 h-5 rounded border-gray-300 text-cyan-600 focus:ring-cyan-500"
+                                        />
+                                        <span>Publié</span>
+                                    </label>
+                                </div>
+
                                 <div className="flex gap-2">
-                                    <button onClick={() => { setEditingId(exp.id); setFormData(exp); }} className="p-2 bg-blue-600 hover:bg-blue-500 rounded">
-                                        <Edit2 size={16} />
+                                    <button type="submit" className="px-6 py-2 bg-cyan-600 hover:bg-cyan-500 rounded flex items-center gap-2">
+                                        <Save size={18} /> Enregistrer
                                     </button>
-                                    <button onClick={() => handleDelete(exp.id)} className="p-2 bg-red-600 hover:bg-red-500 rounded">
-                                        <Trash2 size={16} />
-                                    </button>
+                                    {editingId && (
+                                        <button
+                                            type="button"
+                                            onClick={() => { setEditingId(null); setFormData({}); }}
+                                            className="px-6 py-2 bg-gray-700 hover:bg-gray-600 rounded flex items-center gap-2"
+                                        >
+                                            <X size={18} /> Annuler
+                                        </button>
+                                    )}
                                 </div>
-                            </div>
-                        ))}
+                            </form>
+                        </div>
+
+                        {/* List */}
+                        <div className="space-y-6">
+                            {experiences.map(exp => (
+                                <div key={exp.id} className="p-6 bg-neutral-900 rounded-xl border border-white/10">
+                                    <div className="flex justify-between items-start mb-6">
+                                        <div>
+                                            <h3 className="text-xl font-bold flex items-center gap-2">
+                                                {exp.title}
+                                                <span className={`text-xs px-2 py-1 rounded ${exp.is_published ? 'bg-green-500/20 text-green-400' : 'bg-gray-500/20 text-gray-400'
+                                                    }`}>
+                                                    {exp.is_published ? 'Publié' : 'Brouillon'}
+                                                </span>
+                                            </h3>
+                                            <p className="text-sm text-gray-400">{exp.slug}</p>
+                                        </div>
+                                        <div className="flex gap-2">
+                                            <button
+                                                onClick={() => handleEdit(exp)}
+                                                className="p-2 bg-blue-600/20 hover:bg-blue-600 rounded text-blue-400 hover:text-white transition-colors"
+                                            >
+                                                <Edit2 size={18} />
+                                            </button>
+                                            <button
+                                                onClick={() => handleDelete(exp.id)}
+                                                className="p-2 bg-red-600/20 hover:bg-red-600 rounded text-red-400 hover:text-white transition-colors"
+                                            >
+                                                <Trash2 size={18} />
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div className="border-t border-white/10 pt-4">
+                                        <ExperienceImageUploader
+                                            experience={exp}
+                                            onUploadComplete={fetchExperiences}
+                                        />
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
                     </div>
-                </div>
+                )}
             </div>
         </div>
     );
