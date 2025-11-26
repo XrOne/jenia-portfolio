@@ -12,6 +12,15 @@ export const SummaryTab: React.FC<SummaryTabProps> = ({ formData, onChange }) =>
         onChange({ ...formData, [name]: value });
     };
 
+    const handleSlugChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        // Sanitize slug: lowercase, replace spaces/special chars with hyphens, remove multiple hyphens
+        const value = e.target.value
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '');
+        onChange({ ...formData, slug: value });
+    };
+
     const handleTagsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const tags = e.target.value.split(',').map(t => t.trim()).filter(t => t);
         onChange({ ...formData, tags });
@@ -40,14 +49,17 @@ export const SummaryTab: React.FC<SummaryTabProps> = ({ formData, onChange }) =>
                     onChange={handleInputChange}
                     className="bg-black border border-white/20 rounded px-4 py-2 text-white"
                 />
-                <input
-                    name="slug"
-                    placeholder="Slug (ex: mon-projet) *"
-                    value={formData.slug || ''}
-                    onChange={handleInputChange}
-                    className="bg-black border border-white/20 rounded px-4 py-2 text-white"
-                    required
-                />
+                <div className="space-y-1">
+                    <input
+                        name="slug"
+                        placeholder="Slug (ex: mon-projet) *"
+                        value={formData.slug || ''}
+                        onChange={handleSlugChange}
+                        className="w-full bg-black border border-white/20 rounded px-4 py-2 text-white"
+                        required
+                    />
+                    <p className="text-xs text-gray-500">Format URL: minuscules, chiffres et tirets uniquement.</p>
+                </div>
                 <div className="flex items-center gap-3">
                     <label className="flex items-center gap-2 cursor-pointer">
                         <input
