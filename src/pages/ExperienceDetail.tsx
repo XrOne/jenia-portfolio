@@ -209,6 +209,17 @@ export const ExperienceDetail: React.FC = () => {
                             </div>
                         </section>
                     )}
+
+                    {/* Back to Home Button */}
+                    <div className="flex justify-center pt-12 pb-8">
+                        <button
+                            onClick={() => navigate('/')}
+                            className="flex items-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 rounded-full transition-colors text-lg font-medium"
+                        >
+                            <ArrowLeft size={20} />
+                            Retour à l'accueil
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>

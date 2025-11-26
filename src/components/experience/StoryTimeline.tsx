@@ -36,7 +36,6 @@ export const StoryTimeline: React.FC<StoryTimelineProps> = ({ intro, chapters })
                         {/* Content */}
                         <div className="flex-1 pb-8">
                             <div className="flex items-baseline gap-3 mb-2">
-                                <span className="text-sm font-mono text-cyan-400">{chapter.time}</span>
                                 <h3 className="text-xl font-bold">{chapter.title}</h3>
                             </div>
                             <p className="text-gray-300 leading-relaxed whitespace-pre-wrap">
