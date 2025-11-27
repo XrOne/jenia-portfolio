@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { supabase } from '../lib/supabaseClient';
 import QRCode from 'qrcode';
 import { Shield, ShieldCheck, AlertTriangle, Loader2 } from 'lucide-react';
@@ -44,7 +44,7 @@ export const MFAEnrollment: React.FC<MFAEnrollmentProps> = ({ onEnrolled }) => {
         setLoading(true);
         setError('');
         try {
-            const { data, error } = await supabase.auth.mfa.challengeAndVerify({
+            const { error } = await supabase.auth.mfa.challengeAndVerify({
                 factorId,
                 code: verifyCode
             });
@@ -57,26 +57,6 @@ export const MFAEnrollment: React.FC<MFAEnrollmentProps> = ({ onEnrolled }) => {
             }, 2000);
         } catch (err: any) {
             setError(err.message);
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    const handleUnenroll = async () => {
-        if (!confirm("Êtes-vous sûr de vouloir désactiver la double authentification ? Votre compte sera moins sécurisé.")) return;
-
-        setLoading(true);
-        try {
-            const { data: factors } = await supabase.auth.mfa.listFactors();
-            const totpFactor = factors?.totp[0];
-
-            if (totpFactor) {
-                await supabase.auth.mfa.unenroll({ factorId: totpFactor.id });
-                alert("2FA désactivé avec succès.");
-                window.location.reload();
-            }
-        } catch (err: any) {
-            alert(err.message);
         } finally {
             setLoading(false);
         }
