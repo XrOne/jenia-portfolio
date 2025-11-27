@@ -62,9 +62,9 @@ export const LegalConsent: React.FC = () => {
                         </div>
                         <span className="text-sm text-gray-600 leading-tight group-hover:text-gray-900 transition-colors">
                             I agree to the{' '}
-                            <a href="#" className="text-blue-600 hover:underline font-medium">Terms of Service</a>
+                            <a href="/terms" className="text-blue-600 hover:underline font-medium">Terms of Service</a>
                             {' '}and{' '}
-                            <a href="#" className="text-blue-600 hover:underline font-medium">Privacy Policy</a>
+                            <a href="/privacy" className="text-blue-600 hover:underline font-medium">Privacy Policy</a>
                         </span>
                     </label>
 
@@ -75,12 +75,6 @@ export const LegalConsent: React.FC = () => {
                     >
                         Continue
                     </button>
-
-                    <div className="text-center">
-                        <span className="text-xs text-gray-400">
-                            Already have an account? <a href="/admin" className="text-gray-900 font-medium hover:underline">Sign in</a>
-                        </span>
-                    </div>
                 </div>
             </div>
         </div>
