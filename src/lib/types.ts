@@ -66,7 +66,7 @@ export interface Experience {
     demo_type: 'embed' | 'link' | 'none';
     demo_url: string | null;
     demo_required_api_key_name: string | null;
-    extra_links: Array<{ label: string; url: string }>;
+    extra_links: Array<{ label: string; url: string; type?: 'default' | 'github' | 'doc' | 'demo' | 'blog' | 'video' | 'podcast' | 'notebook' }>;
     is_published: boolean;
 }
 

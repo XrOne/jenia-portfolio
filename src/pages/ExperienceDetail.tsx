@@ -189,23 +189,51 @@ export const ExperienceDetail: React.FC = () => {
                         />
                     )}
 
-                    {/* Extra Links */}
+                    {/* Extra Links & Resources */}
                     {experience.extra_links && experience.extra_links.length > 0 && (
                         <section>
-                            <h2 className="text-3xl font-bold mb-6">Ressources</h2>
+                            <h2 className="text-3xl font-bold mb-6">Ressources & Liens</h2>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                {experience.extra_links.map((link, idx) => (
-                                    <a
-                                        key={idx}
-                                        href={link.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="p-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg transition-colors flex items-center justify-between group"
-                                    >
-                                        <span>{link.label}</span>
-                                        <ArrowLeft size={18} className="rotate-180 group-hover:translate-x-1 transition-transform" />
-                                    </a>
-                                ))}
+                                {experience.extra_links.map((link, idx) => {
+                                    // Determine icon based on type
+                                    let colorClass = "text-white";
+                                    let bgClass = "bg-white/5 hover:bg-white/10";
+
+                                    if (link.type === 'notebook') {
+                                        colorClass = "text-green-400";
+                                        bgClass = "bg-green-900/20 hover:bg-green-900/30 border-green-500/30";
+                                    } else if (link.type === 'github') {
+                                        colorClass = "text-purple-400";
+                                    } else if (link.type === 'video' || link.type === 'podcast') {
+                                        colorClass = "text-red-400";
+                                    }
+
+                                    return (
+                                        <a
+                                            key={idx}
+                                            href={link.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className={`p-4 border border-white/10 rounded-lg transition-colors flex items-center justify-between group ${bgClass}`}
+                                        >
+                                            <div className="flex items-center gap-3">
+                                                {link.type === 'notebook' && <span className="text-xl">📓</span>}
+                                                {link.type === 'podcast' && <span className="text-xl">🎙️</span>}
+                                                {link.type === 'video' && <span className="text-xl">🎬</span>}
+                                                {link.type === 'github' && <span className="text-xl">💻</span>}
+                                                <div className="flex flex-col">
+                                                    <span className="font-medium text-white">{link.label}</span>
+                                                    {link.type && link.type !== 'default' && (
+                                                        <span className={`text-xs uppercase tracking-wider ${colorClass}`}>
+                                                            {link.type}
+                                                        </span>
+                                                    )}
+                                                </div>
+                                            </div>
+                                            <ArrowLeft size={18} className="rotate-180 group-hover:translate-x-1 transition-transform text-gray-400" />
+                                        </a>
+                                    );
+                                })}
                             </div>
                         </section>
                     )}

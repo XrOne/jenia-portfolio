@@ -29,89 +29,107 @@ export const MediaTab: React.FC<MediaTabProps> = ({ formData, onChange }) => {
     };
 
     return (
-        <div className="space-y-6">
-            {/* Cover Image */}
-            <div>
-                <label className="block text-sm font-medium mb-2">Image de couverture</label>
-                <input
-                    name="cover_image_url"
-                    placeholder="URL de l'image de couverture"
-                    value={formData.cover_image_url || ''}
-                    onChange={handleInputChange}
-                    className="w-full bg-black border border-white/20 rounded px-4 py-2 text-white"
-                />
-                {formData.cover_image_url && (
-                    <div className="mt-2 relative w-full h-48 bg-black rounded overflow-hidden">
-                        <img src={formData.cover_image_url} alt="Cover" className="w-full h-full object-cover" />
-                        <button
-                            type="button"
-                            onClick={() => onChange({ ...formData, cover_image_url: null })}
-                            className="absolute top-2 right-2 p-1 bg-red-500/80 hover:bg-red-500 rounded"
-                        >
-                            <X size={16} />
-                        </button>
-                    </div>
-                )}
+        <div className="space-y-8">
+            {/* Main Visuals */}
+            <div className="p-4 bg-white/5 rounded-lg border border-white/10">
+                <h3 className="text-lg font-bold mb-4 text-cyan-400">Visuels Principaux</h3>
+
+                {/* Cover Image */}
+                <div className="mb-6">
+                    <label className="block text-sm font-medium mb-1">Image de couverture (Grille)</label>
+                    <p className="text-xs text-gray-400 mb-2">Cette image apparaît sur la page d'accueil dans la grille des projets.</p>
+                    <input
+                        name="cover_image_url"
+                        placeholder="URL de l'image de couverture"
+                        value={formData.cover_image_url || ''}
+                        onChange={handleInputChange}
+                        className="w-full bg-black border border-white/20 rounded px-4 py-2 text-white"
+                    />
+                    {formData.cover_image_url && (
+                        <div className="mt-2 relative w-full h-48 bg-black rounded overflow-hidden border border-white/10">
+                            <img src={formData.cover_image_url} alt="Cover" className="w-full h-full object-cover" />
+                            <button
+                                type="button"
+                                onClick={() => onChange({ ...formData, cover_image_url: null })}
+                                className="absolute top-2 right-2 p-1 bg-red-500/80 hover:bg-red-500 rounded text-white"
+                            >
+                                <X size={16} />
+                            </button>
+                        </div>
+                    )}
+                </div>
+
+                {/* Hero Video */}
+                <div>
+                    <label className="block text-sm font-medium mb-1">Vidéo Hero (En-tête)</label>
+                    <p className="text-xs text-gray-400 mb-2">Vidéo qui se lance automatiquement en haut de la page de détail. Remplace l'image de fond si définie.</p>
+                    <select
+                        name="hero_video_id"
+                        value={formData.hero_video_id || ''}
+                        onChange={handleInputChange}
+                        className="w-full bg-black border border-white/20 rounded px-4 py-2 text-white"
+                    >
+                        <option value="">Aucune (Utiliser image de fond)</option>
+                        {videos.map(v => (
+                            <option key={v.id} value={v.id}>
+                                {v.title || v.filename} ({v.role || v.category})
+                            </option>
+                        ))}
+                    </select>
+                </div>
             </div>
 
-            {/* Background Image (legacy) */}
-            <div>
-                <label className="block text-sm font-medium mb-2">Image de fond (legacy)</label>
-                <input
-                    name="background_image_url"
-                    placeholder="URL de l'image de fond"
-                    value={formData.background_image_url || ''}
-                    onChange={handleInputChange}
-                    className="w-full bg-black border border-white/20 rounded px-4 py-2 text-white"
-                />
+            {/* Secondary Media */}
+            <div className="p-4 bg-white/5 rounded-lg border border-white/10">
+                <h3 className="text-lg font-bold mb-4 text-purple-400">Contenu Additionnel</h3>
+
+                {/* Making-of Video */}
+                <div className="mb-6">
+                    <label className="block text-sm font-medium mb-1">Vidéo Making-of / BTS</label>
+                    <p className="text-xs text-gray-400 mb-2">Apparaît dans la section "Making of" en bas de page.</p>
+                    <select
+                        name="makingof_video_id"
+                        value={formData.makingof_video_id || ''}
+                        onChange={handleInputChange}
+                        className="w-full bg-black border border-white/20 rounded px-4 py-2 text-white"
+                    >
+                        <option value="">Aucune</option>
+                        {videos.filter(v => v.role === 'makingof' || v.role === 'bts').map(v => (
+                            <option key={v.id} value={v.id}>
+                                {v.title || v.filename}
+                            </option>
+                        ))}
+                    </select>
+                </div>
+
+                {/* Avatar Video */}
+                <div>
+                    <label className="block text-sm font-medium mb-1">Vidéo Avatar (Heygen / Argile)</label>
+                    <p className="text-xs text-gray-400 mb-2">Petite bulle vidéo pour présenter le projet (URL directe mp4/webm).</p>
+                    <input
+                        name="avatar_video_url"
+                        placeholder="URL de la vidéo avatar"
+                        value={formData.avatar_video_url || ''}
+                        onChange={handleInputChange}
+                        className="w-full bg-black border border-white/20 rounded px-4 py-2 text-white"
+                    />
+                </div>
             </div>
 
-            {/* Hero Video */}
-            <div>
-                <label className="block text-sm font-medium mb-2">Vidéo Hero</label>
-                <select
-                    name="hero_video_id"
-                    value={formData.hero_video_id || ''}
-                    onChange={handleInputChange}
-                    className="w-full bg-black border border-white/20 rounded px-4 py-2 text-white"
-                >
-                    <option value="">Aucune</option>
-                    {videos.map(v => (
-                        <option key={v.id} value={v.id}>
-                            {v.title || v.filename} ({v.role || v.category})
-                        </option>
-                    ))}
-                </select>
-            </div>
-
-            {/* Making-of Video */}
-            <div>
-                <label className="block text-sm font-medium mb-2">Vidéo Making-of</label>
-                <select
-                    name="makingof_video_id"
-                    value={formData.makingof_video_id || ''}
-                    onChange={handleInputChange}
-                    className="w-full bg-black border border-white/20 rounded px-4 py-2 text-white"
-                >
-                    <option value="">Aucune</option>
-                    {videos.filter(v => v.role === 'makingof' || v.role === 'bts').map(v => (
-                        <option key={v.id} value={v.id}>
-                            {v.title || v.filename}
-                        </option>
-                    ))}
-                </select>
-            </div>
-
-            {/* Avatar Video */}
-            <div>
-                <label className="block text-sm font-medium mb-2">Vidéo Avatar (Heygen / Argile)</label>
-                <input
-                    name="avatar_video_url"
-                    placeholder="URL de la vidéo avatar"
-                    value={formData.avatar_video_url || ''}
-                    onChange={handleInputChange}
-                    className="w-full bg-black border border-white/20 rounded px-4 py-2 text-white"
-                />
+            {/* Legacy / Fallback */}
+            <div className="p-4 bg-white/5 rounded-lg border border-white/10 opacity-50 hover:opacity-100 transition-opacity">
+                <h3 className="text-sm font-bold mb-2 text-gray-400">Avancé / Legacy</h3>
+                <div>
+                    <label className="block text-sm font-medium mb-1">Image de fond (Fallback)</label>
+                    <p className="text-xs text-gray-400 mb-2">S'affiche si aucune vidéo Hero n'est sélectionnée.</p>
+                    <input
+                        name="background_image_url"
+                        placeholder="URL de l'image de fond"
+                        value={formData.background_image_url || ''}
+                        onChange={handleInputChange}
+                        className="w-full bg-black border border-white/20 rounded px-4 py-2 text-white"
+                    />
+                </div>
             </div>
         </div>
     );
