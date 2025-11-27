@@ -90,6 +90,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ onApply, initialText =
                     </h3>
                     <div className="flex items-center gap-2">
                         <button
+                            type="button"
                             onClick={() => setShowKeyInput(!showKeyInput)}
                             className="p-1 text-gray-400 hover:text-white"
                             title="Configurer clé API"
@@ -97,6 +98,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ onApply, initialText =
                             <Settings size={16} />
                         </button>
                         <button
+                            type="button"
                             onClick={() => setIsOpen(false)}
                             className="p-1 text-gray-400 hover:text-white"
                         >
@@ -120,6 +122,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ onApply, initialText =
                                     className="flex-1 bg-black border border-blue-500/30 rounded px-3 py-2 text-white text-sm"
                                 />
                                 <button
+                                    type="button"
                                     onClick={handleSaveKey}
                                     className="px-3 py-2 bg-blue-600 hover:bg-blue-500 rounded text-white text-sm"
                                 >
@@ -136,6 +139,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ onApply, initialText =
                     {/* Actions */}
                     <div className="grid grid-cols-2 gap-2">
                         <button
+                            type="button"
                             onClick={() => handleAction('generate')}
                             disabled={loading || !context}
                             className="p-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-left transition-colors disabled:opacity-50"
@@ -148,6 +152,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ onApply, initialText =
                         </button>
 
                         <button
+                            type="button"
                             onClick={() => handleAction('reformulate_pro')}
                             disabled={loading || !initialText}
                             className="p-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-left transition-colors disabled:opacity-50"
@@ -160,6 +165,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ onApply, initialText =
                         </button>
 
                         <button
+                            type="button"
                             onClick={() => handleAction('reformulate_creative')}
                             disabled={loading || !initialText}
                             className="p-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-left transition-colors disabled:opacity-50"
@@ -172,6 +178,7 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ onApply, initialText =
                         </button>
 
                         <button
+                            type="button"
                             onClick={() => handleAction('reformulate_concise')}
                             disabled={loading || !initialText}
                             className="p-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-left transition-colors disabled:opacity-50"
@@ -205,12 +212,14 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ onApply, initialText =
                             </div>
                             <div className="flex justify-end gap-2">
                                 <button
+                                    type="button"
                                     onClick={() => setGeneratedText('')}
                                     className="px-4 py-2 text-gray-400 hover:text-white text-sm"
                                 >
                                     Ignorer
                                 </button>
                                 <button
+                                    type="button"
                                     onClick={() => {
                                         onApply(generatedText);
                                         setIsOpen(false);
