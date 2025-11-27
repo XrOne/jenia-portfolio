@@ -1,50 +1,45 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { supabase } from "./supabaseClient";
 
 export class GeminiService {
-    private genAI: GoogleGenerativeAI;
+    constructor() { }
 
-    constructor(apiKey: string) {
-        this.genAI = new GoogleGenerativeAI(apiKey);
+    private async callApi(body: any): Promise<string> {
+        const { data: { session } } = await supabase.auth.getSession();
+
+        if (!session?.access_token) {
+            throw new Error("Vous devez être connecté pour utiliser l'assistant IA.");
+        }
+
+        const response = await fetch('/api/gemini', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${session.access_token}`
+            },
+            body: JSON.stringify(body)
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
+            throw new Error(errorData.error || `Erreur serveur: ${response.status}`);
+        }
+
+        const data = await response.json();
+        return data.result;
     }
 
     async reformulate(text: string, tone: 'professional' | 'creative' | 'concise' = 'professional'): Promise<string> {
-        const model = this.genAI.getGenerativeModel({ model: "gemini-2.0-flash-exp" });
-
-        const prompts = {
-            professional: "Reformule ce texte de manière professionnelle et élégante pour un portfolio de studio créatif :",
-            creative: "Réécris ce texte de manière créative, inspirante et dynamique :",
-            concise: "Résume ce texte de manière concise et percutante :"
-        };
-
-        const prompt = `${prompts[tone]}\n\n"${text}"`;
-
-        try {
-            const result = await model.generateContent(prompt);
-            const response = await result.response;
-            return response.text().trim();
-        } catch (error) {
-            console.error("Gemini API Error:", error);
-            throw error;
-        }
+        return this.callApi({
+            mode: 'reformulate',
+            initialText: text,
+            tone
+        });
     }
 
     async generateFromContext(context: string, type: 'description' | 'story'): Promise<string> {
-        const model = this.genAI.getGenerativeModel({ model: "gemini-2.0-flash-exp" });
-
-        let prompt = "";
-        if (type === 'description') {
-            prompt = `Génère une description de projet portfolio attrayante basée sur ces mots-clés ou ce titre : "${context}". La description doit être professionnelle, mettre en avant la valeur technique et créative.`;
-        } else {
-            prompt = `Raconte une courte histoire (intro) sur la genèse de ce projet basé sur : "${context}". Ton : storytelling, "Behind the scenes".`;
-        }
-
-        try {
-            const result = await model.generateContent(prompt);
-            const response = await result.response;
-            return response.text().trim();
-        } catch (error) {
-            console.error("Gemini API Error:", error);
-            throw error;
-        }
+        return this.callApi({
+            mode: type,
+            context
+        });
     }
 }

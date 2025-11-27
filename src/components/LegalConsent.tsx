@@ -1,16 +1,23 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 
 
 export const LegalConsent: React.FC = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [isChecked, setIsChecked] = useState(false);
 
+    const location = useLocation();
+
     useEffect(() => {
         const hasConsented = localStorage.getItem('legal_consent_accepted');
-        if (!hasConsented) {
+        const isLegalPage = ['/privacy', '/terms'].includes(location.pathname);
+
+        if (!hasConsented && !isLegalPage) {
             setIsOpen(true);
+        } else {
+            setIsOpen(false);
         }
-    }, []);
+    }, [location.pathname]);
 
     const handleContinue = () => {
         if (isChecked) {

@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LogOut, Upload, Film, Image as ImageIcon, Edit2, Trash2 } from 'lucide-react';
+import { LogOut, Upload, Film, Image as ImageIcon, Edit2, Trash2, Shield, Lock } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import type { Experience } from '../lib/types';
 import { VideoUploader } from '../components/VideoUploader';
 import { VideoTimeline } from '../components/VideoTimeline';
 import { ExperienceImageUploader } from '../components/ExperienceImageUploader';
 import { ExperienceEditor } from '../components/ExperienceEditor';
+import { MFAEnrollment } from '../components/MFAEnrollment';
 
 export const Admin: React.FC = () => {
     const navigate = useNavigate();
@@ -17,6 +18,9 @@ export const Admin: React.FC = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [loginError, setLoginError] = useState('');
+    const [mfaRequired, setMfaRequired] = useState(false);
+    const [mfaCode, setMfaCode] = useState('');
+    const [mfaChallengeId, setMfaChallengeId] = useState('');
 
     // Experiences state
     const [experiences, setExperiences] = useState<Experience[]>([]);
@@ -24,7 +28,7 @@ export const Admin: React.FC = () => {
     const [editingId, setEditingId] = useState<string | null>(null);
 
     // Active tab
-    const [activeTab, setActiveTab] = useState<'videos' | 'experiences'>('videos');
+    const [activeTab, setActiveTab] = useState<'videos' | 'experiences' | 'security'>('videos');
 
     useEffect(() => {
         checkUser();
@@ -46,17 +50,62 @@ export const Admin: React.FC = () => {
     async function handleLogin(e: React.FormEvent) {
         e.preventDefault();
         setLoginError('');
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) {
-            setLoginError(error.message);
-        } else {
+
+        try {
+            const { error } = await supabase.auth.signInWithPassword({ email, password });
+            if (error) throw error;
+
+            // Check if MFA is enabled (AAL2)
+            const { data: mfaData, error: mfaError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+            if (mfaError) throw mfaError;
+
+            if (mfaData.nextLevel === 'aal2' && mfaData.currentLevel !== 'aal2') {
+                // MFA Required
+                setMfaRequired(true);
+                const { data: factors } = await supabase.auth.mfa.listFactors();
+
+                if (!factors || !factors.totp || factors.totp.length === 0) {
+                    throw new Error("MFA requis mais aucun facteur trouvé.");
+                }
+
+                const totpFactor = factors.totp[0];
+
+                const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: totpFactor.id });
+                if (challengeError) throw challengeError;
+
+                setMfaChallengeId(challenge.id);
+            } else {
+                checkUser();
+            }
+        } catch (err: any) {
+            setLoginError(err.message);
+        }
+    }
+
+    async function handleMfaVerify(e: React.FormEvent) {
+        e.preventDefault();
+        setLoginError('');
+        try {
+            const { error } = await supabase.auth.mfa.verify({
+                factorId: mfaChallengeId,
+                challengeId: mfaChallengeId,
+                code: mfaCode
+            });
+
+            if (error) throw error;
+
+            setMfaRequired(false);
             checkUser();
+        } catch (err: any) {
+            setLoginError(err.message);
         }
     }
 
     async function handleLogout() {
         await supabase.auth.signOut();
         setUser(null);
+        setMfaRequired(false);
+        setMfaCode('');
         navigate('/');
     }
 
@@ -104,29 +153,62 @@ export const Admin: React.FC = () => {
         return (
             <div className="min-h-screen bg-black flex items-center justify-center p-4">
                 <div className="w-full max-w-md bg-neutral-900 p-8 rounded-xl border border-white/10">
-                    <h1 className="text-3xl font-bold text-white mb-6">Admin Login</h1>
+                    <h1 className="text-3xl font-bold text-white mb-6 flex items-center gap-3">
+                        <Lock className="text-cyan-500" />
+                        Admin Login
+                    </h1>
+
                     {loginError && <div className="bg-red-500/20 border border-red-500 text-red-200 p-3 rounded mb-4">{loginError}</div>}
-                    <form onSubmit={handleLogin} className="space-y-4">
-                        <input
-                            type="email"
-                            placeholder="Email"
-                            className="w-full bg-black border border-white/20 rounded px-4 py-3 text-white"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            required
-                        />
-                        <input
-                            type="password"
-                            placeholder="Password"
-                            className="w-full bg-black border border-white/20 rounded px-4 py-3 text-white"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            required
-                        />
-                        <button className="w-full bg-cyan-600 hover:bg-cyan-500 text-white py-3 rounded font-medium">
-                            Se connecter
-                        </button>
-                    </form>
+
+                    {!mfaRequired ? (
+                        <form onSubmit={handleLogin} className="space-y-4">
+                            <input
+                                type="email"
+                                placeholder="Email"
+                                className="w-full bg-black border border-white/20 rounded px-4 py-3 text-white"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                required
+                            />
+                            <input
+                                type="password"
+                                placeholder="Password"
+                                className="w-full bg-black border border-white/20 rounded px-4 py-3 text-white"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required
+                            />
+                            <button className="w-full bg-cyan-600 hover:bg-cyan-500 text-white py-3 rounded font-medium">
+                                Se connecter
+                            </button>
+                        </form>
+                    ) : (
+                        <form onSubmit={handleMfaVerify} className="space-y-4">
+                            <div className="text-center mb-4">
+                                <p className="text-gray-400 text-sm">Entrez le code à 6 chiffres de votre application d'authentification.</p>
+                            </div>
+                            <input
+                                type="text"
+                                placeholder="000000"
+                                maxLength={6}
+                                className="w-full bg-black border border-white/20 rounded px-4 py-3 text-white text-center text-2xl tracking-widest"
+                                value={mfaCode}
+                                onChange={(e) => setMfaCode(e.target.value.replace(/\D/g, ''))}
+                                required
+                                autoFocus
+                            />
+                            <button className="w-full bg-cyan-600 hover:bg-cyan-500 text-white py-3 rounded font-medium">
+                                Vérifier
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setMfaRequired(false)}
+                                className="w-full text-gray-500 hover:text-white text-sm"
+                            >
+                                Retour
+                            </button>
+                        </form>
+                    )}
                 </div>
             </div>
         );
@@ -163,6 +245,16 @@ export const Admin: React.FC = () => {
                     >
                         <ImageIcon size={18} className="inline mr-2" />
                         Experiences
+                    </button>
+                    <button
+                        onClick={() => setActiveTab('security')}
+                        className={`px-6 py-3 font-medium transition-colors ${activeTab === 'security'
+                            ? 'border-b-2 border-cyan-500 text-cyan-500'
+                            : 'text-gray-400 hover:text-white'
+                            }`}
+                    >
+                        <Shield size={18} className="inline mr-2" />
+                        Sécurité
                     </button>
                 </div>
 
@@ -306,6 +398,13 @@ export const Admin: React.FC = () => {
                                 </div>
                             ))}
                         </div>
+                    </div>
+                )}
+
+                {/* Security Tab */}
+                {activeTab === 'security' && (
+                    <div className="space-y-8">
+                        <MFAEnrollment onEnrolled={() => setActiveTab('videos')} />
                     </div>
                 )}
             </div>

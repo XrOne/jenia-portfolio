@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Sparkles, Settings, Check, X, Loader2, Wand2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { Sparkles, Check, X, Loader2, Wand2 } from 'lucide-react';
 import { GeminiService } from '../lib/gemini';
 
 interface AIAssistantProps {
@@ -11,33 +11,14 @@ interface AIAssistantProps {
 
 export const AIAssistant: React.FC<AIAssistantProps> = ({ onApply, initialText = '', context = '', mode }) => {
     const [isOpen, setIsOpen] = useState(false);
-    const [apiKey, setApiKey] = useState('');
-    const [showKeyInput, setShowKeyInput] = useState(false);
     const [loading, setLoading] = useState(false);
     const [generatedText, setGeneratedText] = useState('');
     const [error, setError] = useState('');
 
-    useEffect(() => {
-        const storedKey = localStorage.getItem('gemini_api_key');
-        if (storedKey) setApiKey(storedKey);
-    }, []);
-
-    const handleSaveKey = () => {
-        if (apiKey.trim()) {
-            localStorage.setItem('gemini_api_key', apiKey);
-            setShowKeyInput(false);
-        }
-    };
-
     const handleAction = async (action: 'reformulate_pro' | 'reformulate_creative' | 'reformulate_concise' | 'generate') => {
-        if (!apiKey) {
-            setShowKeyInput(true);
-            return;
-        }
-
         setLoading(true);
         setError('');
-        const service = new GeminiService(apiKey);
+        const service = new GeminiService();
 
         try {
             let result = '';
@@ -45,7 +26,6 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ onApply, initialText =
                 result = await service.generateFromContext(context, mode);
             } else {
                 const tone = action.split('_')[1] as 'professional' | 'creative' | 'concise';
-                // Use initialText if available, otherwise context
                 const sourceText = initialText || context;
                 if (!sourceText) {
                     throw new Error("Aucun texte source ou contexte pour générer.");
@@ -55,11 +35,6 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ onApply, initialText =
             setGeneratedText(result);
         } catch (err: any) {
             setError(err.message || "Erreur lors de la génération");
-            if (err.message?.includes('API key')) {
-                setShowKeyInput(true);
-            } else if (err.message?.includes('429') || err.message?.includes('quota')) {
-                setError("Quota gratuit dépassé. Veuillez patienter une minute avant de réessayer.");
-            }
         } finally {
             setLoading(false);
         }
@@ -88,54 +63,17 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ onApply, initialText =
                         <Sparkles size={18} />
                         Assistant Gemini
                     </h3>
-                    <div className="flex items-center gap-2">
-                        <button
-                            type="button"
-                            onClick={() => setShowKeyInput(!showKeyInput)}
-                            className="p-1 text-gray-400 hover:text-white"
-                            title="Configurer clé API"
-                        >
-                            <Settings size={16} />
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setIsOpen(false)}
-                            className="p-1 text-gray-400 hover:text-white"
-                        >
-                            <X size={18} />
-                        </button>
-                    </div>
+                    <button
+                        type="button"
+                        onClick={() => setIsOpen(false)}
+                        className="p-1 text-gray-400 hover:text-white"
+                    >
+                        <X size={18} />
+                    </button>
                 </div>
 
                 {/* Body */}
                 <div className="p-6 space-y-6">
-                    {/* API Key Input */}
-                    {(showKeyInput || !apiKey) && (
-                        <div className="bg-blue-900/20 border border-blue-500/30 p-4 rounded-lg">
-                            <label className="block text-sm font-medium mb-2 text-blue-200">Clé API Gemini (Google AI Studio)</label>
-                            <div className="flex gap-2">
-                                <input
-                                    type="password"
-                                    value={apiKey}
-                                    onChange={(e) => setApiKey(e.target.value)}
-                                    placeholder="Collez votre clé API ici..."
-                                    className="flex-1 bg-black border border-blue-500/30 rounded px-3 py-2 text-white text-sm"
-                                />
-                                <button
-                                    type="button"
-                                    onClick={handleSaveKey}
-                                    className="px-3 py-2 bg-blue-600 hover:bg-blue-500 rounded text-white text-sm"
-                                >
-                                    Sauvegarder
-                                </button>
-                            </div>
-                            <p className="text-xs text-blue-300 mt-2">
-                                La clé est stockée uniquement dans votre navigateur.
-                                <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" className="underline ml-1">Obtenir une clé</a>
-                            </p>
-                        </div>
-                    )}
-
                     {/* Actions */}
                     <div className="grid grid-cols-2 gap-2">
                         <button
