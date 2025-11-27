@@ -1,6 +1,4 @@
-import React from 'react';
-import type { Experience, StoryChapter } from '../../lib/types';
-import { Plus, Trash2 } from 'lucide-react';
+import { AIAssistant } from '../AIAssistant';
 
 interface NarrationTabProps {
     formData: Partial<Experience>;
@@ -71,7 +69,15 @@ export const NarrationTab: React.FC<NarrationTabProps> = ({ formData, onChange }
 
             {/* Story Intro */}
             <div className="space-y-2">
-                <label className="block text-sm font-medium">Introduction de l'histoire</label>
+                <div className="flex justify-between items-center">
+                    <label className="block text-sm font-medium">Introduction de l'histoire</label>
+                    <AIAssistant
+                        mode="story"
+                        context={formData.title || ''}
+                        initialText={formData.story_intro || ''}
+                        onApply={(text) => onChange({ ...formData, story_intro: text })}
+                    />
+                </div>
                 <textarea
                     name="story_intro"
                     placeholder="Texte d'introduction"
