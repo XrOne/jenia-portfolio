@@ -57,6 +57,8 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ onApply, initialText =
             setError(err.message || "Erreur lors de la génération");
             if (err.message?.includes('API key')) {
                 setShowKeyInput(true);
+            } else if (err.message?.includes('429') || err.message?.includes('quota')) {
+                setError("Quota gratuit dépassé. Veuillez patienter une minute avant de réessayer.");
             }
         } finally {
             setLoading(false);

@@ -221,6 +221,20 @@ export const Admin: React.FC = () => {
                                     experience={editingId === 'new' ? {} as Experience : experiences.find(e => e.id === editingId) || null}
                                     onSave={async (data) => {
                                         if (editingId === 'new') {
+                                            // Auto-generate slug if missing
+                                            if (!data.slug && data.title) {
+                                                data.slug = data.title
+                                                    .toLowerCase()
+                                                    .replace(/[^a-z0-9-]/g, '-')
+                                                    .replace(/-+/g, '-')
+                                                    .replace(/^-|-$/g, '');
+                                            }
+
+                                            if (!data.slug) {
+                                                alert('Le slug est requis. Veuillez entrer un titre ou un slug.');
+                                                return;
+                                            }
+
                                             const { error } = await (supabase
                                                 .from('experiences') as any)
                                                 .insert([data]);
