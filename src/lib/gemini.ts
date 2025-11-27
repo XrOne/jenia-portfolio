@@ -8,7 +8,7 @@ export class GeminiService {
     }
 
     async reformulate(text: string, tone: 'professional' | 'creative' | 'concise' = 'professional'): Promise<string> {
-        const model = this.genAI.getGenerativeModel({ model: "gemini-1.5-flash-001" });
+        const model = this.genAI.getGenerativeModel({ model: "gemini-3.0-pro" });
 
         const prompts = {
             professional: "Reformule ce texte de manière professionnelle et élégante pour un portfolio de studio créatif :",
@@ -29,7 +29,7 @@ export class GeminiService {
     }
 
     async generateFromContext(context: string, type: 'description' | 'story'): Promise<string> {
-        const model = this.genAI.getGenerativeModel({ model: "gemini-1.5-flash-001" });
+        const model = this.genAI.getGenerativeModel({ model: "gemini-3.0-pro" });
 
         let prompt = "";
         if (type === 'description') {
