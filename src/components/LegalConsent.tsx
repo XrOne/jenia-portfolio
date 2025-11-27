@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ShieldCheck } from 'lucide-react';
+
 
 export const LegalConsent: React.FC = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -25,8 +25,8 @@ export const LegalConsent: React.FC = () => {
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm p-4">
             <div className="bg-white rounded-2xl p-8 w-full max-w-md shadow-2xl animate-in fade-in zoom-in-95 duration-300">
                 <div className="flex flex-col items-center text-center mb-8">
-                    <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center mb-4 shadow-lg shadow-blue-600/20">
-                        <ShieldCheck className="text-white" size={28} />
+                    <div className="mb-6">
+                        <span className="font-black text-3xl tracking-tighter">JENIAL.</span>
                     </div>
                     <h2 className="text-2xl font-bold text-gray-900 mb-2">Legal consent</h2>
                     <p className="text-gray-500 text-sm">
