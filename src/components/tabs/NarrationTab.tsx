@@ -1,4 +1,6 @@
 import { AIAssistant } from '../AIAssistant';
+import type { Experience, StoryChapter } from '../../lib/types';
+import { Plus, Trash2 } from 'lucide-react';
 
 interface NarrationTabProps {
     formData: Partial<Experience>;
