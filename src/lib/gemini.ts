@@ -3,7 +3,7 @@ import { supabase } from "./supabaseClient";
 export class GeminiService {
     constructor() { }
 
-    private async callApi(body: any): Promise<string> {
+    private async callApi(body: any): Promise<any> {
         const { data: { session } } = await supabase.auth.getSession();
 
         if (!session?.access_token) {
@@ -28,7 +28,7 @@ export class GeminiService {
         return data.result;
     }
 
-    async reformulate(text: string, tone: 'professional' | 'creative' | 'concise' = 'professional'): Promise<string> {
+    async reformulate(text: string, tone: 'professional' | 'creative' | 'concise' = 'professional'): Promise<any> {
         return this.callApi({
             mode: 'reformulate',
             initialText: text,
@@ -36,7 +36,7 @@ export class GeminiService {
         });
     }
 
-    async generateFromContext(context: string, type: 'description' | 'story'): Promise<string> {
+    async generateFromContext(context: string, type: 'description' | 'story'): Promise<any> {
         return this.callApi({
             mode: type,
             context

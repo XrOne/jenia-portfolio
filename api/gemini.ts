@@ -65,17 +65,19 @@ export default async function handler(req: any, res: any) {
 
         let prompt = "";
 
+        const jsonFormat = `\n\nRéponds UNIQUEMENT avec un tableau JSON valide contenant 3 options distinctes. Format : [{"title": "Titre option", "text": "Texte généré"}, ...]`;
+
         if (mode === 'description') {
-            prompt = `Génère une description de projet portfolio attrayante basée sur ces mots-clés ou ce titre : "${context}". La description doit être professionnelle, mettre en avant la valeur technique et créative.`;
+            prompt = `Génère 3 descriptions de projet portfolio attrayantes basées sur : "${context}".\n1. Professionnelle\n2. Créative\n3. Concise${jsonFormat}`;
         } else if (mode === 'story') {
-            prompt = `Raconte une courte histoire (intro) sur la genèse de ce projet basé sur : "${context}". Ton : storytelling, "Behind the scenes".`;
+            prompt = `Raconte 3 courtes histoires (intro) sur la genèse de ce projet basé sur : "${context}".\n1. Anecdotique\n2. Inspirante\n3. Technique${jsonFormat}`;
         } else if (mode === 'reformulate') {
             const prompts: any = {
-                professional: "Reformule ce texte de manière professionnelle et élégante pour un portfolio de studio créatif :",
-                creative: "Réécris ce texte de manière créative, inspirante et dynamique :",
-                concise: "Résume ce texte de manière concise et percutante :"
+                professional: "Reformule ce texte de 3 manières professionnelles et élégantes :",
+                creative: "Réécris ce texte de 3 manières créatives et dynamiques :",
+                concise: "Résume ce texte de 3 manières concises :"
             };
-            prompt = `${prompts[tone || 'professional']}\n\n"${initialText || context}"`;
+            prompt = `${prompts[tone || 'professional']}\n\n"${initialText || context}"${jsonFormat}`;
         } else {
             return res.status(400).json({ error: 'Invalid mode' });
         }
@@ -83,8 +85,19 @@ export default async function handler(req: any, res: any) {
         try {
             const result = await model.generateContent(prompt);
             const response = await result.response;
-            const text = response.text().trim();
-            return res.status(200).json({ result: text });
+            let text = response.text().trim();
+
+            // Clean up markdown code blocks if present
+            text = text.replace(/^```json\n|\n```$/g, '');
+
+            try {
+                const json = JSON.parse(text);
+                return res.status(200).json({ result: json });
+            } catch (e) {
+                console.error("Failed to parse JSON from Gemini:", text);
+                // Fallback: wrap text in a single option
+                return res.status(200).json({ result: [{ title: "Résultat", text: text }] });
+            }
         } catch (geminiError: any) {
             // Fallback to Gemini 2.0 Flash if 3.0 fails (e.g. 404 or quota)
             console.warn(`Gemini 3.0 failed, trying 2.0 Flash. Error: ${geminiError.message}`);
@@ -94,8 +107,15 @@ export default async function handler(req: any, res: any) {
 
             const result = await model.generateContent(prompt);
             const response = await result.response;
-            const text = response.text().trim();
-            return res.status(200).json({ result: text, model: modelName });
+            let text = response.text().trim();
+            text = text.replace(/^```json\n|\n```$/g, '');
+
+            try {
+                const json = JSON.parse(text);
+                return res.status(200).json({ result: json, model: modelName });
+            } catch (e) {
+                return res.status(200).json({ result: [{ title: "Résultat", text: text }], model: modelName });
+            }
         }
 
     } catch (error: any) {

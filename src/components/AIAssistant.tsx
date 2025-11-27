@@ -12,16 +12,17 @@ interface AIAssistantProps {
 export const AIAssistant: React.FC<AIAssistantProps> = ({ onApply, initialText = '', context = '', mode }) => {
     const [isOpen, setIsOpen] = useState(false);
     const [loading, setLoading] = useState(false);
-    const [generatedText, setGeneratedText] = useState('');
+    const [generatedOptions, setGeneratedOptions] = useState<any[]>([]);
     const [error, setError] = useState('');
 
     const handleAction = async (action: 'reformulate_pro' | 'reformulate_creative' | 'reformulate_concise' | 'generate') => {
         setLoading(true);
         setError('');
+        setGeneratedOptions([]);
         const service = new GeminiService();
 
         try {
-            let result = '';
+            let result: any;
             if (action === 'generate') {
                 result = await service.generateFromContext(context, mode);
             } else {
@@ -32,7 +33,13 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ onApply, initialText =
                 }
                 result = await service.reformulate(sourceText, tone);
             }
-            setGeneratedText(result);
+
+            if (Array.isArray(result)) {
+                setGeneratedOptions(result);
+            } else {
+                // Fallback if API returns single object or string (shouldn't happen with new API)
+                setGeneratedOptions([{ title: "Résultat", text: typeof result === 'string' ? result : JSON.stringify(result) }]);
+            }
         } catch (err: any) {
             setError(err.message || "Erreur lors de la génération");
         } finally {
@@ -56,9 +63,9 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ onApply, initialText =
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-            <div className="bg-neutral-900 border border-white/10 rounded-xl w-full max-w-lg shadow-2xl overflow-hidden">
+            <div className="bg-neutral-900 border border-white/10 rounded-xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
                 {/* Header */}
-                <div className="flex justify-between items-center p-4 border-b border-white/10 bg-white/5">
+                <div className="flex justify-between items-center p-4 border-b border-white/10 bg-white/5 shrink-0">
                     <h3 className="font-bold flex items-center gap-2 text-cyan-400">
                         <Sparkles size={18} />
                         Assistant Gemini
@@ -73,9 +80,9 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ onApply, initialText =
                 </div>
 
                 {/* Body */}
-                <div className="p-6 space-y-6">
+                <div className="p-6 overflow-y-auto custom-scrollbar">
                     {/* Actions */}
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-2 gap-2 mb-6">
                         <button
                             type="button"
                             onClick={() => handleAction('generate')}
@@ -131,41 +138,49 @@ export const AIAssistant: React.FC<AIAssistantProps> = ({ onApply, initialText =
 
                     {/* Error */}
                     {error && (
-                        <div className="p-3 bg-red-500/20 border border-red-500/50 rounded text-red-200 text-sm">
+                        <div className="p-3 bg-red-500/20 border border-red-500/50 rounded text-red-200 text-sm mb-4">
                             {error}
                         </div>
                     )}
 
                     {/* Result */}
                     {loading ? (
-                        <div className="flex items-center justify-center py-8 text-cyan-400">
-                            <Loader2 size={24} className="animate-spin mr-2" />
-                            Génération en cours...
+                        <div className="flex items-center justify-center py-12 text-cyan-400">
+                            <Loader2 size={32} className="animate-spin mr-3" />
+                            <span className="text-lg">Génération en cours...</span>
                         </div>
-                    ) : generatedText && (
+                    ) : generatedOptions.length > 0 && (
                         <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4">
-                            <div className="bg-black/50 border border-white/10 rounded-lg p-4">
-                                <label className="text-xs text-gray-500 uppercase tracking-wider mb-2 block">Résultat</label>
-                                <p className="text-gray-200 whitespace-pre-wrap">{generatedText}</p>
+                            <h4 className="text-sm font-medium text-gray-400 uppercase tracking-wider">Options proposées</h4>
+                            <div className="grid gap-4">
+                                {generatedOptions.map((option, index) => (
+                                    <div key={index} className="bg-black/40 border border-white/10 rounded-xl p-4 hover:border-cyan-500/50 transition-colors group">
+                                        <div className="flex justify-between items-start mb-2">
+                                            <h5 className="font-bold text-white text-sm">{option.title || `Option ${index + 1}`}</h5>
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    onApply(option.text);
+                                                    setIsOpen(false);
+                                                }}
+                                                className="px-3 py-1.5 bg-cyan-600 hover:bg-cyan-500 rounded text-white text-xs font-medium flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                                            >
+                                                <Check size={14} />
+                                                Choisir
+                                            </button>
+                                        </div>
+                                        <p className="text-gray-300 text-sm whitespace-pre-wrap leading-relaxed">{option.text}</p>
+                                    </div>
+                                ))}
                             </div>
-                            <div className="flex justify-end gap-2">
+
+                            <div className="flex justify-end pt-4 border-t border-white/10">
                                 <button
                                     type="button"
-                                    onClick={() => setGeneratedText('')}
+                                    onClick={() => setGeneratedOptions([])}
                                     className="px-4 py-2 text-gray-400 hover:text-white text-sm"
                                 >
-                                    Ignorer
-                                </button>
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        onApply(generatedText);
-                                        setIsOpen(false);
-                                    }}
-                                    className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 rounded text-white text-sm flex items-center gap-2"
-                                >
-                                    <Check size={16} />
-                                    Appliquer
+                                    Fermer
                                 </button>
                             </div>
                         </div>
