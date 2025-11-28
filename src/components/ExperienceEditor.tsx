@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Save } from 'lucide-react';
-import type { Experience } from '../lib/types';
+import type { Experience, MediaVideo } from '../lib/types';
 import { SummaryTab } from './tabs/SummaryTab';
 import { MediaTab } from './tabs/MediaTab';
 import { DemoTab } from './tabs/DemoTab';
@@ -9,13 +9,15 @@ import { LinksTab } from './tabs/LinksTab';
 
 interface ExperienceEditorProps {
     experience: Experience | null;
+    videos: MediaVideo[];
+    onUpdateVideo: (videoId: string, updates: Partial<MediaVideo>) => Promise<void>;
     onSave: (data: Partial<Experience>) => Promise<void>;
     onCancel: () => void;
 }
 
 type TabType = 'summary' | 'media' | 'demo' | 'narration' | 'links';
 
-export const ExperienceEditor: React.FC<ExperienceEditorProps> = ({ experience, onSave, onCancel }) => {
+export const ExperienceEditor: React.FC<ExperienceEditorProps> = ({ experience, videos, onUpdateVideo, onSave, onCancel }) => {
     const [activeTab, setActiveTab] = useState<TabType>('summary');
     const [formData, setFormData] = useState<Partial<Experience>>(experience || {});
     const [saving, setSaving] = useState(false);
@@ -125,7 +127,12 @@ export const ExperienceEditor: React.FC<ExperienceEditorProps> = ({ experience, 
                 )}
 
                 {activeTab === 'media' && (
-                    <MediaTab formData={formData} onChange={setFormData} />
+                    <MediaTab
+                        formData={formData}
+                        onChange={setFormData}
+                        videos={videos}
+                        onUpdateVideo={onUpdateVideo}
+                    />
                 )}
 
                 {activeTab === 'demo' && (

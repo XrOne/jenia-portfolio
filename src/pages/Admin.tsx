@@ -323,6 +323,19 @@ export const Admin: React.FC = () => {
                                 </h2>
                                 <ExperienceEditor
                                     experience={editingId === 'new' ? {} as Experience : experiences.find(e => e.id === editingId) || null}
+                                    videos={videos}
+                                    onUpdateVideo={async (videoId, updates) => {
+                                        const { error } = await supabase
+                                            .from('media_videos')
+                                            .update(updates)
+                                            .eq('id', videoId);
+
+                                        if (error) {
+                                            alert('Error updating video: ' + error.message);
+                                            throw error;
+                                        }
+                                        await fetchVideos();
+                                    }}
                                     onSave={async (data) => {
                                         if (editingId === 'new') {
                                             // Auto-generate slug if missing

@@ -1,31 +1,52 @@
-import React, { useState, useEffect } from 'react';
-import { X } from 'lucide-react';
+import React, { useState } from 'react';
+import { X, Link as LinkIcon, Unlink } from 'lucide-react';
 import type { Experience, MediaVideo } from '../../lib/types';
-import { supabase } from '../../lib/supabaseClient';
 
 interface MediaTabProps {
     formData: Partial<Experience>;
     onChange: (data: Partial<Experience>) => void;
+    videos: MediaVideo[];
+    onUpdateVideo: (videoId: string, updates: Partial<MediaVideo>) => Promise<void>;
 }
 
-export const MediaTab: React.FC<MediaTabProps> = ({ formData, onChange }) => {
-    const [videos, setVideos] = useState<MediaVideo[]>([]);
-
-    useEffect(() => {
-        fetchVideos();
-    }, []);
-
-    const fetchVideos = async () => {
-        const { data } = await supabase
-            .from('media_videos')
-            .select('*')
-            .order('created_at', { ascending: false });
-        if (data) setVideos(data);
-    };
+export const MediaTab: React.FC<MediaTabProps> = ({ formData, onChange, videos, onUpdateVideo }) => {
+    const [attaching, setAttaching] = useState(false);
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
         const { name, value } = e.target;
         onChange({ ...formData, [name]: value || null });
+    };
+
+    const linkedVideos = videos.filter(v => v.linked_experience_id === formData.id);
+    const availableVideos = videos.filter(v => !v.linked_experience_id && v.role !== 'hero');
+
+    const handleAttachVideo = async (videoId: string) => {
+        if (!formData.id) {
+            alert("Veuillez d'abord sauvegarder l'expérience pour obtenir un ID.");
+            return;
+        }
+        setAttaching(true);
+        try {
+            await onUpdateVideo(videoId, {
+                linked_experience_id: formData.id,
+                role: 'experience'
+            });
+        } finally {
+            setAttaching(false);
+        }
+    };
+
+    const handleDetachVideo = async (videoId: string) => {
+        if (!confirm("Détacher cette vidéo de l'expérience ?")) return;
+        setAttaching(true);
+        try {
+            await onUpdateVideo(videoId, {
+                linked_experience_id: null,
+                role: 'other'
+            });
+        } finally {
+            setAttaching(false);
+        }
     };
 
     return (
@@ -76,6 +97,71 @@ export const MediaTab: React.FC<MediaTabProps> = ({ formData, onChange }) => {
                             </option>
                         ))}
                     </select>
+                </div>
+            </div>
+
+            {/* Linked Videos (Gallery) */}
+            <div className="p-4 bg-white/5 rounded-lg border border-white/10">
+                <h3 className="text-lg font-bold mb-4 text-green-400 flex items-center gap-2">
+                    <LinkIcon size={20} />
+                    Vidéos Liées (Galerie)
+                </h3>
+
+                {/* List Linked */}
+                <div className="space-y-2 mb-6">
+                    {linkedVideos.length === 0 ? (
+                        <p className="text-gray-500 text-sm italic">Aucune vidéo liée à cette expérience.</p>
+                    ) : (
+                        linkedVideos.map(v => (
+                            <div key={v.id} className="flex items-center justify-between bg-black/40 p-3 rounded border border-white/10">
+                                <div className="flex items-center gap-3">
+                                    {v.thumbnail_url && (
+                                        <img src={v.thumbnail_url} alt="" className="w-12 h-8 object-cover rounded" />
+                                    )}
+                                    <div>
+                                        <p className="font-medium text-sm text-white">{v.title || v.filename}</p>
+                                        <p className="text-xs text-gray-400">{v.role}</p>
+                                    </div>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => handleDetachVideo(v.id)}
+                                    disabled={attaching}
+                                    className="p-2 text-red-400 hover:text-red-300 hover:bg-red-900/20 rounded transition-colors"
+                                    title="Détacher"
+                                >
+                                    <Unlink size={16} />
+                                </button>
+                            </div>
+                        ))
+                    )}
+                </div>
+
+                {/* Attach New */}
+                <div>
+                    <label className="block text-sm font-medium mb-2">Lier une vidéo existante</label>
+                    <div className="flex gap-2">
+                        <select
+                            className="flex-1 bg-black border border-white/20 rounded px-4 py-2 text-white"
+                            onChange={(e) => {
+                                if (e.target.value) handleAttachVideo(e.target.value);
+                                e.target.value = ""; // Reset
+                            }}
+                            disabled={attaching || !formData.id}
+                        >
+                            <option value="">-- Sélectionner une vidéo à lier --</option>
+                            {availableVideos.map(v => (
+                                <option key={v.id} value={v.id}>
+                                    {v.title || v.filename}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+                    {!formData.id && (
+                        <p className="text-xs text-yellow-500 mt-2">
+                            ⚠️ Sauvegardez l'expérience une première fois pour pouvoir lier des vidéos.
+                        </p>
+                    )}
                 </div>
             </div>
 
