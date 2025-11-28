@@ -21,6 +21,7 @@ export const Admin: React.FC = () => {
     const [mfaRequired, setMfaRequired] = useState(false);
     const [mfaCode, setMfaCode] = useState('');
     const [mfaChallengeId, setMfaChallengeId] = useState('');
+    const [mfaFactorId, setMfaFactorId] = useState('');
 
     // Experiences state
     const [experiences, setExperiences] = useState<Experience[]>([]);
@@ -69,6 +70,7 @@ export const Admin: React.FC = () => {
                 }
 
                 const totpFactor = factors.totp[0];
+                setMfaFactorId(totpFactor.id);
 
                 const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: totpFactor.id });
                 if (challengeError) throw challengeError;
@@ -82,12 +84,12 @@ export const Admin: React.FC = () => {
         }
     }
 
-    async function handleMfaVerify(e: React.FormEvent) {
-        e.preventDefault();
+    async function handleMfaVerify(e?: React.FormEvent) {
+        if (e) e.preventDefault();
         setLoginError('');
         try {
             const { error } = await supabase.auth.mfa.verify({
-                factorId: mfaChallengeId,
+                factorId: mfaFactorId,
                 challengeId: mfaChallengeId,
                 code: mfaCode
             });
@@ -101,13 +103,23 @@ export const Admin: React.FC = () => {
         }
     }
 
+    // Auto-submit when code is 6 digits
+    useEffect(() => {
+        if (mfaCode.length === 6) {
+            handleMfaVerify();
+        }
+    }, [mfaCode]);
+
     async function handleLogout() {
         await supabase.auth.signOut();
         setUser(null);
         setMfaRequired(false);
         setMfaCode('');
+        setMfaFactorId('');
         navigate('/');
     }
+
+
 
     async function fetchExperiences() {
         const { data } = await supabase
