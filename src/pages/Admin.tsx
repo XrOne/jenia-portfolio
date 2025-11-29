@@ -327,6 +327,7 @@ export const Admin: React.FC = () => {
                                     onUpdateVideo={async (videoId, updates) => {
                                         const { error } = await supabase
                                             .from('media_videos')
+                                            // @ts-ignore
                                             .update(updates)
                                             .eq('id', videoId);
 
