@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { LayoutDashboard, Film, ImageIcon, Eye } from 'lucide-react';
+import { Film, ImageIcon, Eye } from 'lucide-react';
 import { supabase } from '../../lib/supabaseClient';
 
 export const AdminDashboard: React.FC = () => {

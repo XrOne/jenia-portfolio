@@ -11,6 +11,8 @@ import { AdminLogin } from './pages/admin/Login';
 import { AdminDashboard } from './pages/admin/Dashboard';
 import { MediaLibrary } from './pages/admin/MediaLibrary';
 import { ExperienceWizard } from './pages/admin/ExperienceWizard';
+import { ExperiencesList } from './pages/admin/ExperiencesList';
+import { AdminSettings } from './pages/admin/Settings';
 
 function App() {
   return (

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Share2, Github, Globe, CheckCircle, AlertTriangle } from 'lucide-react';
+import { Share2, CheckCircle, AlertTriangle } from 'lucide-react';
 import type { Experience } from '../../lib/types';
 
 interface Step4Props {

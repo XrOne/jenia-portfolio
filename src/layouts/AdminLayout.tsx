@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Outlet, NavLink, useNavigate, useLocation } from 'react-router-dom';
+import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import {
     LayoutDashboard,
     Image as ImageIcon,
@@ -14,7 +14,6 @@ import { supabase } from '../lib/supabaseClient';
 
 export const AdminLayout: React.FC = () => {
     const navigate = useNavigate();
-    const location = useLocation();
     const [isSidebarOpen, setIsSidebarOpen] = useState(true);
     const [user, setUser] = useState<any>(null);
     const [loading, setLoading] = useState(true);

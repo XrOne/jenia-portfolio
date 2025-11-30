@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Upload, X, CheckCircle, AlertCircle, Trash2, Film, Search, Filter } from 'lucide-react';
+import { Upload, X, Trash2, Search } from 'lucide-react';
 import { supabase } from '../../lib/supabaseClient';
 import type { MediaVideo } from '../../lib/types';
 
@@ -49,7 +49,6 @@ export const MediaLibrary: React.FC = () => {
     };
 
     const uploadVideo = async (file: File) => {
-        const index = uploads.length; // Note: This might be buggy if multiple uploads start at once, but simple for now
 
         setUploads(prev => prev.map(u => u.file === file ? { ...u, status: 'uploading', progress: 0 } : u));
 
