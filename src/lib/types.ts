@@ -68,6 +68,7 @@ export interface Experience {
     demo_required_api_key_name: string | null;
     extra_links: Array<{ label: string; url: string; type?: 'default' | 'github' | 'doc' | 'demo' | 'blog' | 'video' | 'podcast' | 'notebook' }>;
     is_published: boolean;
+    order_index?: number;
 }
 
 export interface MediaVideo {

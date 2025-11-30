@@ -28,6 +28,7 @@ export const Home: React.FC = () => {
             .from('experiences')
             .select('*')
             .eq('is_published', true)
+            .order('order_index', { ascending: true })
             .order('created_at', { ascending: false });
 
         if (data) setExperiences(data);
