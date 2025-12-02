@@ -73,6 +73,16 @@ export const Home: React.FC = () => {
                 </div>
             </div>
 
+            {/* About Section */}
+            <div id="about" className="py-20 bg-black border-t border-white/10">
+                <div className="max-w-4xl mx-auto px-4 text-center">
+                    <h2 className="text-3xl font-bold mb-8">À propos</h2>
+                    <div className="text-lg text-gray-300 leading-relaxed whitespace-pre-wrap">
+                        {settings?.about_text || "L'équipe du Studio JenIAL."}
+                    </div>
+                </div>
+            </div>
+
             <Footer settings={settings} />
         </div>
     );

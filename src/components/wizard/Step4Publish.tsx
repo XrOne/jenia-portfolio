@@ -61,7 +61,7 @@ export const Step4Publish: React.FC<Step4Props> = ({ data, onChange }) => {
                         <div key={index} className="flex gap-4 items-start">
                             <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <input
-                                    placeholder="Label (ex: GitHub, Article...)"
+                                    placeholder="Nom (ex: Dossier de production, Code Source...)"
                                     value={link.label}
                                     onChange={(e) => handleLinkChange(index, 'label', e.target.value)}
                                     className="bg-black border border-white/20 rounded-lg px-4 py-2 text-white focus:border-cyan-500 outline-none"

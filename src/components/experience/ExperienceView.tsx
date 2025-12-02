@@ -50,10 +50,10 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({ experience, hero
                     {!previewMode && (
                         <button
                             onClick={() => navigate('/')}
-                            className="absolute top-4 left-4 flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur hover:bg-white/20 rounded transition-colors"
+                            className="absolute top-6 left-6 flex items-center gap-2 px-4 py-2 border border-purple-500/50 text-purple-300 hover:bg-purple-500/10 hover:text-purple-200 rounded-lg transition-all backdrop-blur-md z-50"
                         >
                             <ArrowLeft size={18} />
-                            Retour
+                            <span className="font-medium">Retour</span>
                         </button>
                     )}
 

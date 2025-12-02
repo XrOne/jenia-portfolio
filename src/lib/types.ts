@@ -29,6 +29,7 @@ export interface SiteSettings {
     linkedin_url: string | null;
     email: string | null;
     youtube_url: string | null;
+    about_text: string | null;
 }
 
 export interface StoryChapter {
