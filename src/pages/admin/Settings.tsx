@@ -24,7 +24,7 @@ export const AdminSettings: React.FC = () => {
         setSaving(true);
         const { error } = await supabase
             .from('site_settings')
-            .update({ about_text: settings.about_text })
+            .update({ about_text: settings.about_text } as any)
             .eq('id', settings.id);
 
         if (error) alert('Erreur: ' + error.message);
