@@ -17,7 +17,7 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => {
             const { data } = await supabase
                 .from('media_videos')
                 .select('*')
-                .or('role.eq.hero,category.eq.hero_background')
+                .eq('role', 'hero')
                 .eq('is_active', true)
                 .order('order_index', { ascending: true });
 
