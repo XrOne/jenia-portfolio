@@ -69,21 +69,23 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => {
             </div>
 
             {/* CONTENT */}
-            <div className="relative z-20 text-center px-4 max-w-5xl mx-auto flex flex-col items-center pt-10 md:pt-20">
+            <div className="relative z-20 text-center px-4 max-w-5xl mx-auto flex flex-col items-center pt-24 md:pt-32">
 
                 {/* Logo JenIAL */}
-                <div className="relative mb-8 animate-in zoom-in duration-1000">
+                <div className="relative mb-6 animate-in zoom-in duration-1000">
                     <img
                         src="/jenial-logo-v2.png"
                         alt="JenIAL"
-                        className="w-[60vw] md:w-[30rem] h-auto object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]"
+                        className="w-[56vw] md:w-[28rem] h-auto object-contain opacity-85"
+                        style={{ filter: 'drop-shadow(0 0 15px rgba(255,255,255,0.2))' }}
                     />
                 </div>
 
+                {/* Gen IA Lab - Accroche simple */}
                 <div className="mb-12 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-200">
-                    <span className="inline-block py-1 px-4 border border-white/20 rounded-full bg-black/40 backdrop-blur-md text-xs font-mono tracking-[0.2em] text-gray-300 uppercase">
+                    <p className="text-cyan-400 text-xs font-light tracking-[0.3em] uppercase">
                         Gen IA Lab
-                    </span>
+                    </p>
                 </div>
 
                 {/* NAVIGATION PILLS */}
