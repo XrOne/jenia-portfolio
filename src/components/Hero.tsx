@@ -99,7 +99,7 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => {
 
                     <div className="flex gap-4">
                         <a
-                            href={`mailto:${settings?.email || 'charles.desgrottes@studioxr.one'}`}
+                            href="mailto:charly@jenial.fr"
                             className="p-3 text-white hover:text-cyan-400 transition-colors bg-white/5 hover:bg-white/10 rounded-full backdrop-blur-sm border border-white/10"
                             aria-label="Contact"
                         >
