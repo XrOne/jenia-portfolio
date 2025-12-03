@@ -140,7 +140,7 @@ export const ExperienceEditor: React.FC<ExperienceEditorProps> = ({ experience, 
                 )}
 
                 {activeTab === 'narration' && (
-                    <NarrationTab formData={formData} onChange={setFormData} />
+                    <NarrationTab formData={formData} onChange={setFormData} videos={videos} />
                 )}
 
                 {activeTab === 'links' && (

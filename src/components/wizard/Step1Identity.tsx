@@ -36,7 +36,10 @@ export const Step1Identity: React.FC<Step1Props> = ({ data, onChange, videos, on
     };
 
     const handleTechStackChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        const tech_stack = e.target.value.split(',').map(t => t.trim()).filter(t => t);
+        // Allow typing commas by not splitting immediately if the user is typing
+        // But for simplicity in this textarea, we'll split on comma/newline
+        const val = e.target.value;
+        const tech_stack = val.split(/[\n,]/).map(t => t.trim()).filter(t => t);
         onChange({ ...data, tech_stack });
     };
 

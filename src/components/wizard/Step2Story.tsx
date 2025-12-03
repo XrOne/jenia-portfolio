@@ -1,14 +1,16 @@
 import React from 'react';
 import { Plus, Trash2, ArrowUp, ArrowDown, BookOpen, Mic } from 'lucide-react';
-import type { Experience, StoryChapter } from '../../lib/types';
+import type { Experience, StoryChapter, MediaVideo } from '../../lib/types';
 import { AIAssistant } from '../AIAssistant';
+import { supabase } from '../../lib/supabaseClient';
 
 interface Step2Props {
     data: Partial<Experience>;
     onChange: (data: Partial<Experience>) => void;
+    videos: MediaVideo[];
 }
 
-export const Step2Story: React.FC<Step2Props> = ({ data, onChange }) => {
+export const Step2Story: React.FC<Step2Props> = ({ data, onChange, videos }) => {
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         onChange({ ...data, [name]: value || null });
@@ -105,6 +107,38 @@ export const Step2Story: React.FC<Step2Props> = ({ data, onChange }) => {
                         <p className="text-xs text-gray-500">
                             Lien vers un épisode audio ou vidéo (NotebookLM, Spotify, etc.)
                         </p>
+
+                        {/* Audio Upload */}
+                        <div className="mt-2">
+                            <label className="block text-xs font-medium mb-1 text-gray-400">Ou uploader un fichier audio</label>
+                            <div className="flex items-center gap-2">
+                                <input
+                                    type="file"
+                                    accept="audio/*"
+                                    onChange={async (e) => {
+                                        const file = e.target.files?.[0];
+                                        if (!file) return;
+
+                                        const fileName = `${Date.now()}-${file.name}`;
+                                        const { error } = await supabase.storage
+                                            .from('public')
+                                            .upload(`podcasts/${fileName}`, file);
+
+                                        if (error) {
+                                            alert('Upload failed: ' + error.message);
+                                            return;
+                                        }
+
+                                        const { data: { publicUrl } } = supabase.storage
+                                            .from('public')
+                                            .getPublicUrl(`podcasts/${fileName}`);
+
+                                        onChange({ ...data, podcast_url: publicUrl });
+                                    }}
+                                    className="text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-cyan-900/20 file:text-cyan-400 hover:file:bg-cyan-900/30"
+                                />
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -200,6 +234,23 @@ export const Step2Story: React.FC<Step2Props> = ({ data, onChange }) => {
                                         onChange={(e) => handleChapterChange(index, 'content', e.target.value)}
                                         className="w-full bg-black border border-white/20 rounded-lg px-3 py-2 text-white text-sm h-20 resize-none focus:border-cyan-500 outline-none"
                                     />
+                                </div>
+
+                                {/* Chapter Video Selector */}
+                                <div className="md:col-span-12">
+                                    <label className="block text-xs font-medium mb-1 text-gray-400">Vidéo associée (optionnel)</label>
+                                    <select
+                                        value={chapter.video_id || ''}
+                                        onChange={(e) => handleChapterChange(index, 'video_id', e.target.value)}
+                                        className="w-full bg-black border border-white/20 rounded-lg px-3 py-2 text-white text-sm focus:border-cyan-500 outline-none"
+                                    >
+                                        <option value="">-- Aucune vidéo --</option>
+                                        {videos.map(v => (
+                                            <option key={v.id} value={v.id}>
+                                                {v.title || v.filename} ({v.role})
+                                            </option>
+                                        ))}
+                                    </select>
                                 </div>
                             </div>
                         </div>

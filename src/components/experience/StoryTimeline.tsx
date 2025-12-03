@@ -1,11 +1,37 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Clock } from 'lucide-react';
 import type { StoryChapter } from '../../lib/types';
+import { supabase } from '../../lib/supabaseClient';
 
 interface StoryTimelineProps {
     intro?: string | null;
     chapters: StoryChapter[];
 }
+
+const VideoPlayer: React.FC<{ videoId: string }> = ({ videoId }) => {
+    const [url, setUrl] = useState<string | null>(null);
+
+    useEffect(() => {
+        supabase
+            .from('media_videos')
+            .select('public_url')
+            .eq('id', videoId)
+            .single()
+            .then(({ data }: { data: any }) => {
+                if (data) setUrl(data.public_url);
+            });
+    }, [videoId]);
+
+    if (!url) return <div className="h-48 bg-white/5 animate-pulse" />;
+
+    return (
+        <video
+            src={url}
+            controls
+            className="w-full max-h-[500px] object-contain"
+        />
+    );
+};
 
 export const StoryTimeline: React.FC<StoryTimelineProps> = ({ intro, chapters }) => {
     return (
@@ -41,6 +67,13 @@ export const StoryTimeline: React.FC<StoryTimelineProps> = ({ intro, chapters })
                             <p className="text-gray-300 leading-relaxed whitespace-pre-wrap">
                                 {chapter.content}
                             </p>
+
+                            {/* Chapter Video */}
+                            {chapter.video_id && (
+                                <div className="mt-4 rounded-lg overflow-hidden border border-white/10 bg-black">
+                                    <VideoPlayer videoId={chapter.video_id} />
+                                </div>
+                            )}
                         </div>
                     </div>
                 ))}

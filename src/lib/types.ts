@@ -36,6 +36,7 @@ export interface StoryChapter {
     time: string;
     title: string;
     content: string;
+    video_id?: string | null;
 }
 
 export interface Experience {

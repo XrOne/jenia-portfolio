@@ -1,13 +1,15 @@
 import { AIAssistant } from '../AIAssistant';
-import type { Experience, StoryChapter } from '../../lib/types';
+import type { Experience, StoryChapter, MediaVideo } from '../../lib/types';
 import { Plus, Trash2 } from 'lucide-react';
+import { supabase } from '../../lib/supabaseClient';
 
 interface NarrationTabProps {
     formData: Partial<Experience>;
     onChange: (data: Partial<Experience>) => void;
+    videos: MediaVideo[];
 }
 
-export const NarrationTab: React.FC<NarrationTabProps> = ({ formData, onChange }) => {
+export const NarrationTab: React.FC<NarrationTabProps> = ({ formData, onChange, videos }) => {
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         onChange({ ...formData, [name]: value || null });
@@ -67,6 +69,38 @@ export const NarrationTab: React.FC<NarrationTabProps> = ({ formData, onChange }
                     onChange={handleInputChange}
                     className="w-full bg-black border border-white/20 rounded px-4 py-2 text-white"
                 />
+
+                {/* Audio Upload */}
+                <div className="mt-2">
+                    <label className="block text-xs font-medium mb-1 text-gray-400">Ou uploader un fichier audio</label>
+                    <div className="flex items-center gap-2">
+                        <input
+                            type="file"
+                            accept="audio/*"
+                            onChange={async (e) => {
+                                const file = e.target.files?.[0];
+                                if (!file) return;
+
+                                const fileName = `${Date.now()}-${file.name}`;
+                                const { error } = await supabase.storage
+                                    .from('public') // Assuming 'public' bucket exists
+                                    .upload(`podcasts/${fileName}`, file);
+
+                                if (error) {
+                                    alert('Upload failed: ' + error.message);
+                                    return;
+                                }
+
+                                const { data: { publicUrl } } = supabase.storage
+                                    .from('public')
+                                    .getPublicUrl(`podcasts/${fileName}`);
+
+                                onChange({ ...formData, podcast_url: publicUrl });
+                            }}
+                            className="text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-cyan-900/20 file:text-cyan-400 hover:file:bg-cyan-900/30"
+                        />
+                    </div>
+                </div>
             </div>
 
             {/* Story Intro */}
@@ -135,6 +169,23 @@ export const NarrationTab: React.FC<NarrationTabProps> = ({ formData, onChange }
                             onChange={(e) => handleChapterChange(index, 'content', e.target.value)}
                             className="w-full bg-black border border-white/20 rounded px-3 py-2 text-white text-sm h-20"
                         />
+
+                        {/* Chapter Video Selector */}
+                        <div>
+                            <label className="block text-xs font-medium mb-1 text-gray-400">Vidéo associée (optionnel)</label>
+                            <select
+                                value={chapter.video_id || ''}
+                                onChange={(e) => handleChapterChange(index, 'video_id', e.target.value)}
+                                className="w-full bg-black border border-white/20 rounded px-3 py-2 text-white text-sm"
+                            >
+                                <option value="">-- Aucune vidéo --</option>
+                                {videos.map(v => (
+                                    <option key={v.id} value={v.id}>
+                                        {v.title || v.filename} ({v.role})
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
                     </div>
                 ))}
 

@@ -69,40 +69,36 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => {
             </div>
 
             {/* CONTENT */}
-            <div className="relative z-20 text-center px-4 max-w-5xl mx-auto flex flex-col items-center">
+            <div className="relative z-20 text-center px-4 max-w-5xl mx-auto flex flex-col items-center pt-10 md:pt-20">
 
                 {/* Logo JenIAL */}
-                <div className="relative mb-6 animate-in zoom-in duration-1000">
+                <div className="relative mb-8 animate-in zoom-in duration-1000">
                     <img
                         src="/jenial-logo-v2.png"
                         alt="JenIAL"
-                        className="w-[50vw] md:w-[25rem] h-auto object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]"
+                        className="w-[60vw] md:w-[30rem] h-auto object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]"
                     />
                 </div>
 
-                <div className="mb-8 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-200">
+                <div className="mb-12 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-200">
                     <span className="inline-block py-1 px-4 border border-white/20 rounded-full bg-black/40 backdrop-blur-md text-xs font-mono tracking-[0.2em] text-gray-300 uppercase">
                         Gen IA Lab
                     </span>
                 </div>
 
-                <p className="mt-4 text-lg md:text-xl text-gray-200 font-light max-w-2xl mx-auto leading-relaxed drop-shadow-md">
-                    {settings?.hero_subtitle || 'L\'intelligence artificielle au service de la narration.'}
-                </p>
-
                 {/* NAVIGATION PILLS */}
-                <div className="mt-12 flex flex-wrap justify-center items-center gap-6">
+                <div className="flex flex-wrap justify-center items-center gap-6">
                     <button
                         onClick={onExplore}
-                        className="px-6 py-2 text-sm font-mono tracking-widest text-gray-400 hover:text-white border border-transparent hover:border-white/20 rounded-full transition-all duration-300 uppercase"
+                        className="px-8 py-3 text-sm font-mono tracking-widest text-black bg-white hover:bg-gray-200 rounded-full transition-all duration-300 uppercase font-bold shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.5)]"
                     >
-                        LAB
+                        Explorer le Lab
                     </button>
 
                     <div className="flex gap-4">
                         <a
                             href={`mailto:${settings?.email || 'charles.desgrottes@studioxr.one'}`}
-                            className="p-3 text-white hover:text-cyan-400 transition-colors bg-white/5 hover:bg-white/10 rounded-full backdrop-blur-sm"
+                            className="p-3 text-white hover:text-cyan-400 transition-colors bg-white/5 hover:bg-white/10 rounded-full backdrop-blur-sm border border-white/10"
                             aria-label="Contact"
                         >
                             <Mail size={20} />
@@ -111,7 +107,7 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => {
                             href={settings?.linkedin_url || 'https://www.linkedin.com/in/charleshenrimarrauddesgrottes/'}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-3 text-white hover:text-[#0077b5] transition-colors bg-white/5 hover:bg-white/10 rounded-full backdrop-blur-sm"
+                            className="p-3 text-white hover:text-[#0077b5] transition-colors bg-white/5 hover:bg-white/10 rounded-full backdrop-blur-sm border border-white/10"
                             aria-label="LinkedIn"
                         >
                             <svg

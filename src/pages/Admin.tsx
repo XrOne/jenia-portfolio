@@ -360,8 +360,17 @@ export const Admin: React.FC = () => {
                                             if (error) {
                                                 alert('Error creating experience: ' + error.message);
                                             } else {
+                                                // Switch to editing mode for the new experience
+                                                // We need the ID of the new experience. 
+                                                // Supabase insert with select() returns data.
+                                                // But here we are using a casted client so types might be tricky.
+                                                // Let's just refresh and maybe close for new? 
+                                                // Or better, just close for new to avoid complexity of finding the ID.
+                                                // User asked for "save at each step", usually implies editing.
+                                                // For "New", let's keep it closing or redirect to edit.
                                                 setEditingId(null);
                                                 fetchExperiences();
+                                                alert('Expérience créée !');
                                             }
                                         } else {
                                             const { error } = await (supabase
@@ -372,8 +381,10 @@ export const Admin: React.FC = () => {
                                             if (error) {
                                                 alert('Error saving experience: ' + error.message);
                                             } else {
-                                                setEditingId(null);
+                                                // Don't close on save, just refresh
+                                                // setEditingId(null); 
                                                 fetchExperiences();
+                                                alert('Sauvegardé avec succès !');
                                             }
                                         }
                                     }}
