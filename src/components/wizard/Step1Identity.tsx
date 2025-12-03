@@ -172,7 +172,17 @@ export const Step1Identity: React.FC<Step1Props> = ({ data, onChange, videos, on
                             name="tech_stack"
                             placeholder="ComfyUI, Runway, Midjourney..."
                             value={data.tech_stack?.join(', ') || ''}
-                            onChange={handleTechStackChange}
+                            onChange={(e) => {
+                                // Permettre la saisie libre, ne pas bloquer les virgules
+                                const val = e.target.value;
+                                onChange({ ...data, tech_stack: [val] });
+                            }}
+                            onBlur={(e) => {
+                                // Au blur, traiter les virgules/retours à la ligne pour créer le tableau
+                                const val = e.target.value;
+                                const tech_stack = val.split(/[,\n]/).map(t => t.trim()).filter(t => t);
+                                onChange({ ...data, tech_stack });
+                            }}
                             className="w-full h-24 bg-black border border-white/20 rounded-lg px-4 py-3 text-white resize-none focus:border-cyan-500 outline-none"
                         />
                     </div>
