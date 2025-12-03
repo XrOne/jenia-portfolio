@@ -45,17 +45,19 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({ experience, hero
                     <div className="absolute inset-0 bg-black/40" />
                 </div>
 
+                {/* Back Button - Fixed Top Left */}
+                {!previewMode && (
+                    <button
+                        onClick={() => navigate('/')}
+                        className="fixed top-6 left-6 flex items-center gap-2 px-4 py-2 bg-black/50 border border-white/20 text-white hover:bg-black/70 hover:border-white/40 rounded-lg transition-all backdrop-blur-md z-50"
+                    >
+                        <ArrowLeft size={18} />
+                        <span className="font-medium">Retour à l'accueil</span>
+                    </button>
+                )}
+
                 {/* Content */}
                 <div className="relative z-10 text-center px-4 max-w-4xl">
-                    {!previewMode && (
-                        <button
-                            onClick={() => navigate('/')}
-                            className="absolute top-6 left-6 flex items-center gap-2 px-4 py-2 border border-purple-500/50 text-purple-300 hover:bg-purple-500/10 hover:text-purple-200 rounded-lg transition-all backdrop-blur-md z-50"
-                        >
-                            <ArrowLeft size={18} />
-                            <span className="font-medium">Retour</span>
-                        </button>
-                    )}
 
                     {/* Tags */}
                     <div className="flex flex-wrap justify-center gap-2 mb-6">
