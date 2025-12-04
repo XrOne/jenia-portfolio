@@ -74,10 +74,9 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => {
                 {/* Logo JenIAL */}
                 <div className="relative mb-6 animate-in zoom-in duration-1000">
                     <img
-                        src="/jenial-logo-v4.png"
+                        src="/jenial-logo-v2.png"
                         alt="JenIAL"
-                        className="w-[65vw] md:w-[35rem] h-auto object-contain opacity-90"
-                        style={{ filter: 'drop-shadow(0 0 20px rgba(6, 182, 212, 0.4))' }}
+                        className="w-[60vw] md:w-[30rem] h-auto object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]"
                     />
                 </div>
 
