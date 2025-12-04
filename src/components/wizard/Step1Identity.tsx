@@ -1,14 +1,3 @@
-<<<<<<< HEAD
-<button
-    type="button"
-    onClick={() => handleDetachVideo(v.id)}
-    disabled={attaching}
-    className="p-2 text-red-400 hover:bg-red-900/20 rounded-lg transition-colors"
->
-    <Unlink size={18} />
-</button>
-                            </div >
-=======
 import React, { useState } from 'react';
 import { X, Link as LinkIcon, Unlink, Image as ImageIcon, Film } from 'lucide-react';
 import type { Experience, MediaVideo } from '../../lib/types';
@@ -321,11 +310,11 @@ export const Step1Identity: React.FC<Step1Props> = ({ data, onChange, videos, on
                                         {v.thumbnail_url ? (
                                             <img src={v.thumbnail_url} className="w-full h-full object-cover" alt="Thumbnail" />
                                         ) : (
-                                            <video 
-                                                src={v.public_url} 
-                                                className="w-full h-full object-cover" 
-                                                muted 
-                                                playsInline 
+                                            <video
+                                                src={v.public_url}
+                                                className="w-full h-full object-cover"
+                                                muted
+                                                playsInline
                                                 preload="none" // Optimization: Don't preload if just a list item
                                                 poster="/jenial-logo-v2.png" // Optional: show logo as placeholder
                                             />
@@ -345,16 +334,13 @@ export const Step1Identity: React.FC<Step1Props> = ({ data, onChange, videos, on
                                     <Unlink size={18} />
                                 </button>
                             </div>
->>>>>>> 34e231f (feat: add cover image upload and fix thumbnails)
                         ))}
-{
-    linkedVideos.length === 0 && (
-        <p className="text-gray-500 text-sm italic text-center py-4">Aucune vidéo dans la galerie.</p>
-    )
-}
-                    </div >
-                </div >
-            </section >
-        </div >
+                        {linkedVideos.length === 0 && (
+                            <p className="text-gray-500 text-sm italic text-center py-4">Aucune vidéo dans la galerie.</p>
+                        )}
+                    </div>
+                </div>
+            </section>
+        </div>
     );
 };
