@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowRight, Mail } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
-import type { SiteSettings } from '../lib/types';
+import type { SiteSettings, MediaVideo } from '../lib/types';
 
 interface HeroProps {
     settings: SiteSettings | null;
@@ -9,7 +9,7 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => {
-    const [backgroundVideos, setBackgroundVideos] = useState<string[]>([]);
+    const [backgroundVideos, setBackgroundVideos] = useState<MediaVideo[]>([]);
     const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
 
     useEffect(() => {
@@ -22,16 +22,18 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => {
                 .order('order_index', { ascending: true });
 
             if (data && data.length > 0) {
-                setBackgroundVideos(data.map((v: any) => v.public_url));
+                setBackgroundVideos(data);
                 setCurrentVideoIndex(0);
             }
         }
         fetchHeroVideos();
     }, []);
 
-    const currentVideoUrl = backgroundVideos.length > 0
+    const currentVideo = backgroundVideos.length > 0
         ? backgroundVideos[currentVideoIndex]
-        : settings?.background_video_url;
+        : null;
+
+    const fallbackVideoUrl = settings?.background_video_url;
 
     return (
         <div className="relative h-screen flex flex-col items-center justify-center overflow-hidden">
@@ -39,13 +41,14 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => {
             {/* VIDEO BACKGROUND */}
             <div className="absolute inset-0 z-0">
                 <div className="absolute inset-0 bg-black/40 z-10" />
-                {currentVideoUrl && (
+                {currentVideo ? (
                     <video
-                        key={currentVideoUrl}
+                        key={currentVideo.id}
                         autoPlay
                         muted
                         playsInline
-                        preload="auto"
+                        preload="metadata"
+                        poster={currentVideo.thumbnail_url || undefined}
                         onEnded={() => {
                             if (backgroundVideos.length > 1) {
                                 setCurrentVideoIndex((prev) => (prev + 1) % backgroundVideos.length);
@@ -63,7 +66,19 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => {
                             transform: 'translateZ(0)',
                         }}
                     >
-                        <source src={currentVideoUrl} type="video/mp4" />
+                        <source src={currentVideo.public_url} type="video/mp4" />
+                    </video>
+                ) : fallbackVideoUrl && (
+                    <video
+                        key={fallbackVideoUrl}
+                        autoPlay
+                        muted
+                        playsInline
+                        preload="metadata"
+                        loop
+                        className="w-full h-full object-cover"
+                    >
+                        <source src={fallbackVideoUrl} type="video/mp4" />
                     </video>
                 )}
             </div>

@@ -10,10 +10,11 @@ import { StoryTimeline } from './StoryTimeline';
 interface ExperienceViewProps {
     experience: Experience | Partial<Experience>;
     heroVideoUrl?: string | null;
+    heroVideoThumbnail?: string | null;
     previewMode?: boolean;
 }
 
-export const ExperienceView: React.FC<ExperienceViewProps> = ({ experience, heroVideoUrl, previewMode = false }) => {
+export const ExperienceView: React.FC<ExperienceViewProps> = ({ experience, heroVideoUrl, heroVideoThumbnail, previewMode = false }) => {
     const navigate = useNavigate();
     const backgroundMedia = heroVideoUrl || experience.cover_image_url || experience.background_image_url;
 
@@ -29,6 +30,8 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({ experience, hero
                             muted
                             loop
                             playsInline
+                            preload="metadata"
+                            poster={heroVideoThumbnail || undefined}
                             className="w-full h-full object-cover"
                         >
                             <source src={heroVideoUrl} type="video/mp4" />

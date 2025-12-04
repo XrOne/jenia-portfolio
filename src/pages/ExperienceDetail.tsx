@@ -9,6 +9,7 @@ export const ExperienceDetail: React.FC = () => {
     const [experience, setExperience] = useState<Experience | null>(null);
     const [loading, setLoading] = useState(true);
     const [heroVideoUrl, setHeroVideoUrl] = useState<string | null>(null);
+    const [heroVideoThumbnail, setHeroVideoThumbnail] = useState<string | null>(null);
 
     useEffect(() => {
         fetchExperience();
@@ -31,12 +32,13 @@ export const ExperienceDetail: React.FC = () => {
             if ((data as any).hero_video_id) {
                 const { data: videoData } = await supabase
                     .from('media_videos')
-                    .select('public_url')
+                    .select('public_url, thumbnail_url')
                     .eq('id', (data as any).hero_video_id)
                     .single();
 
                 if (videoData) {
                     setHeroVideoUrl((videoData as any).public_url);
+                    setHeroVideoThumbnail((videoData as any).thumbnail_url);
                 }
             }
         }
@@ -64,6 +66,7 @@ export const ExperienceDetail: React.FC = () => {
         <ExperienceView
             experience={experience}
             heroVideoUrl={heroVideoUrl}
+            heroVideoThumbnail={heroVideoThumbnail}
         />
     );
 };
