@@ -213,7 +213,8 @@ export const Step1Identity: React.FC<Step1Props> = ({ data, onChange, videos, on
                                 if (!file) return;
                                 setUploadingCover(true);
                                 try {
-                                    const fileName = `covers/${Date.now()}-${file.name}`;
+                                    const sanitizedName = file.name.replace(/[^a-zA-Z0-9.-]/g, '_');
+                                    const fileName = `covers/${Date.now()}-${sanitizedName}`;
                                     const { error } = await supabase.storage
                                         .from('images')
                                         .upload(fileName, file);
