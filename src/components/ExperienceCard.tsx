@@ -67,16 +67,23 @@ export const ExperienceCard: React.FC<ExperienceCardProps> = ({ experience, onCl
                     {experience.title}
                 </h3>
 
-                {/* Subtitle */}
-                {experience.subtitle && (
-                    <p className="text-sm text-gray-400 mb-6 line-clamp-2">
-                        {experience.subtitle}
-                    </p>
-                )}
+                {/* Subtitle & Description */}
+                <div className="mb-6 space-y-2">
+                    {experience.subtitle && (
+                        <p className="text-sm font-medium text-cyan-500">
+                            {experience.subtitle}
+                        </p>
+                    )}
+                    {experience.description && (
+                        <p className="text-sm text-gray-400 line-clamp-3 leading-relaxed">
+                            {experience.description}
+                        </p>
+                    )}
+                </div>
 
                 {/* CTA - Pushed to bottom */}
                 <div className="mt-auto flex items-center gap-2 text-cyan-400 text-sm font-medium group-hover:gap-3 transition-all">
-                    <span>{isExternal ? 'Voir la ressource' : 'Voir le projet'}</span>
+                    <span>{isExternal ? 'Voir la vidéo' : 'Voir le projet'}</span>
                     {isExternal ? (
                         <ArrowRight size={16} className="-rotate-45 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                     ) : (
