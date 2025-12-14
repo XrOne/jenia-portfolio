@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, Link as LinkIcon, Unlink, Image as ImageIcon, Film } from 'lucide-react';
 import type { Experience, MediaVideo } from '../../lib/types';
 import { AIAssistant } from '../AIAssistant';
@@ -14,6 +14,17 @@ interface Step1Props {
 export const Step1Identity: React.FC<Step1Props> = ({ data, onChange, videos, onUpdateVideo }) => {
     const [attaching, setAttaching] = useState(false);
     const [uploadingCover, setUploadingCover] = useState(false);
+    const [localTags, setLocalTags] = useState(data.tags?.join(', ') || '');
+    const [localStack, setLocalStack] = useState(data.tech_stack?.join(', ') || '');
+
+    useEffect(() => {
+        setLocalTags(data.tags?.join(', ') || '');
+    }, [data.tags]);
+
+    useEffect(() => {
+        setLocalStack(data.tech_stack?.join(', ') || '');
+    }, [data.tech_stack]);
+
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
         const { name, value, type } = e.target;
@@ -32,9 +43,14 @@ export const Step1Identity: React.FC<Step1Props> = ({ data, onChange, videos, on
         onChange({ ...data, slug: value });
     };
 
-    const handleTagsChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        const tags = e.target.value.split(',').map(t => t.trim()).filter(t => t);
+    const handleTagsBlur = () => {
+        const tags = localTags.split(',').map(t => t.trim()).filter(t => t);
         onChange({ ...data, tags });
+    };
+
+    const handleStackBlur = () => {
+        const tech_stack = localStack.split(/[,\n]/).map(t => t.trim()).filter(t => t);
+        onChange({ ...data, tech_stack });
     };
 
 
@@ -157,8 +173,9 @@ export const Step1Identity: React.FC<Step1Props> = ({ data, onChange, videos, on
                         <textarea
                             name="tags"
                             placeholder="IA, Vidéo, Automation..."
-                            value={data.tags?.join(', ') || ''}
-                            onChange={handleTagsChange}
+                            value={localTags}
+                            onChange={(e) => setLocalTags(e.target.value)}
+                            onBlur={handleTagsBlur}
                             className="w-full h-24 bg-black border border-white/20 rounded-lg px-4 py-3 text-white resize-none focus:border-cyan-500 outline-none"
                         />
                     </div>
@@ -167,18 +184,9 @@ export const Step1Identity: React.FC<Step1Props> = ({ data, onChange, videos, on
                         <textarea
                             name="tech_stack"
                             placeholder="ComfyUI, Runway, Midjourney..."
-                            value={data.tech_stack?.join(', ') || ''}
-                            onChange={(e) => {
-                                // Permettre la saisie libre, ne pas bloquer les virgules
-                                const val = e.target.value;
-                                onChange({ ...data, tech_stack: [val] });
-                            }}
-                            onBlur={(e) => {
-                                // Au blur, traiter les virgules/retours à la ligne pour créer le tableau
-                                const val = e.target.value;
-                                const tech_stack = val.split(/[,\n]/).map(t => t.trim()).filter(t => t);
-                                onChange({ ...data, tech_stack });
-                            }}
+                            value={localStack}
+                            onChange={(e) => setLocalStack(e.target.value)}
+                            onBlur={handleStackBlur}
                             className="w-full h-24 bg-black border border-white/20 rounded-lg px-4 py-3 text-white resize-none focus:border-cyan-500 outline-none"
                         />
                     </div>
