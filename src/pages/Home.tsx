@@ -4,6 +4,7 @@ import { Navbar } from '../components/Navbar';
 import { Hero } from '../components/Hero';
 import { Footer } from '../components/Footer';
 import { ExperienceCard } from '../components/ExperienceCard';
+import { WhyUs } from '../components/WhyUs';
 import { supabase } from '../lib/supabaseClient';
 import type { SiteSettings, Experience } from '../lib/types';
 
@@ -82,6 +83,9 @@ export const Home: React.FC = () => {
                     </div>
                 </div>
             </div>
+
+            {/* Why Us Section */}
+            <WhyUs settings={settings} />
 
             <Footer settings={settings} />
         </div>

@@ -30,6 +30,11 @@ export interface SiteSettings {
     email: string | null;
     youtube_url: string | null;
     about_text: string | null;
+    values_section?: {
+        title: string;
+        subtitle: string;
+        cards: Array<{ title: string; text: string }>;
+    };
 }
 
 export interface StoryChapter {
