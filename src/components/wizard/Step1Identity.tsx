@@ -148,6 +148,30 @@ export const Step1Identity: React.FC<Step1Props> = ({ data, onChange, videos, on
                     </div>
                 </div>
 
+                <div className="bg-neutral-900/50 p-4 rounded-lg border border-yellow-500/20">
+                    <label className="block text-sm font-medium mb-1 text-yellow-500 flex items-center gap-2">
+                        <LinkIcon size={16} />
+                        Redirection Directe (Optionnel)
+                    </label>
+                    <p className="text-xs text-gray-500 mb-2">
+                        Si renseigné, cliquer sur la carte ouvrira directement ce lien au lieu d'ouvrir la page de détail.
+                    </p>
+                    <input
+                        name="demo_url"
+                        placeholder="https://..."
+                        value={data.demo_url || ''}
+                        onChange={(e) => {
+                            const val = e.target.value;
+                            onChange({
+                                ...data,
+                                demo_url: val,
+                                demo_type: val ? 'link' : 'none' // Auto-enable 'link' mode if url is present
+                            });
+                        }}
+                        className="w-full bg-black border border-white/20 rounded-lg px-4 py-3 text-white focus:border-yellow-500 outline-none font-mono text-sm"
+                    />
+                </div>
+
                 <div>
                     <div className="flex justify-between items-center mb-2">
                         <label className="block text-sm font-medium text-gray-300">Description</label>

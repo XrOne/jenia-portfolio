@@ -9,10 +9,20 @@ interface ExperienceCardProps {
 
 export const ExperienceCard: React.FC<ExperienceCardProps> = ({ experience, onClick }) => {
     const coverImage = experience.cover_image_url || experience.background_image_url || experience.placeholder_image_url;
+    const isExternal = experience.demo_type === 'link' && experience.demo_url;
+
+    const handleClick = (e: React.MouseEvent) => {
+        if (isExternal && experience.demo_url) {
+            e.stopPropagation();
+            window.open(experience.demo_url, '_blank', 'noopener,noreferrer');
+        } else {
+            onClick();
+        }
+    };
 
     return (
         <div
-            onClick={onClick}
+            onClick={handleClick}
             className="group relative overflow-hidden rounded-xl cursor-pointer transition-all duration-300 hover:scale-[1.01] bg-neutral-900 border border-white/5 hover:border-cyan-500/30 flex flex-col"
         >
             {/* Image Container - 16:9 */}
@@ -66,8 +76,12 @@ export const ExperienceCard: React.FC<ExperienceCardProps> = ({ experience, onCl
 
                 {/* CTA - Pushed to bottom */}
                 <div className="mt-auto flex items-center gap-2 text-cyan-400 text-sm font-medium group-hover:gap-3 transition-all">
-                    <span>Voir le projet</span>
-                    <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                    <span>{isExternal ? 'Voir la ressource' : 'Voir le projet'}</span>
+                    {isExternal ? (
+                        <ArrowRight size={16} className="-rotate-45 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                    ) : (
+                        <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                    )}
                 </div>
             </div>
         </div>

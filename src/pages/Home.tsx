@@ -51,7 +51,7 @@ export const Home: React.FC = () => {
                     <div className="text-center mb-12">
                         <h2 className="text-4xl md:text-5xl font-bold mb-4">Nos Expériences</h2>
                         <p className="text-xl text-gray-400">
-                            Découvrez nos projets d'intelligence artificielle et workflows créatifs
+                            Conférences autour de l'intelligence artificielle et les workflows créatifs
                         </p>
                     </div>
 
