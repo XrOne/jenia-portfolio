@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 import type { Experience } from '../lib/types';
 
 interface ExperienceCardProps {
@@ -8,6 +9,7 @@ interface ExperienceCardProps {
 }
 
 export const ExperienceCard: React.FC<ExperienceCardProps> = ({ experience, onClick }) => {
+    const { t } = useLanguage();
     const coverImage = experience.cover_image_url || experience.background_image_url || experience.placeholder_image_url;
     const isExternal = experience.demo_type === 'link' && experience.demo_url;
 
@@ -83,7 +85,7 @@ export const ExperienceCard: React.FC<ExperienceCardProps> = ({ experience, onCl
 
                 {/* CTA - Pushed to bottom */}
                 <div className="mt-auto flex items-center gap-2 text-cyan-400 text-sm font-medium group-hover:gap-3 transition-all">
-                    <span>{isExternal ? 'Voir la vidéo' : 'Voir le projet'}</span>
+                    <span>{isExternal ? t.experience.viewVideo : t.experience.viewProject}</span>
                     {isExternal ? (
                         <ArrowRight size={16} className="-rotate-45 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                     ) : (

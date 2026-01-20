@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowRight, Mail } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
+import { useLanguage } from '../contexts/LanguageContext';
 import type { SiteSettings, MediaVideo } from '../lib/types';
 
 interface HeroProps {
@@ -9,6 +10,7 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => {
+    const { t } = useLanguage();
     const [backgroundVideos, setBackgroundVideos] = useState<MediaVideo[]>([]);
     const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
 
@@ -98,7 +100,7 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => {
                 {/* Gen IA Lab - Accroche simple */}
                 <div className="mb-12 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-200">
                     <p className="text-cyan-400 text-xs font-light tracking-[0.3em] uppercase">
-                        Gen IA Lab
+                        {t.hero.subtitle}
                     </p>
                 </div>
 
@@ -108,7 +110,7 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => {
                         onClick={onExplore}
                         className="px-8 py-3 text-sm font-mono tracking-widest text-black bg-white hover:bg-gray-200 rounded-full transition-all duration-300 uppercase font-bold shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.5)]"
                     >
-                        Explorer le Lab
+                        {t.hero.explore}
                     </button>
 
                     <div className="flex gap-4">

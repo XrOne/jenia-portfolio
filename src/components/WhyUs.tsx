@@ -1,5 +1,6 @@
 import React from 'react';
 import { ShieldCheck, Cpu, GitMerge } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 import type { SiteSettings } from '../lib/types';
 
 interface WhyUsProps {
@@ -7,13 +8,14 @@ interface WhyUsProps {
 }
 
 export const WhyUs: React.FC<WhyUsProps> = ({ settings }) => {
+    const { t } = useLanguage();
     const data = settings?.values_section || {
-        title: "Pourquoi Studio JenIAL ?",
-        subtitle: "L'IA sans la boîte noire.",
+        title: t.sections.whyUs,
+        subtitle: t.whyUs.defaultSubtitle,
         cards: [
-            { title: "Transparence Totale", text: "Nous livrons des pipelines, pas de la magie noire." },
-            { title: "Production Hybride", text: "Le meilleur des deux mondes : vision artistique et code." },
-            { title: "Sur-Mesure", text: "Des workflows adaptés à votre charte." }
+            { title: t.whyUs.transparencyTitle, text: t.whyUs.transparencyText },
+            { title: t.whyUs.hybridTitle, text: t.whyUs.hybridText },
+            { title: t.whyUs.customTitle, text: t.whyUs.customText }
         ]
     };
 
