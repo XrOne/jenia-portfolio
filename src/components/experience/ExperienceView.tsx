@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
+import { useLanguage } from '../../contexts/LanguageContext';
 import type { Experience } from '../../lib/types';
 import { DemoSection } from './DemoSection';
 import { NotebookPodcastSection } from './NotebookPodcastSection';
@@ -15,6 +16,7 @@ interface ExperienceViewProps {
 }
 
 export const ExperienceView: React.FC<ExperienceViewProps> = ({ experience, heroVideoUrl, heroVideoThumbnail, previewMode = false }) => {
+    const { t } = useLanguage();
     const navigate = useNavigate();
     const backgroundMedia = heroVideoUrl || experience.cover_image_url || experience.background_image_url;
 
@@ -55,7 +57,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({ experience, hero
                         className="fixed top-6 left-6 flex items-center gap-2 px-4 py-2 bg-black/50 border border-white/20 text-white hover:bg-black/70 hover:border-white/40 rounded-lg transition-all backdrop-blur-md z-50"
                     >
                         <ArrowLeft size={18} />
-                        <span className="font-medium">Retour à l'accueil</span>
+                        <span className="font-medium">{t.experience.back}</span>
                     </button>
                 )}
 
@@ -203,7 +205,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({ experience, hero
                                 className="flex items-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 rounded-full transition-colors text-lg font-medium"
                             >
                                 <ArrowLeft size={20} />
-                                Retour à l'accueil
+                                {t.experience.back}
                             </button>
                         </div>
                     )}

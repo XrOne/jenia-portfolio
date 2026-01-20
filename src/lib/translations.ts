@@ -19,6 +19,13 @@ export const translations = {
         experience: {
             viewVideo: "Voir la vidéo",
             viewProject: "Voir le projet",
+            loading: "Chargement...",
+            notFound: "Événement non trouvé",
+            back: "Retour",
+            technicalStack: "Stack Technique",
+            duration: "Durée",
+            difficulty: "Difficulté",
+            makingOf: "Making-of",
         },
         whyUs: {
             defaultSubtitle: "L'IA sans la boîte noire.",
@@ -51,6 +58,13 @@ export const translations = {
         experience: {
             viewVideo: "Watch Video",
             viewProject: "View Project",
+            loading: "Loading...",
+            notFound: "Event not found",
+            back: "Back",
+            technicalStack: "Technical Stack",
+            duration: "Duration",
+            difficulty: "Difficulty",
+            makingOf: "Making-of",
         },
         whyUs: {
             defaultSubtitle: "AI without the black box.",
