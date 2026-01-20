@@ -40,7 +40,6 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => {
 
             {/* VIDEO BACKGROUND */}
             <div className="absolute inset-0 z-0">
-                <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-white/10 to-white/30 z-10" />
                 {currentVideo ? (
                     <video
                         key={currentVideo.id}
