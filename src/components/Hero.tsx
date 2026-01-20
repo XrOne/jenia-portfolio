@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import type { SiteSettings, MediaVideo } from '../lib/types';
 
