@@ -6,11 +6,9 @@ import { Footer } from '../components/Footer';
 import { ExperienceCard } from '../components/ExperienceCard';
 import { WhyUs } from '../components/WhyUs';
 import { supabase } from '../lib/supabaseClient';
-import { useLanguage } from '../contexts/LanguageContext';
 import type { SiteSettings, Experience } from '../lib/types';
 
 export const Home: React.FC = () => {
-    const { t } = useLanguage();
     const navigate = useNavigate();
     const [settings, setSettings] = useState<SiteSettings | null>(null);
     const [experiences, setExperiences] = useState<Experience[]>([]);
@@ -44,16 +42,16 @@ export const Home: React.FC = () => {
     };
 
     return (
-        <div className="min-h-screen bg-black text-white">
+        <div className="min-h-screen bg-white text-gray-900">
             <Navbar />
             <Hero settings={settings} onExplore={handleExplore} />
 
             {/* Experience Grid */}
-            <div ref={projectsRef} className="py-20 bg-gradient-to-b from-black to-gray-900">
+            <div ref={projectsRef} className="py-20 bg-gradient-to-b from-white to-gray-50">
                 <div className="max-w-7xl mx-auto px-4">
                     <div className="text-center mb-12">
-                        <h2 className="text-4xl md:text-5xl font-bold mb-4">{t.sections.experiences}</h2>
-                        <p className="text-xl text-gray-400">
+                        <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900">Nos Événements</h2>
+                        <p className="text-xl text-gray-600">
                             Conférences autour de l'intelligence artificielle et les workflows créatifs
                         </p>
                     </div>
@@ -70,17 +68,17 @@ export const Home: React.FC = () => {
 
                     {experiences.length === 0 && (
                         <div className="text-center text-gray-500 py-12">
-                            {t.sections.noExperiences}
+                            Aucun événement disponible pour le moment.
                         </div>
                     )}
                 </div>
             </div>
 
             {/* About Section */}
-            <div id="about" className="py-20 bg-black border-t border-white/10">
+            <div id="about" className="py-20 bg-white border-t border-gray-200">
                 <div className="max-w-4xl mx-auto px-4 text-center">
-                    <h2 className="text-3xl font-bold mb-8">{t.sections.about}</h2>
-                    <div className="text-lg text-gray-300 leading-relaxed whitespace-pre-wrap">
+                    <h2 className="text-3xl font-bold mb-8 text-gray-900">À propos</h2>
+                    <div className="text-lg text-gray-700 leading-relaxed whitespace-pre-wrap">
                         {settings?.about_text || "L'équipe du Studio JenIAL."}
                     </div>
                 </div>

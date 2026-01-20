@@ -1,7 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import { useLanguage } from '../../contexts/LanguageContext';
 import type { Experience } from '../../lib/types';
 import { DemoSection } from './DemoSection';
 import { NotebookPodcastSection } from './NotebookPodcastSection';
@@ -16,12 +15,11 @@ interface ExperienceViewProps {
 }
 
 export const ExperienceView: React.FC<ExperienceViewProps> = ({ experience, heroVideoUrl, heroVideoThumbnail, previewMode = false }) => {
-    const { t } = useLanguage();
     const navigate = useNavigate();
     const backgroundMedia = heroVideoUrl || experience.cover_image_url || experience.background_image_url;
 
     return (
-        <div className={`min-h-screen bg-black text-white ${previewMode ? 'overflow-hidden' : ''}`}>
+        <div className={`min-h-screen bg-white text-gray-900 ${previewMode ? 'overflow-hidden' : ''}`}>
             {/* Hero Section */}
             <div className="relative h-screen flex items-center justify-center overflow-hidden">
                 {/* Background */}
@@ -34,7 +32,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({ experience, hero
                             playsInline
                             preload="metadata"
                             poster={heroVideoThumbnail || undefined}
-                            className="w-full h-full object-cover"
+                            className="w-full h-full object-cover opacity-40"
                         >
                             <source src={heroVideoUrl} type="video/mp4" />
                         </video>
@@ -42,22 +40,22 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({ experience, hero
                         <img
                             src={backgroundMedia}
                             alt={experience.title || ''}
-                            className="w-full h-full object-cover"
+                            className="w-full h-full object-cover opacity-40"
                         />
                     ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-cyan-900/20 to-purple-900/20" />
+                        <div className="w-full h-full bg-gradient-to-br from-cyan-50 to-purple-50" />
                     )}
-                    <div className="absolute inset-0 bg-black/40" />
+                    <div className="absolute inset-0 bg-white/70" />
                 </div>
 
                 {/* Back Button - Fixed Top Left */}
                 {!previewMode && (
                     <button
                         onClick={() => navigate('/')}
-                        className="fixed top-6 left-6 flex items-center gap-2 px-4 py-2 bg-black/50 border border-white/20 text-white hover:bg-black/70 hover:border-white/40 rounded-lg transition-all backdrop-blur-md z-50"
+                        className="fixed top-6 left-6 flex items-center gap-2 px-4 py-2 bg-white/90 border border-gray-300 text-gray-900 hover:bg-white hover:border-cyan-500 rounded-lg transition-all backdrop-blur-md z-50 shadow-sm"
                     >
                         <ArrowLeft size={18} />
-                        <span className="font-medium">{t.experience.back}</span>
+                        <span className="font-medium">Retour</span>
                     </button>
                 )}
 
@@ -69,7 +67,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({ experience, hero
                         {experience.tags?.map((tag, idx) => (
                             <span
                                 key={idx}
-                                className="px-3 py-1 bg-cyan-500/20 backdrop-blur-sm border border-cyan-500/30 rounded text-sm text-cyan-300"
+                                className="px-3 py-1 bg-cyan-50 border border-cyan-300 rounded text-sm text-cyan-700"
                             >
                                 {tag}
                             </span>
@@ -77,13 +75,13 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({ experience, hero
                     </div>
 
                     {/* Title */}
-                    <h1 className="text-5xl md:text-7xl font-bold mb-4">
+                    <h1 className="text-5xl md:text-7xl font-bold mb-4 text-gray-900">
                         {experience.title || 'Sans titre'}
                     </h1>
 
                     {/* Subtitle */}
                     {experience.subtitle && (
-                        <p className="text-xl md:text-2xl text-gray-300 mb-8">
+                        <p className="text-xl md:text-2xl text-gray-700 mb-8">
                             {experience.subtitle}
                         </p>
                     )}
@@ -94,7 +92,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({ experience, hero
                             {experience.tech_stack.map((tech, idx) => (
                                 <span
                                     key={idx}
-                                    className="px-3 py-1 bg-purple-500/20 backdrop-blur-sm border border-purple-500/30 rounded text-sm text-purple-300 font-mono"
+                                    className="px-3 py-1 bg-purple-50 border border-purple-300 rounded text-sm text-purple-700 font-mono"
                                 >
                                     {tech}
                                 </span>
@@ -105,13 +103,13 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({ experience, hero
             </div>
 
             {/* Content Sections */}
-            <div className="relative z-20 bg-black">
+            <div className="relative z-20 bg-white">
                 <div className="max-w-6xl mx-auto px-4 py-16 space-y-16">
                     {/* Description */}
                     {experience.description && (
                         <section>
-                            <h2 className="text-3xl font-bold mb-6">À propos</h2>
-                            <p className="text-lg text-gray-300 leading-relaxed whitespace-pre-wrap">
+                            <h2 className="text-3xl font-bold mb-6 text-gray-900">À propos</h2>
+                            <p className="text-lg text-gray-700 leading-relaxed whitespace-pre-wrap">
                                 {experience.description}
                             </p>
                         </section>
@@ -151,20 +149,20 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({ experience, hero
                     {/* Extra Links & Resources */}
                     {experience.extra_links && experience.extra_links.length > 0 && (
                         <section>
-                            <h2 className="text-3xl font-bold mb-6">Ressources & Liens</h2>
+                            <h2 className="text-3xl font-bold mb-6 text-gray-900">Ressources & Liens</h2>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {experience.extra_links.map((link, idx) => {
                                     // Determine icon based on type
-                                    let colorClass = "text-white";
-                                    let bgClass = "bg-white/5 hover:bg-white/10";
+                                    let colorClass = "text-gray-900";
+                                    let bgClass = "bg-gray-50 hover:bg-gray-100";
 
                                     if (link.type === 'notebook') {
-                                        colorClass = "text-green-400";
-                                        bgClass = "bg-green-900/20 hover:bg-green-900/30 border-green-500/30";
+                                        colorClass = "text-green-700";
+                                        bgClass = "bg-green-50 hover:bg-green-100 border-green-300";
                                     } else if (link.type === 'github') {
-                                        colorClass = "text-purple-400";
+                                        colorClass = "text-purple-700";
                                     } else if (link.type === 'video' || link.type === 'podcast') {
-                                        colorClass = "text-red-400";
+                                        colorClass = "text-red-700";
                                     }
 
                                     return (
@@ -173,7 +171,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({ experience, hero
                                             href={link.url}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className={`p-4 border border-white/10 rounded-lg transition-colors flex items-center justify-between group ${bgClass}`}
+                                            className={`p-4 border border-gray-200 rounded-lg transition-colors flex items-center justify-between group ${bgClass}`}
                                         >
                                             <div className="flex items-center gap-3">
                                                 {link.type === 'notebook' && <span className="text-xl">📓</span>}
@@ -181,7 +179,7 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({ experience, hero
                                                 {link.type === 'video' && <span className="text-xl">🎬</span>}
                                                 {link.type === 'github' && <span className="text-xl">💻</span>}
                                                 <div className="flex flex-col">
-                                                    <span className="font-medium text-white">{link.label}</span>
+                                                    <span className="font-medium text-gray-900">{link.label}</span>
                                                     {link.type && link.type !== 'default' && (
                                                         <span className={`text-xs uppercase tracking-wider ${colorClass}`}>
                                                             {link.type}
@@ -202,10 +200,10 @@ export const ExperienceView: React.FC<ExperienceViewProps> = ({ experience, hero
                         <div className="flex justify-center pt-12 pb-8">
                             <button
                                 onClick={() => navigate('/')}
-                                className="flex items-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 rounded-full transition-colors text-lg font-medium"
+                                className="flex items-center gap-2 px-6 py-3 bg-gray-100 hover:bg-gray-200 rounded-full transition-colors text-lg font-medium text-gray-900"
                             >
                                 <ArrowLeft size={20} />
-                                {t.experience.back}
+                                Retour à l'accueil
                             </button>
                         </div>
                     )}
