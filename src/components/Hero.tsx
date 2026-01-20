@@ -40,7 +40,7 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => {
 
             {/* VIDEO BACKGROUND */}
             <div className="absolute inset-0 z-0">
-                <div className="absolute inset-0 bg-white/60 z-10" />
+                <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-white/10 to-white/30 z-10" />
                 {currentVideo ? (
                     <video
                         key={currentVideo.id}
@@ -60,7 +60,7 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => {
                                 }
                             }
                         }}
-                        className="w-full h-full object-cover opacity-50"
+                        className="w-full h-full object-cover"
                         style={{
                             willChange: 'transform',
                             transform: 'translateZ(0)',
@@ -76,7 +76,7 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => {
                         playsInline
                         preload="metadata"
                         loop
-                        className="w-full h-full object-cover opacity-50"
+                        className="w-full h-full object-cover"
                     >
                         <source src={fallbackVideoUrl} type="video/mp4" />
                     </video>
