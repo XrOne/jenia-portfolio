@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { translations, Language, TranslationKey } from '../lib/translations';
+import React, { createContext, useContext, useState } from 'react';
+import { translations } from '../lib/translations';
+import type { Language, TranslationKey } from '../lib/translations';
 
 interface LanguageContextType {
     language: Language;
