@@ -96,7 +96,7 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => {
 
                 {/* Gen IA Lab - Accroche simple */}
                 <div className="mb-12 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-200">
-                    <p className="text-cyan-600 text-xs font-light tracking-[0.3em] uppercase">
+                    <p className="text-cyan-400 text-lg md:text-xl font-medium tracking-[0.5em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
                         Gen IA Lab
                     </p>
                 </div>
@@ -137,10 +137,10 @@ export const Hero: React.FC<HeroProps> = ({ settings, onExplore }) => {
                     {/* Ancre À propos */}
                     <a
                         href="#about"
-                        className="mt-4 text-cyan-700 hover:text-cyan-500 font-mono text-sm tracking-widest uppercase transition-colors flex flex-col items-center gap-2 group"
+                        className="mt-8 px-8 py-4 bg-gray-900/40 backdrop-blur-md rounded-3xl text-gray-100 hover:text-cyan-300 font-mono text-base tracking-widest uppercase transition-all flex flex-col items-center gap-2 group border border-white/10 hover:border-cyan-500/50 shadow-lg hover:shadow-cyan-900/30 hover:bg-gray-900/60"
                     >
                         <span>À propos</span>
-                        <span className="group-hover:translate-y-1 transition-transform">↓</span>
+                        <span className="group-hover:translate-y-1 transition-transform text-lg drop-shadow-md">↓</span>
                     </a>
                 </div>
             </div>
