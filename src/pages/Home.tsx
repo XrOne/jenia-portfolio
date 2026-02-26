@@ -5,6 +5,7 @@ import { Hero } from '../components/Hero';
 import { Footer } from '../components/Footer';
 import { ExperienceCard } from '../components/ExperienceCard';
 import { WhyUs } from '../components/WhyUs';
+import { ContactSection } from '../components/ContactSection';
 import { supabase } from '../lib/supabaseClient';
 import type { SiteSettings, Experience } from '../lib/types';
 
@@ -83,6 +84,8 @@ export const Home: React.FC = () => {
                     </div>
                 </div>
             </div>
+
+            <ContactSection />
 
             {/* Why Us Section */}
             <WhyUs settings={settings} />
