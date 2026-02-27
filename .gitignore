@@ -28,3 +28,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Agent rules (local only)
+.agent/
+.agents/
+.claude/
