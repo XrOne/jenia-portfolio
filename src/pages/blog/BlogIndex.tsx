@@ -7,13 +7,13 @@ import { CategoryNav } from '../../components/blog/CategoryNav';
 import { AuthorBio } from '../../components/blog/AuthorBio';
 import { useDocumentHead } from '../../hooks/useDocumentHead';
 import {
-  ARTICLES,
   AUTHORS,
   CATEGORIES,
+  getAllArticles,
   getLatestArticles,
   getArticlesByCategory,
   type Category,
-} from '../../lib/blog-data';
+} from '../../lib/article-registry';
 
 const FEATURED_COUNT = 3;
 const CATEGORY_LIST: Category[] = ['ia-cinema', 'workflows', 'case-studies', 'tools', 'opinions'];
@@ -49,8 +49,7 @@ export const BlogIndex: React.FC = () => {
   });
 
   const latest = getLatestArticles(FEATURED_COUNT);
-  const remaining = ARTICLES.filter(a => !latest.includes(a))
-    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+  const remaining = getAllArticles().filter(a => !latest.includes(a));
   const author = AUTHORS[0];
 
   return (

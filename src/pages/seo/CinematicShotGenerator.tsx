@@ -4,7 +4,7 @@ import { BlogNavbar } from '../../components/blog/BlogNavbar';
 import { BlogFooter } from '../../components/blog/BlogFooter';
 import { ArticleCard } from '../../components/blog/ArticleCard';
 import { useDocumentHead } from '../../hooks/useDocumentHead';
-import { getArticleBySlug } from '../../lib/blog-data';
+import { getArticleBySlug } from '../../lib/article-registry';
 
 const schema = {
   '@context': 'https://schema.org',

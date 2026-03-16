@@ -34,6 +34,8 @@ export interface Article {
   sections: ArticleSection[];
   conclusion: string;
   relatedSlugs?: string[];
+  /** Pre-rendered HTML from a markdown source file (overrides sections[] rendering) */
+  htmlContent?: string;
 }
 
 export const CATEGORIES: Record<Category, { label: string; description: string; color: string }> = {

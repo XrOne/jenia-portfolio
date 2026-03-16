@@ -12,7 +12,7 @@ import {
   getRelatedArticles,
   CATEGORIES,
   formatDate,
-} from '../../lib/blog-data';
+} from '../../lib/article-registry';
 
 export const BlogArticle: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -70,6 +70,7 @@ export const BlogArticle: React.FC = () => {
   if (!article) return <Navigate to="/blog" replace />;
 
   const category = CATEGORIES[article.category];
+  const isMarkdown = Boolean(article.htmlContent);
 
   return (
     <div className="min-h-screen bg-white text-gray-900">
@@ -123,54 +124,84 @@ export const BlogArticle: React.FC = () => {
           </div>
         </header>
 
-        {/* Intro */}
-        <div className="mb-10">
-          <p className="text-xl text-gray-700 leading-relaxed font-medium border-l-4 border-cyan-500 pl-5">
-            {article.intro}
-          </p>
-        </div>
+        {/* Intro (always shown) */}
+        {!isMarkdown && (
+          <div className="mb-10">
+            <p className="text-xl text-gray-700 leading-relaxed font-medium border-l-4 border-cyan-500 pl-5">
+              {article.intro}
+            </p>
+          </div>
+        )}
 
-        {/* Article body */}
-        <div className="prose prose-gray max-w-none">
-          {article.sections.map((section, i) => (
-            <section key={i} className="mb-10">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4 mt-8">{section.heading}</h2>
-              {section.image && (
-                <figure className="my-6">
-                  <img
-                    src={section.image}
-                    alt={section.imageAlt || section.heading}
-                    loading="lazy"
-                    className="w-full rounded-xl border border-gray-200"
-                  />
-                  {section.imageAlt && (
-                    <figcaption className="text-xs text-gray-400 mt-2 text-center">
-                      {section.imageAlt}
-                    </figcaption>
+        {/* ── Markdown article body ── */}
+        {isMarkdown && (
+          <div
+            className="prose prose-gray prose-lg max-w-none
+              prose-headings:font-black prose-headings:text-gray-900
+              prose-h1:text-3xl prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
+              prose-h3:text-lg prose-h3:mt-6 prose-h3:mb-3
+              prose-p:text-gray-700 prose-p:leading-relaxed
+              prose-strong:text-gray-900
+              prose-a:text-cyan-600 prose-a:no-underline hover:prose-a:underline
+              prose-code:bg-gray-100 prose-code:text-cyan-700 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm
+              prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-pre:rounded-xl
+              prose-blockquote:border-cyan-500 prose-blockquote:text-gray-600
+              prose-ul:text-gray-700 prose-ol:text-gray-700
+              prose-li:marker:text-cyan-500
+              prose-table:text-sm prose-thead:bg-gray-900 prose-thead:text-white
+              prose-th:px-4 prose-th:py-2 prose-td:px-4 prose-td:py-2
+              prose-img:rounded-xl prose-img:border prose-img:border-gray-200 prose-img:loading-lazy"
+            dangerouslySetInnerHTML={{ __html: article.htmlContent! }}
+          />
+        )}
+
+        {/* ── Structured (TypeScript) article body ── */}
+        {!isMarkdown && (
+          <>
+            <div className="prose prose-gray max-w-none">
+              {article.sections.map((section, i) => (
+                <section key={i} className="mb-10">
+                  <h2 className="text-2xl font-bold text-gray-900 mb-4 mt-8">{section.heading}</h2>
+                  {section.image && (
+                    <figure className="my-6">
+                      <img
+                        src={section.image}
+                        alt={section.imageAlt || section.heading}
+                        loading="lazy"
+                        className="w-full rounded-xl border border-gray-200"
+                      />
+                      {section.imageAlt && (
+                        <figcaption className="text-xs text-gray-400 mt-2 text-center">
+                          {section.imageAlt}
+                        </figcaption>
+                      )}
+                    </figure>
                   )}
-                </figure>
-              )}
-              <div
-                className="text-gray-700 leading-relaxed space-y-3"
-                dangerouslySetInnerHTML={{
-                  __html: section.content
-                    .replace(/\n\n/g, '</p><p>')
-                    .replace(/\n/g, '<br/>')
-                    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-                    .replace(/^<\/p><p>/g, '')
-                    .replace(/^/, '<p>')
-                    .replace(/$/, '</p>'),
-                }}
-              />
-            </section>
-          ))}
-        </div>
+                  <div
+                    className="text-gray-700 leading-relaxed space-y-3"
+                    dangerouslySetInnerHTML={{
+                      __html: section.content
+                        .replace(/\n\n/g, '</p><p>')
+                        .replace(/\n/g, '<br/>')
+                        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                        .replace(/^<\/p><p>/g, '')
+                        .replace(/^/, '<p>')
+                        .replace(/$/, '</p>'),
+                    }}
+                  />
+                </section>
+              ))}
+            </div>
 
-        {/* Conclusion */}
-        <div className="mt-10 p-6 bg-gray-900 text-white rounded-xl">
-          <h2 className="text-lg font-bold mb-3 text-cyan-400">Conclusion</h2>
-          <p className="text-gray-300 leading-relaxed">{article.conclusion}</p>
-        </div>
+            {/* Conclusion block for structured articles */}
+            {article.conclusion && (
+              <div className="mt-10 p-6 bg-gray-900 text-white rounded-xl">
+                <h2 className="text-lg font-bold mb-3 text-cyan-400">Conclusion</h2>
+                <p className="text-gray-300 leading-relaxed">{article.conclusion}</p>
+              </div>
+            )}
+          </>
+        )}
 
         {/* Tags */}
         <div className="mt-8 flex flex-wrap gap-2">

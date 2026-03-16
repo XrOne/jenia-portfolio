@@ -5,7 +5,7 @@ import { BlogFooter } from '../../components/blog/BlogFooter';
 import { ArticleCard } from '../../components/blog/ArticleCard';
 import { CategoryNav } from '../../components/blog/CategoryNav';
 import { useDocumentHead } from '../../hooks/useDocumentHead';
-import { CATEGORIES, getArticlesByCategory, type Category } from '../../lib/blog-data';
+import { CATEGORIES, getArticlesByCategory, type Category } from '../../lib/article-registry';
 
 const VALID_CATEGORIES: Category[] = ['ia-cinema', 'workflows', 'case-studies', 'tools', 'opinions'];
 

@@ -5,14 +5,14 @@ import { BlogNavbar } from '../../components/blog/BlogNavbar';
 import { BlogFooter } from '../../components/blog/BlogFooter';
 import { ArticleCard } from '../../components/blog/ArticleCard';
 import { useDocumentHead } from '../../hooks/useDocumentHead';
-import { getAuthorBySlug, ARTICLES } from '../../lib/blog-data';
+import { getAuthorBySlug, getAllArticles } from '../../lib/article-registry';
 
 export const AuthorPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const author = slug ? getAuthorBySlug(slug) : undefined;
 
   const authorArticles = author
-    ? ARTICLES.filter(a => a.authorSlug === author.slug).sort(
+    ? getAllArticles().filter(a => a.authorSlug === author.slug).sort(
         (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
       )
     : [];
