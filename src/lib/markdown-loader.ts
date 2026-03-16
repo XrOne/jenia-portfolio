@@ -23,7 +23,8 @@ import { marked } from 'marked';
 import type { Article, Category } from './blog-data';
 
 // Import all markdown files as raw strings (Vite eager glob)
-const rawFiles = import.meta.glob('/articles/*.md', {
+// Import all markdown articles (files starting with _ are templates/drafts — excluded)
+const rawFiles = import.meta.glob('/articles/[^_]*.md', {
   query: '?raw',
   import: 'default',
   eager: true,
