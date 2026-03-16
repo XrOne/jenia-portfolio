@@ -30,9 +30,13 @@ import { AiStoryboardGenerator } from './pages/seo/AiStoryboardGenerator';
 import { ImageToVideoAi } from './pages/seo/ImageToVideoAi';
 import { CinematicShotGenerator } from './pages/seo/CinematicShotGenerator';
 
+// Analytics
+import { GoogleAnalytics } from './components/blog/GoogleAnalytics';
+
 function App() {
   return (
     <BrowserRouter>
+      <GoogleAnalytics />
       <LegalConsent />
       <Routes>
         {/* Existing routes — unchanged */}

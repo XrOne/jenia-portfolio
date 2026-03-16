@@ -12,31 +12,32 @@ const VALID_CATEGORIES: Category[] = ['ia-cinema', 'workflows', 'case-studies', 
 export const CategoryPage: React.FC = () => {
   const location = useLocation();
   // Derive category from the URL path (e.g. "/ia-cinema" → "ia-cinema")
-  const pathSegment = location.pathname.replace(/^\//, '').split('/')[0];
+  const pathSegment = location.pathname.replace(/^\//, '').split('/')[0] as Category;
+  const isValid = VALID_CATEGORIES.includes(pathSegment);
 
-  const cat = pathSegment as Category;
-  if (!VALID_CATEGORIES.includes(cat)) return <Navigate to="/blog" replace />;
+  const info = isValid ? CATEGORIES[pathSegment] : CATEGORIES['ia-cinema'];
+  const articles = isValid
+    ? getArticlesByCategory(pathSegment).sort(
+        (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+      )
+    : [];
 
-  const info = CATEGORIES[cat];
-  const articles = getArticlesByCategory(cat).sort(
-    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-  );
-
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: `${info.label} — JENIAL Blog`,
-    description: info.description,
-    url: `https://jenial.fr/${cat}`,
-    inLanguage: 'fr',
-  };
-
+  // Hooks must be called unconditionally — before any early return
   useDocumentHead({
     title: `${info.label} — Articles IA Cinéma | JENIAL`,
     description: info.description,
-    canonicalUrl: `https://jenial.fr/${cat}`,
-    schema,
+    canonicalUrl: `https://jenial.fr/${pathSegment}`,
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: `${info.label} — JENIAL Blog`,
+      description: info.description,
+      url: `https://jenial.fr/${pathSegment}`,
+      inLanguage: 'fr',
+    },
   });
+
+  if (!isValid) return <Navigate to="/blog" replace />;
 
   return (
     <div className="min-h-screen bg-white text-gray-900">
