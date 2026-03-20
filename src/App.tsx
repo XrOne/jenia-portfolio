@@ -61,6 +61,10 @@ function App() {
         <Route path="/blog" element={<BlogIndex />} />
         <Route path="/blog/:slug" element={<BlogArticle />} />
 
+        {/* /articles aliases — same components, canonical URLs stay /blog */}
+        <Route path="/articles" element={<BlogIndex />} />
+        <Route path="/articles/:slug" element={<BlogArticle />} />
+
         {/* Category Routes */}
         <Route path="/ia-cinema" element={<CategoryPage />} />
         <Route path="/workflows" element={<CategoryPage />} />

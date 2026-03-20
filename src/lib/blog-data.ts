@@ -36,6 +36,7 @@ export interface Article {
   relatedSlugs?: string[];
   /** Pre-rendered HTML from a markdown source file (overrides sections[] rendering) */
   htmlContent?: string;
+  published?: boolean; // defaults to true when absent
 }
 
 export const CATEGORIES: Record<Category, { label: string; description: string; color: string }> = {
@@ -814,8 +815,14 @@ Le secteur évolue très vite. Consacrez quelques heures par mois à tester les 
   },
 ];
 
+export function getAllPublishedArticles(): Article[] {
+  return ARTICLES
+    .filter(a => a.published !== false)
+    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+}
+
 export function getArticlesByCategory(category: Category): Article[] {
-  return ARTICLES.filter(a => a.category === category);
+  return ARTICLES.filter(a => a.category === category && a.published !== false);
 }
 
 export function getArticleBySlug(slug: string): Article | undefined {

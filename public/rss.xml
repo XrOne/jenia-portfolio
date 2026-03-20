@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>JENIAL — IA &amp; Production Cinématographique</title>
+    <link>https://jenial.fr/blog</link>
+    <description>Workflows, outils, études de cas et analyses critiques sur l'utilisation de l'IA générative dans la production cinéma et vidéo.</description>
+    <language>fr</language>
+    <managingEditor>charles.desgrottes@studioxr.one (Charly)</managingEditor>
+    <webMaster>charles.desgrottes@studioxr.one (Charly)</webMaster>
+    <lastBuildDate>Sat, 08 Mar 2025 00:00:00 +0000</lastBuildDate>
+    <ttl>1440</ttl>
+    <atom:link href="https://jenial.fr/rss.xml" rel="self" type="application/rss+xml"/>
+    <image>
+      <url>https://jenial.fr/jenial-logo-v4.png</url>
+      <title>JENIAL</title>
+      <link>https://jenial.fr</link>
+    </image>
+
+    <item>
+      <title>L'IA générative va-t-elle remplacer les équipes de tournage ?</title>
+      <link>https://jenial.fr/blog/ia-generative-remplacera-equipes-tournage</link>
+      <guid isPermaLink="true">https://jenial.fr/blog/ia-generative-remplacera-equipes-tournage</guid>
+      <pubDate>Sun, 10 Mar 2025 00:00:00 +0000</pubDate>
+      <dc:creator>Charly</dc:creator>
+      <category>Opinions</category>
+      <description><![CDATA[L'IA générative menace-t-elle vraiment les équipes de tournage ? Analyse réaliste des emplois à risque, des métiers qui résistent et de l'évolution de l'industrie.]]></description>
+    </item>
+
+    <item>
+      <title>Comment structurer un storyboard avec Midjourney</title>
+      <link>https://jenial.fr/blog/structurer-storyboard-midjourney</link>
+      <guid isPermaLink="true">https://jenial.fr/blog/structurer-storyboard-midjourney</guid>
+      <pubDate>Sat, 08 Mar 2025 00:00:00 +0000</pubDate>
+      <dc:creator>Charly</dc:creator>
+      <category>Workflows</category>
+      <description><![CDATA[Créez un storyboard professionnel avec Midjourney : prompts optimisés, gestion de la cohérence visuelle, astuces pro pour la pré-production cinématographique.]]></description>
+    </item>
+
+    <item>
+      <title>Runway Gen-3 vs Kling : comparatif pour la production cinéma</title>
+      <link>https://jenial.fr/blog/runway-gen3-vs-kling-comparatif</link>
+      <guid isPermaLink="true">https://jenial.fr/blog/runway-gen3-vs-kling-comparatif</guid>
+      <pubDate>Sat, 01 Mar 2025 00:00:00 +0000</pubDate>
+      <dc:creator>Charly</dc:creator>
+      <category>Outils</category>
+      <description><![CDATA[Comparatif détaillé Runway Gen-3 vs Kling pour la production cinématographique : qualité, prix, vitesse, cas d'usage. Quel outil choisir en 2025 ?]]></description>
+    </item>
+
+    <item>
+      <title>Étude de cas : Court-métrage 100% IA en 72h</title>
+      <link>https://jenial.fr/blog/etude-cas-court-metrage-ia-72h</link>
+      <guid isPermaLink="true">https://jenial.fr/blog/etude-cas-court-metrage-ia-72h</guid>
+      <pubDate>Thu, 20 Feb 2025 00:00:00 +0000</pubDate>
+      <dc:creator>Charly</dc:creator>
+      <category>Études de cas</category>
+      <description><![CDATA[Comment j'ai produit un court-métrage expérimental de 3 minutes 100% IA en 72 heures : pipeline complet, coût total, résultats et enseignements.]]></description>
+    </item>
+
+    <item>
+      <title>5 outils IA incontournables pour les cinéastes en 2025</title>
+      <link>https://jenial.fr/blog/5-outils-ia-cineaste-2025</link>
+      <guid isPermaLink="true">https://jenial.fr/blog/5-outils-ia-cineaste-2025</guid>
+      <pubDate>Wed, 12 Feb 2025 00:00:00 +0000</pubDate>
+      <dc:creator>Charly</dc:creator>
+      <category>Outils</category>
+      <description><![CDATA[Sélection des 5 outils IA essentiels pour les cinéastes en 2025 : génération vidéo, storyboard, voice-over, color grading et VFX. Comparatif prix et fonctionnalités.]]></description>
+    </item>
+
+    <item>
+      <title>Analyse des limites des modèles vidéo IA</title>
+      <link>https://jenial.fr/blog/analyse-limites-modeles-video-ia</link>
+      <guid isPermaLink="true">https://jenial.fr/blog/analyse-limites-modeles-video-ia</guid>
+      <pubDate>Wed, 05 Feb 2025 00:00:00 +0000</pubDate>
+      <dc:creator>Charly</dc:creator>
+      <category>Opinions</category>
+      <description><![CDATA[Au-delà du marketing : analyse honnête des limitations techniques et créatives des modèles vidéo IA (Runway, Kling, Veo, Sora) pour la production professionnelle.]]></description>
+    </item>
+
+    <item>
+      <title>Workflow image-to-video pour storyboard</title>
+      <link>https://jenial.fr/blog/workflow-image-to-video-storyboard</link>
+      <guid isPermaLink="true">https://jenial.fr/blog/workflow-image-to-video-storyboard</guid>
+      <pubDate>Wed, 22 Jan 2025 00:00:00 +0000</pubDate>
+      <dc:creator>Charly</dc:creator>
+      <category>Workflows</category>
+      <description><![CDATA[Transformez votre storyboard en animatique IA avec le workflow image-to-video. Midjourney + Runway + CapCut : la méthode complète pas à pas.]]></description>
+    </item>
+
+    <item>
+      <title>Test de Veo 48h pour produire un plan cinéma</title>
+      <link>https://jenial.fr/blog/test-veo-48h-plan-cinema</link>
+      <guid isPermaLink="true">https://jenial.fr/blog/test-veo-48h-plan-cinema</guid>
+      <pubDate>Wed, 15 Jan 2025 00:00:00 +0000</pubDate>
+      <dc:creator>Charly</dc:creator>
+      <category>IA &amp; Cinéma</category>
+      <description><![CDATA[Retour d'expérience après 48h intensives avec Veo, le modèle vidéo de Google. Génération de plans cinématographiques, cohérence visuelle et limites réelles.]]></description>
+    </item>
+
+  </channel>
+</rss>
