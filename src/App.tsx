@@ -3,7 +3,6 @@ import { Home } from './pages/Home';
 import { ExperienceDetail } from './pages/ExperienceDetail';
 import { TermsOfService } from './pages/TermsOfService';
 import { PrivacyPolicy } from './pages/PrivacyPolicy';
-import { LegalConsent } from './components/LegalConsent';
 
 // Admin Imports
 import { AdminLayout } from './layouts/AdminLayout';
@@ -37,7 +36,6 @@ function App() {
   return (
     <BrowserRouter>
       <GoogleAnalytics />
-      <LegalConsent />
       <Routes>
         {/* Existing routes — unchanged */}
         <Route path="/" element={<Home />} />

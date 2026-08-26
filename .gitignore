@@ -8,6 +8,8 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+.npm-cache/
+.tools/
 dist
 dist-ssr
 *.local
@@ -16,6 +18,10 @@ dist-ssr
 .env.development.local
 .env.test.local
 .env.production.local
+
+# Large portfolio media is delivered from Cloudflare R2 in production.
+public/portfolio/hero-film.mp4
+output/playwright/
 
 
 # Editor directories and files
