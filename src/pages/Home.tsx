@@ -90,7 +90,6 @@ export function Home() {
                                 <p className="section-index">01 / Selected work</p>
                                 <h2>Images, products and production systems.</h2>
                             </div>
-                            <p>Selected evidence from film, generative workflows and immersive production.</p>
                         </header>
 
                         <div className="work-list">
