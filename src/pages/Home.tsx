@@ -11,7 +11,7 @@ const work = [
         index: '01',
         title: 'Déclics',
         label: 'Generative AI direction & workflow R&D',
-        description: 'A production system developed from scratch for Season 2 of the ARTE series, built around a demanding shadow-theatre visual language.',
+        description: 'A production system developed from scratch for Season 2 of the ARTE series, built around a demanding shadow-theater visual language.',
         meta: ['13 × 26 min', '2025 production', 'Broadcast delivery'],
         image: 'portfolio/declics-night.jpg',
         alt: 'Night exterior from Déclics showing silhouetted road rollers',
@@ -40,11 +40,11 @@ const work = [
 
 const pipeline = [
     'Storyboard PDF extraction',
-    'Shot filtering and classification',
-    'LoRA routing by light and location',
+    'Shot tagging and classification',
+    'Prompt templates and LoRA routing',
     'ControlNet composition recovery',
-    'Batch generation and selection',
-    'Retake, upscale, QA and delivery',
+    'Python batch generation and selection',
+    'Retakes, upscaling, color grading, and delivery',
 ];
 
 const gallerySources = [
@@ -54,7 +54,7 @@ const gallerySources = [
     { path: 'portfolio/declics-controlnet.jpg', alt: 'Readable ComfyUI ControlNet workflow crop used for Déclics', caption: 'Déclics / Composition ControlNet workflow' },
     { path: 'portfolio/declics-comfyui-full.png', alt: 'Complete high-resolution ComfyUI production workflow developed for Déclics', caption: 'Déclics / Full ComfyUI production graph' },
     { path: 'portfolio/jenial-editing.png', alt: 'Jenial Studio AI-assisted editing interface', caption: 'Jenial / Editing workspace' },
-    { path: 'portfolio/cinemia-suite.jpg', alt: 'CinemIA shot breakdown and continuity workspace', caption: 'CinemIA / Pre-production workspace' },
+    { path: 'portfolio/cinemia-suite.jpg', alt: 'Cinémia shot breakdown and continuity workspace', caption: 'Cinémia / Pre-production workspace' },
     { path: 'portfolio/mizik-xr.jpg', alt: 'MIZIK Unity music XR stage', caption: 'MIZIK / Unity music XR stage' },
     { path: 'portfolio/inra-vr.jpg', alt: 'INRA institutional VR production shoot', caption: 'INRA / Institutional VR shoot' },
     { path: 'portfolio/showreel-360.jpg', alt: 'Equirectangular source from a 360 degree film', caption: '360° film / Equirectangular source' },
@@ -123,9 +123,9 @@ export function Home() {
                         <header className="section-heading process-heading">
                             <div>
                                 <p className="section-index">02 / Déclics production system</p>
-                                <h2>From a flat storyboard to a repeatable shadow-theatre pipeline.</h2>
+                                <h2>How I built the AI production pipeline for Déclics.</h2>
                             </div>
-                            <p>R&D from scratch for 13 × 26 minutes, with continuity, composition and broadcast constraints.</p>
+                            <p>I led the AI work on Season 2 of Déclics (13 episodes), broadcast on ARTE. R&D started in March 2025 with Kling tests, then moved to ComfyUI, Python batch automation, and LoRAs trained on material from about 20 earlier episodes. I worked on nearly 300 shots, with roughly 40 iterations per shot, while preserving the show’s shadow-theater look.</p>
                         </header>
 
                         <div className="comparison">
@@ -189,7 +189,7 @@ export function Home() {
                                 <p className="section-index">03 / Products</p>
                                 <h2>Tools designed around actual production decisions.</h2>
                             </div>
-                            <p>Jenial and CinemIA form one filmmaking suite, from screenplay structure to image generation, continuation and edit.</p>
+                            <p>Jenial and Cinémia form one filmmaking suite, from screenplay structure to image generation, continuation and edit.</p>
                         </header>
 
                         <article className="product-story">
@@ -209,15 +209,15 @@ export function Home() {
 
                         <article className="product-story product-story-reverse">
                             <div className="product-copy">
-                                <p>CinemIA / Pre-production · in development</p>
+                                <p>Cinémia / Pre-production · in development</p>
                                 <h3>Turn screenplay structure into scenes, shots, references, continuity and operational prompts.</h3>
                                 <a className="text-link text-link-light" href="https://jenial.app/cinemia" target="_blank" rel="noreferrer">
-                                    View CinemIA <ArrowUpRight size={16} />
+                                    View Cinémia <ArrowUpRight size={16} />
                                 </a>
                             </div>
                             <LightboxTrigger
                                 src={mediaUrl('portfolio/cinemia-suite.jpg')}
-                                alt="CinemIA shot breakdown and continuity workspace"
+                                alt="Cinémia shot breakdown and continuity workspace"
                                 onOpen={() => openImage('portfolio/cinemia-suite.jpg')}
                             />
                         </article>
@@ -270,12 +270,12 @@ export function Home() {
                         </div>
                         <div className="about-copy">
                             <p className="about-lead">
-                                I work where an artistic problem becomes a production system: directing the visual target, structuring the data, building the tools and staying with the result through delivery.
+                                I direct the work, build the tools, and stay with the shots through delivery. At Jenial and Cinémia, I turn real production problems into tools for filmmakers.
                             </p>
                             <div className="practice-list">
                                 <p><span>Public speaking</span>SATIS and SATIS+ talks on AI workflows for audiovisual production and post-production.</p>
-                                <p><span>Training</span>Generative AI and creative workflow training for Media Faculty, We Are and selected clients.</p>
-                                <p><span>Development</span>Jenial, CinemIA, Studio XR and public experiments available on GitHub.</p>
+                                <p><span>Training</span>In 2025 and 2026, I led hands-on AI workshops through We Are and MédiaClub, including teams from Éléphant and France Télévisions.</p>
+                                <p><span>Development</span>Jenial, Cinémia, Studio XR and public experiments available on GitHub.</p>
                             </div>
                         </div>
                     </div>

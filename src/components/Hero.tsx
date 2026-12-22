@@ -91,13 +91,14 @@ export function Hero() {
                 </button>
                 <div className="hero-shade" aria-hidden="true" />
                 <div className="hero-content page-frame">
-                    <p className="hero-kicker">Technical Artist &amp; Creative Technologist</p>
+                    <p className="hero-kicker">AI Filmmaker &amp; Creative Technologist</p>
                     <h1>Charles-Henri<br />Marraud des Grottes</h1>
                     <p className="hero-summary">
-                        Generative image systems, filmmaking tools and production workflows.
+                        I direct AI-assisted shots and build the workflows that get them to the screen.
                     </p>
                     <div className="hero-links">
-                        <a href="#work">View selected work</a>
+                        <a href="#process">See the Déclics case study</a>
+                        <a href="/downloads/Charles-Henri_Marraud_des_Grottes_CV.pdf" download>Download résumé</a>
                         <a href="/downloads/Charles-Henri_Marraud_des_Grottes_Portfolio.pdf" download>
                             Download portfolio
                         </a>

@@ -10,7 +10,7 @@ export function Footer({ settings }: FooterProps) {
         <footer className="portfolio-footer" id="contact">
             <div className="page-frame footer-grid">
                 <div>
-                    <p className="section-index">Available for selected collaborations and permanent roles</p>
+                    <p className="section-index">Open to full-time remote roles and contract work</p>
                     <h2>Let&apos;s build the next production system.</h2>
                 </div>
                 <div className="footer-links">
@@ -24,7 +24,7 @@ export function Footer({ settings }: FooterProps) {
                         GitHub <ArrowUpRight size={16} />
                     </a>
                     <a href="/downloads/Charles-Henri_Marraud_des_Grottes_CV.pdf" download>
-                        CV <Download size={16} />
+                        Résumé <Download size={16} />
                     </a>
                 </div>
             </div>
