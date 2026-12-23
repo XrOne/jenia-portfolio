@@ -12,7 +12,7 @@ const schema = {
   name: 'Image to Video IA — Guide complet 2025',
   description:
     'Guide complet sur l\'image-to-video IA : meilleurs outils, workflows, prompts et cas d\'usage pour animer vos images avec l\'intelligence artificielle.',
-  url: 'https://jenial.fr/seo/image-to-video-ai',
+  url: 'https://www.jenial.fr/seo/image-to-video-ai',
   inLanguage: 'fr',
 };
 
@@ -23,7 +23,7 @@ export const ImageToVideoAi: React.FC = () => {
     title: 'Image to Video IA : guide complet des meilleurs outils 2025 | JENIAL',
     description:
       'Comment transformer une image en vidéo avec l\'IA ? Runway, Kling, Pika, Veo : comparatif complet des outils image-to-video et workflows pour la production cinéma.',
-    canonicalUrl: 'https://jenial.fr/seo/image-to-video-ai',
+    canonicalUrl: 'https://www.jenial.fr/seo/image-to-video-ai',
     keywords: 'image to video AI, image to video IA, animer image IA, Runway image to video, Kling image to video, générateur vidéo IA',
     schema,
   });

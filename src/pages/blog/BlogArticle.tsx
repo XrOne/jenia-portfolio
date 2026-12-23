@@ -28,29 +28,29 @@ export const BlogArticle: React.FC = () => {
         description: article.metaDescription,
         datePublished: article.publishedAt,
         dateModified: article.updatedAt || article.publishedAt,
-        url: `https://jenial.fr/blog/${article.slug}`,
+        url: `https://www.jenial.fr/blog/${article.slug}`,
         inLanguage: 'fr',
         author: {
           '@type': 'Person',
           name: author.name,
-          url: `https://jenial.fr/author/${author.slug}`,
+          url: `https://www.jenial.fr/author/${author.slug}`,
           jobTitle: author.title,
           sameAs: author.linkedin ? [author.linkedin] : [],
         },
         publisher: {
           '@type': 'Organization',
           name: 'JENIAL Studio',
-          url: 'https://jenial.fr',
+          url: 'https://www.jenial.fr',
           logo: {
             '@type': 'ImageObject',
-            url: 'https://jenial.fr/jenial-logo-v4.png',
+            url: 'https://www.jenial.fr/jenial-logo-v4.png',
           },
         },
         articleSection: CATEGORIES[article.category].label,
         keywords: article.tags.join(', '),
         mainEntityOfPage: {
           '@type': 'WebPage',
-          '@id': `https://jenial.fr/blog/${article.slug}`,
+          '@id': `https://www.jenial.fr/blog/${article.slug}`,
         },
       }
     : undefined;
@@ -58,7 +58,7 @@ export const BlogArticle: React.FC = () => {
   useDocumentHead({
     title: article?.metaTitle || article?.title || 'Article',
     description: article?.metaDescription || '',
-    canonicalUrl: article ? `https://jenial.fr/blog/${article.slug}` : undefined,
+    canonicalUrl: article ? `https://www.jenial.fr/blog/${article.slug}` : undefined,
     ogType: 'article',
     keywords: article?.tags.join(', '),
     author: author?.name,

@@ -7,16 +7,16 @@ import { useDocumentHead } from '../hooks/useDocumentHead';
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'ContactPage',
-  name: 'Contact JENIAL Studio',
-  url: 'https://jenial.fr/contact',
+  name: 'Contact Charles-Henri Marraud des Grottes',
+  url: 'https://www.jenial.fr/contact',
 };
 
 export const Contact: React.FC = () => {
   useDocumentHead({
-    title: 'Contact — JENIAL Studio',
+    title: 'Contact freelance — Charles-Henri Marraud des Grottes',
     description:
-      'Contactez JENIAL Studio pour vos projets de production IA, collaborations, formations ou questions sur nos workflows cinématographiques.',
-    canonicalUrl: 'https://jenial.fr/contact',
+      'Contactez Charles-Henri Marraud des Grottes pour une mission freelance en réalisation IA, prévisualisation ou R&D audiovisuelle, à distance depuis la France.',
+    canonicalUrl: 'https://www.jenial.fr/contact',
     schema,
   });
 
@@ -28,19 +28,20 @@ export const Contact: React.FC = () => {
         <p className="text-cyan-500 font-mono text-sm mb-2 uppercase tracking-widest">Contact</p>
         <h1 className="text-4xl font-black mb-4 text-gray-900">Parlons de votre projet</h1>
         <p className="text-gray-600 mb-12 text-lg">
-          Que ce soit pour une collaboration, une formation, un conseil ou simplement échanger
-          sur la production IA — nous sommes disponibles.
+          Pour une mission freelance à distance depuis la France, indiquez-moi le type de
+          plans, le calendrier et les livrables attendus. Pour une production avec une équipe,
+          <a className="underline" href="https://studio.jenial.fr/brief"> envoyez un brief au studio</a>.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           <a
-            href="mailto:charles.desgrottes@studioxr.one"
+            href="mailto:charles@jenial.app"
             className="flex flex-col items-center gap-3 p-6 bg-gray-50 rounded-xl border border-gray-200 hover:border-cyan-300 hover:bg-cyan-50 transition-colors text-center group"
           >
             <Mail size={24} className="text-gray-400 group-hover:text-cyan-600 transition-colors" />
             <div>
               <p className="font-semibold text-gray-900 mb-1">Email</p>
-              <p className="text-xs text-gray-500">charles.desgrottes@<br />studioxr.one</p>
+              <p className="text-xs text-gray-500">charles@jenial.app</p>
             </div>
           </a>
 

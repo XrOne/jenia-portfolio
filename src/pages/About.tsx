@@ -10,11 +10,11 @@ const schema = {
   name: 'À propos de JENIAL — Studio de production IA',
   description:
     'JENIAL est un studio de production audiovisuelle spécialisé dans l\'intégration de l\'IA générative. Découvrez notre mission et notre approche.',
-  url: 'https://jenial.fr/about',
+  url: 'https://www.jenial.fr/about',
   publisher: {
     '@type': 'Organization',
     name: 'JENIAL Studio',
-    url: 'https://jenial.fr',
+    url: 'https://www.jenial.fr',
   },
 };
 
@@ -23,7 +23,7 @@ export const About: React.FC = () => {
     title: 'À propos — JENIAL Studio IA & Cinéma',
     description:
       'JENIAL est un studio de création audiovisuelle spécialisé dans l\'IA générative appliquée au cinéma et à la vidéo. Découvrez notre mission, notre approche et notre équipe.',
-    canonicalUrl: 'https://jenial.fr/about',
+    canonicalUrl: 'https://www.jenial.fr/about',
     schema,
   });
 
