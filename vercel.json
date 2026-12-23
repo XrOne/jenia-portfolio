@@ -1,6 +1,14 @@
 {
     "rewrites": [
         {
+            "source": "/:page(blog|about|contact|editorial-policy|ia-cinema|workflows|case-studies|tools|opinions)",
+            "destination": "/:page/index.html"
+        },
+        {
+            "source": "/:section(blog|author|seo)/:slug",
+            "destination": "/:section/:slug/index.html"
+        },
+        {
             "source": "/(.*)",
             "destination": "/index.html"
         }

@@ -12,7 +12,7 @@ const schema = {
   name: 'Cinematic Shot Generator IA — Guide complet',
   description:
     'Générez des plans cinématographiques avec l\'IA : guide des meilleurs outils, prompts et workflows pour créer des visuels cinéma de qualité professionnelle.',
-  url: 'https://jenial.fr/seo/cinematic-shot-generator',
+  url: 'https://www.jenial.fr/seo/cinematic-shot-generator',
   inLanguage: 'fr',
 };
 
@@ -23,7 +23,7 @@ export const CinematicShotGenerator: React.FC = () => {
     title: 'Cinematic Shot Generator IA : créer des plans cinéma avec l\'IA | JENIAL',
     description:
       'Comment générer des plans cinématographiques avec l\'IA ? Veo, Runway, Midjourney : outils, prompts et workflows pour créer des visuels cinéma professionnels.',
-    canonicalUrl: 'https://jenial.fr/seo/cinematic-shot-generator',
+    canonicalUrl: 'https://www.jenial.fr/seo/cinematic-shot-generator',
     keywords: 'cinematic shot generator, générateur plans cinéma IA, AI cinematic, Runway cinematic, Veo cinematic, plans cinéma intelligence artificielle',
     schema,
   });

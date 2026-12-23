@@ -26,13 +26,13 @@ export const CategoryPage: React.FC = () => {
   useDocumentHead({
     title: `${info.label} — Articles IA Cinéma | JENIAL`,
     description: info.description,
-    canonicalUrl: `https://jenial.fr/${pathSegment}`,
+    canonicalUrl: `https://www.jenial.fr/${pathSegment}`,
     schema: {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       name: `${info.label} — JENIAL Blog`,
       description: info.description,
-      url: `https://jenial.fr/${pathSegment}`,
+      url: `https://www.jenial.fr/${pathSegment}`,
       inLanguage: 'fr',
     },
   });

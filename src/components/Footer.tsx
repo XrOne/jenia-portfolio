@@ -14,7 +14,7 @@ export function Footer({ settings }: FooterProps) {
                     <h2>Let&apos;s build the next production system.</h2>
                 </div>
                 <div className="footer-links">
-                    <a href={`mailto:${settings?.email || 'charles.desgrottes@studioxr.one'}`}>
+                    <a href={`mailto:${settings?.email || 'charles@jenial.app'}`}>
                         Email <ArrowUpRight size={16} />
                     </a>
                     <a href={settings?.linkedin_url || 'https://www.linkedin.com/in/charleshenrimarrauddesgrottes/'} target="_blank" rel="noreferrer">

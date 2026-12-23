@@ -17,7 +17,7 @@ export function Navbar() {
                     <a key={href} href={href}>{label}</a>
                 ))}
             </nav>
-            <a className="site-contact" href="mailto:charles.desgrottes@studioxr.one">
+            <a className="site-contact" href="mailto:charles@jenial.app">
                 Contact
             </a>
         </header>

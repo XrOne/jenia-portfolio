@@ -8,7 +8,7 @@ export const EditorialPolicy: React.FC = () => {
     title: 'Politique éditoriale — JENIAL',
     description:
       'Politique éditoriale de JENIAL : nos critères de publication, d\'indépendance, de vérification des informations et d\'éthique dans le traitement des sujets IA & Cinéma.',
-    canonicalUrl: 'https://jenial.fr/editorial-policy',
+    canonicalUrl: 'https://www.jenial.fr/editorial-policy',
   });
 
   return (

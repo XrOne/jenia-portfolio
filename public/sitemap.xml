@@ -4,110 +4,110 @@
 
   <!-- Core pages -->
   <url>
-    <loc>https://jenial.fr/</loc>
+    <loc>https://www.jenial.fr/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://jenial.fr/blog</loc>
+    <loc>https://www.jenial.fr/blog</loc>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://jenial.fr/about</loc>
+    <loc>https://www.jenial.fr/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jenial.fr/contact</loc>
+    <loc>https://www.jenial.fr/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://jenial.fr/editorial-policy</loc>
+    <loc>https://www.jenial.fr/editorial-policy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
 
   <!-- Blog categories -->
   <url>
-    <loc>https://jenial.fr/ia-cinema</loc>
+    <loc>https://www.jenial.fr/ia-cinema</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jenial.fr/workflows</loc>
+    <loc>https://www.jenial.fr/workflows</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jenial.fr/case-studies</loc>
+    <loc>https://www.jenial.fr/case-studies</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jenial.fr/tools</loc>
+    <loc>https://www.jenial.fr/tools</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jenial.fr/opinions</loc>
+    <loc>https://www.jenial.fr/opinions</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <!-- Author page -->
   <url>
-    <loc>https://jenial.fr/author/charly</loc>
+    <loc>https://www.jenial.fr/author/charly</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <!-- Blog articles -->
   <url>
-    <loc>https://jenial.fr/blog/test-veo-48h-plan-cinema</loc>
+    <loc>https://www.jenial.fr/blog/test-veo-48h-plan-cinema</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <lastmod>2025-01-15</lastmod>
   </url>
   <url>
-    <loc>https://jenial.fr/blog/workflow-image-to-video-storyboard</loc>
+    <loc>https://www.jenial.fr/blog/workflow-image-to-video-storyboard</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <lastmod>2025-01-22</lastmod>
   </url>
   <url>
-    <loc>https://jenial.fr/blog/analyse-limites-modeles-video-ia</loc>
+    <loc>https://www.jenial.fr/blog/analyse-limites-modeles-video-ia</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <lastmod>2025-02-05</lastmod>
   </url>
   <url>
-    <loc>https://jenial.fr/blog/5-outils-ia-cineaste-2025</loc>
+    <loc>https://www.jenial.fr/blog/5-outils-ia-cineaste-2025</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <lastmod>2025-02-12</lastmod>
   </url>
   <url>
-    <loc>https://jenial.fr/blog/etude-cas-court-metrage-ia-72h</loc>
+    <loc>https://www.jenial.fr/blog/etude-cas-court-metrage-ia-72h</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <lastmod>2025-02-20</lastmod>
   </url>
   <url>
-    <loc>https://jenial.fr/blog/runway-gen3-vs-kling-comparatif</loc>
+    <loc>https://www.jenial.fr/blog/runway-gen3-vs-kling-comparatif</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <lastmod>2025-03-01</lastmod>
   </url>
   <url>
-    <loc>https://jenial.fr/blog/structurer-storyboard-midjourney</loc>
+    <loc>https://www.jenial.fr/blog/structurer-storyboard-midjourney</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <lastmod>2025-03-08</lastmod>
   </url>
   <url>
-    <loc>https://jenial.fr/blog/ia-generative-remplacera-equipes-tournage</loc>
+    <loc>https://www.jenial.fr/blog/ia-generative-remplacera-equipes-tournage</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <lastmod>2025-03-10</lastmod>
@@ -115,17 +115,17 @@
 
   <!-- SEO landing pages -->
   <url>
-    <loc>https://jenial.fr/seo/ai-storyboard-generator</loc>
+    <loc>https://www.jenial.fr/seo/ai-storyboard-generator</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jenial.fr/seo/image-to-video-ai</loc>
+    <loc>https://www.jenial.fr/seo/image-to-video-ai</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jenial.fr/seo/cinematic-shot-generator</loc>
+    <loc>https://www.jenial.fr/seo/cinematic-shot-generator</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

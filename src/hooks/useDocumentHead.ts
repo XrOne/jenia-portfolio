@@ -48,7 +48,7 @@ export function useDocumentHead({
   title,
   description = '',
   canonicalUrl,
-  ogImage = 'https://jenial.fr/jenial-logo-v4.png',
+  ogImage = 'https://www.jenial.fr/jenial-logo-v4.png',
   ogType = 'website',
   schema,
   keywords,
@@ -73,6 +73,7 @@ export function useDocumentHead({
     setMeta('og:locale', 'fr_FR', 'property');
     if (canonicalUrl) {
       setMeta('og:url', canonicalUrl, 'property');
+      setMeta('twitter:url', canonicalUrl, 'name');
       setCanonical(canonicalUrl);
     }
     if (publishedTime) setMeta('article:published_time', publishedTime, 'property');

@@ -24,14 +24,14 @@ const blogSchema = {
   name: 'JENIAL — Blog IA & Cinéma',
   description:
     'Blog de référence sur la production cinématographique assistée par IA : workflows, outils, études de cas et analyses.',
-  url: 'https://jenial.fr/blog',
+  url: 'https://www.jenial.fr/blog',
   publisher: {
     '@type': 'Organization',
     name: 'JENIAL Studio',
-    url: 'https://jenial.fr',
+    url: 'https://www.jenial.fr',
     logo: {
       '@type': 'ImageObject',
-      url: 'https://jenial.fr/jenial-logo-v4.png',
+      url: 'https://www.jenial.fr/jenial-logo-v4.png',
     },
   },
   inLanguage: 'fr',
@@ -42,7 +42,7 @@ export const BlogIndex: React.FC = () => {
     title: 'Blog IA & Cinéma — Workflows, outils et analyses | JENIAL',
     description:
       'Le blog de référence sur la production cinématographique assistée par IA. Workflows, comparatifs d\'outils, études de cas et analyses par des praticiens.',
-    canonicalUrl: 'https://jenial.fr/blog',
+    canonicalUrl: 'https://www.jenial.fr/blog',
     ogType: 'website',
     keywords: 'IA cinéma, production vidéo IA, workflow IA cinéma, outils IA réalisateur, Runway, Kling, Midjourney cinéma',
     schema: blogSchema,

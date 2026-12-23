@@ -12,7 +12,7 @@ const schema = {
   name: 'AI Storyboard Generator — Guide complet pour cinéastes',
   description:
     'Tout savoir sur les générateurs de storyboard IA : outils, workflows, comparatifs et tutoriels pour créer des storyboards professionnels avec l\'IA.',
-  url: 'https://jenial.fr/seo/ai-storyboard-generator',
+  url: 'https://www.jenial.fr/seo/ai-storyboard-generator',
   inLanguage: 'fr',
   about: {
     '@type': 'Thing',
@@ -27,7 +27,7 @@ export const AiStoryboardGenerator: React.FC = () => {
     title: 'AI Storyboard Generator : guide complet pour cinéastes | JENIAL',
     description:
       'Comment utiliser un générateur de storyboard IA ? Midjourney, Stable Diffusion, Krea : comparatif des meilleurs outils et workflows pour créer des storyboards professionnels.',
-    canonicalUrl: 'https://jenial.fr/seo/ai-storyboard-generator',
+    canonicalUrl: 'https://www.jenial.fr/seo/ai-storyboard-generator',
     keywords: 'AI storyboard generator, générateur storyboard IA, storyboard intelligence artificielle, Midjourney storyboard, storyboard cinéma IA',
     schema,
   });

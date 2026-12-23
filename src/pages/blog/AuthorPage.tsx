@@ -24,12 +24,12 @@ export const AuthorPage: React.FC = () => {
         name: author.name,
         jobTitle: author.title,
         description: author.shortBio,
-        url: `https://jenial.fr/author/${author.slug}`,
+        url: `https://www.jenial.fr/author/${author.slug}`,
         sameAs: author.linkedin ? [author.linkedin] : [],
         worksFor: {
           '@type': 'Organization',
           name: 'JENIAL Studio',
-          url: 'https://jenial.fr',
+          url: 'https://www.jenial.fr',
         },
       }
     : undefined;
@@ -37,7 +37,7 @@ export const AuthorPage: React.FC = () => {
   useDocumentHead({
     title: author ? `${author.name} — Auteur | JENIAL Blog` : 'Auteur',
     description: author?.shortBio || '',
-    canonicalUrl: author ? `https://jenial.fr/author/${author.slug}` : undefined,
+    canonicalUrl: author ? `https://www.jenial.fr/author/${author.slug}` : undefined,
     schema: schema || undefined,
   });
 
