@@ -1,3 +1,4 @@
+import { localize as t } from '../lib/locale';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Maximize2, Volume2, VolumeX, X } from 'lucide-react';
@@ -67,14 +68,14 @@ export function Hero() {
 
     return (
         <>
-            <section className="hero" id="top" aria-label="Portfolio introduction">
+            <section className="hero" id="top" aria-label={t('Présentation du portfolio', 'Portfolio introduction')}>
                 <button
                     type="button"
                     className="hero-film-trigger"
                     onClick={openExpanded}
-                    aria-label="Watch hero film full screen"
+                    aria-label={t('Regarder le film en plein écran', 'Watch hero film full screen')}
                     aria-haspopup="dialog"
-                    title="View film full screen"
+                    title={t('Voir en plein écran', 'View film full screen')}
                 >
                     <video
                         ref={videoRef}
@@ -86,32 +87,32 @@ export function Hero() {
                         muted={muted}
                         playsInline
                         preload="auto"
-                        aria-label="Thirty-second cinematic hero film"
+                        aria-label={t('Film de présentation de trente secondes', 'Thirty-second cinematic hero film')}
                     />
                 </button>
                 <div className="hero-shade" aria-hidden="true" />
                 <div className="hero-content page-frame">
-                    <p className="hero-kicker">AI Filmmaker &amp; Creative Technologist</p>
+                    <p className="hero-kicker">{t('Réalisateur IA & Creative Technologist', 'AI Filmmaker & Creative Technologist')}</p>
                     <h1>Charles-Henri<br />Marraud des Grottes</h1>
                     <p className="hero-summary">
-                        I direct AI-assisted shots and build the workflows that get them to the screen.
+                        {t('Je réalise des plans avec l’IA et conçois les outils pour les porter à l’écran.', 'I direct AI-assisted shots and build the workflows that get them to the screen.')}
                     </p>
                     <div className="hero-links">
-                        <a href="#process">See the Déclics case study</a>
-                        <a href="/downloads/Charles-Henri_Marraud_des_Grottes_CV.pdf" download>Download résumé</a>
+                        <a href="#process">{t('Déclics, de la R&D à l’écran', 'See the Déclics case study')}</a>
+                        <a href="/downloads/Charles-Henri_Marraud_des_Grottes_CV.pdf" download>{t('Télécharger le CV', 'Download résumé')}</a>
                         <a href="/downloads/Charles-Henri_Marraud_des_Grottes_Portfolio.pdf" download>
-                            Download portfolio
+                            {t('Télécharger le portfolio', 'Download portfolio')}
                         </a>
                     </div>
                 </div>
                 <div className="hero-status">
-                    <span>Hero film · 00:30 · loop</span>
+                    <span>{t('Bande démo · 00:30 · en boucle', 'Hero film · 00:30 · loop')}</span>
                     <button
                         type="button"
                         className="hero-icon-control"
                         onClick={openExpanded}
-                        aria-label="Watch hero film full screen"
-                        title="View film full screen"
+                        aria-label={t('Regarder le film en plein écran', 'Watch hero film full screen')}
+                        title={t('Voir en plein écran', 'View film full screen')}
                     >
                         <Maximize2 size={19} />
                     </button>
@@ -119,8 +120,8 @@ export function Hero() {
                         type="button"
                         className="hero-icon-control"
                         onClick={toggleSound}
-                        aria-label={muted ? 'Enable hero film sound' : 'Mute hero film sound'}
-                        title={muted ? 'Enable sound' : 'Mute sound'}
+                        aria-label={muted ? t('Activer le son', 'Enable hero film sound') : t('Couper le son', 'Mute hero film sound')}
+                        title={muted ? t('Activer le son', 'Enable sound') : t('Couper le son', 'Mute sound')}
                     >
                         {muted ? <VolumeX size={20} /> : <Volume2 size={20} />}
                     </button>
@@ -128,7 +129,7 @@ export function Hero() {
             </section>
 
             {expanded && createPortal(
-                <div className="hero-film-viewer" role="dialog" aria-modal="true" aria-label="Hero film full screen">
+                <div className="hero-film-viewer" role="dialog" aria-modal="true" aria-label={t('Film en plein écran', 'Hero film full screen')}>
                     <video
                         ref={expandedVideoRef}
                         className="hero-film-viewer-video"
@@ -148,12 +149,12 @@ export function Hero() {
                         <button
                             type="button"
                             onClick={toggleSound}
-                            aria-label={muted ? 'Enable full-screen film sound' : 'Mute full-screen film sound'}
-                            title={muted ? 'Enable sound' : 'Mute sound'}
+                            aria-label={muted ? t('Activer le son', 'Enable full-screen film sound') : t('Couper le son', 'Mute full-screen film sound')}
+                            title={muted ? t('Activer le son', 'Enable sound') : t('Couper le son', 'Mute sound')}
                         >
                             {muted ? <VolumeX size={22} /> : <Volume2 size={22} />}
                         </button>
-                        <button type="button" onClick={closeExpanded} aria-label="Close full-screen film" title="Close">
+                        <button type="button" onClick={closeExpanded} aria-label={t('Fermer le film', 'Close full-screen film')} title={t('Fermer', 'Close')}>
                             <X size={25} />
                         </button>
                     </div>

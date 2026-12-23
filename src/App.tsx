@@ -37,7 +37,7 @@ function App() {
     <BrowserRouter>
       <GoogleAnalytics />
       <Routes>
-        {/* Existing routes — unchanged */}
+        <Route path="/en" element={<Home />} />
         <Route path="/" element={<Home />} />
         <Route path="/experience/:slug" element={<ExperienceDetail />} />
         <Route path="/terms" element={<TermsOfService />} />

@@ -1,7 +1,7 @@
 {
     "rewrites": [
         {
-            "source": "/:page(blog|about|contact|editorial-policy|ia-cinema|workflows|case-studies|tools|opinions)",
+            "source": "/:page(en|blog|about|contact|editorial-policy|ia-cinema|workflows|case-studies|tools|opinions)",
             "destination": "/:page/index.html"
         },
         {

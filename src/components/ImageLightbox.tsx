@@ -1,3 +1,4 @@
+import { localize as t } from '../lib/locale';
 import {
     useEffect,
     useEffectEvent,
@@ -48,9 +49,9 @@ export function LightboxTrigger({ src, alt, onOpen, loading = 'lazy' }: Lightbox
             type="button"
             className="lightbox-trigger"
             onClick={onOpen}
-            aria-label={`Open ${alt} full screen`}
+            aria-label={t(`Agrandir l’image — ${alt}`, `Open ${alt} full screen`)}
             aria-haspopup="dialog"
-            title="Open image full screen"
+            title={t('Agrandir l’image', 'Open image full screen')}
         >
             <img src={src} alt={alt} loading={loading} />
             <span className="lightbox-trigger-icon" aria-hidden="true">
@@ -220,19 +221,19 @@ export function ImageLightbox({ images, activeIndex, onClose, onNavigate }: Imag
             className="image-lightbox"
             role="dialog"
             aria-modal="true"
-            aria-label="Full-screen image viewer"
+            aria-label={t('Visionneuse plein écran', 'Full-screen image viewer')}
             onPointerDown={(event) => {
                 if (event.target === event.currentTarget) onClose();
             }}
         >
             <div className="image-lightbox-toolbar">
-                <div className="image-lightbox-zoom-controls" aria-label="Image zoom controls">
+                <div className="image-lightbox-zoom-controls" aria-label={t('Commandes de zoom', 'Image zoom controls')}>
                     <button
                         type="button"
                         onClick={() => applyZoom(scale / 1.5)}
                         disabled={scale <= MIN_SCALE}
-                        aria-label="Zoom out"
-                        title="Zoom out"
+                        aria-label={t('Zoom arrière', 'Zoom out')}
+                        title={t('Zoom arrière', 'Zoom out')}
                     >
                         <ZoomOut size={20} />
                     </button>
@@ -241,8 +242,8 @@ export function ImageLightbox({ images, activeIndex, onClose, onNavigate }: Imag
                         type="button"
                         onClick={() => applyZoom(scale * 1.5)}
                         disabled={scale >= maxScale}
-                        aria-label="Zoom in"
-                        title="Zoom in"
+                        aria-label={t('Zoom avant', 'Zoom in')}
+                        title={t('Zoom avant', 'Zoom in')}
                     >
                         <ZoomIn size={20} />
                     </button>
@@ -250,15 +251,15 @@ export function ImageLightbox({ images, activeIndex, onClose, onNavigate }: Imag
                         type="button"
                         onClick={resetZoom}
                         disabled={scale <= MIN_SCALE}
-                        aria-label="Reset zoom"
-                        title="Reset zoom"
+                        aria-label={t('Réinitialiser le zoom', 'Reset zoom')}
+                        title={t('Réinitialiser le zoom', 'Reset zoom')}
                     >
                         <RotateCcw size={19} />
                     </button>
                 </div>
                 <div className="image-lightbox-meta">
                     <span>{String(activeIndex + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}</span>
-                    <button ref={closeButtonRef} type="button" onClick={onClose} aria-label="Close full-screen image" title="Close">
+                    <button ref={closeButtonRef} type="button" onClick={onClose} aria-label={t('Fermer l’image', 'Close full-screen image')} title={t('Fermer', 'Close')}>
                         <X size={24} />
                     </button>
                 </div>
@@ -269,8 +270,8 @@ export function ImageLightbox({ images, activeIndex, onClose, onNavigate }: Imag
                     type="button"
                     className="image-lightbox-nav image-lightbox-nav-prev"
                     onClick={() => onNavigate((activeIndex - 1 + images.length) % images.length)}
-                    aria-label="Previous image"
-                    title="Previous image"
+                    aria-label={t('Image précédente', 'Previous image')}
+                    title={t('Image précédente', 'Previous image')}
                 >
                     <ChevronLeft size={30} />
                 </button>
@@ -315,8 +316,8 @@ export function ImageLightbox({ images, activeIndex, onClose, onNavigate }: Imag
                     type="button"
                     className="image-lightbox-nav image-lightbox-nav-next"
                     onClick={() => onNavigate((activeIndex + 1) % images.length)}
-                    aria-label="Next image"
-                    title="Next image"
+                    aria-label={t('Image suivante', 'Next image')}
+                    title={t('Image suivante', 'Next image')}
                 >
                     <ChevronRight size={30} />
                 </button>
