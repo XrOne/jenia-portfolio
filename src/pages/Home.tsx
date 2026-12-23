@@ -12,7 +12,7 @@ const work = [
         title: 'Déclics',
         label: 'Generative AI direction & workflow R&D',
         description: 'A production system developed from scratch for Season 2 of the ARTE series, built around a demanding shadow-theater visual language.',
-        meta: ['13 × 26 min', '2025 production', 'Broadcast delivery'],
+        meta: ['AI R&D', '2025 production', 'Broadcast delivery'],
         image: 'portfolio/declics-night.jpg',
         alt: 'Night exterior from Déclics showing silhouetted road rollers',
         href: 'https://www.arte.tv/fr/videos/RC-021902/declics/',
@@ -125,7 +125,7 @@ export function Home() {
                                 <p className="section-index">02 / Déclics production system</p>
                                 <h2>How I built the AI production pipeline for Déclics.</h2>
                             </div>
-                            <p>I led the AI work on Season 2 of Déclics (13 episodes), broadcast on ARTE. R&D started in March 2025 with Kling tests, then moved to ComfyUI, Python batch automation, and LoRAs trained on material from about 20 earlier episodes. I worked on nearly 300 shots, with roughly 40 iterations per shot, while preserving the show’s shadow-theater look.</p>
+                            <p>For Déclics on ARTE, I designed and led the entire AI R&D effort for over six months and created 70% of the AI-generated shots. I started with Kling tests in March 2025, then used ComfyUI, Python batch automation and custom LoRAs to preserve the show’s shadow-theater look across shots.</p>
                         </header>
 
                         <div className="comparison">

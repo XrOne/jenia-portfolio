@@ -12,6 +12,7 @@ export default defineConfig({
       if (!dir) return
       // Serve the correct canonical and social URL even before React starts.
       const html = readFileSync(join(dir, 'index.html'), 'utf8')
+        .replace(/<div id="root">[\s\S]*?<\/div>/, '<div id="root"></div>')
       const sitemap = readFileSync(join(dir, 'sitemap.xml'), 'utf8')
       for (const [, location] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
         const url = new URL(location)
